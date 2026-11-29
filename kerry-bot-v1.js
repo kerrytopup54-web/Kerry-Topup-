@@ -7,6 +7,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SITE = 'https://kerrytopup.com';
 const PER_PAGE = 20;
+const CARDS_PER_PAGE = 8;
 const WA_LINK = 'https://wa.me/50938347487?text=bonjour%20kerry';
 const MAX_PIN_FAIL = 5;
 const LOCK_MIN = 15;
@@ -15,21 +16,24 @@ const LOCK_MIN = 15;
 const T = {
   ht: {
     hello: '👋 Bonjou, byenvini nan <b>Kerry Topup</b>!\nEkri sa w bezwen, oswa chwazi yon bouton:',
-    welcome: '👋🏽 <b>BONJOU / BONSWÈ</b> 👋🏽\n\n💚 <b>BYENVENI LAKAY KERRY TOPUP OFFICIAL!</b> 💎🔥\n\nNou kontan anpil dèske ou kontakte nou. 🙏🏽\nKerry Topup se la pou rann top-up ak sèvis dijital ou yo pi fasil, pi rapid epi pi pratik. ⚡\n\n🎮 <b>Men kèk nan sèvis nou yo :</b>\n1️⃣ Free Fire Diamonds 💎\n2️⃣ recharge Wise &amp; Meru\n3️⃣ Top-up E-Football ⚽\n4️⃣ Recharge PayPal 💰\n5️⃣ Blood Strike 🎯\n6️⃣ Flex City 🎮\n➕ Plizyè lòt sèvis k ap vini...\n\n📢 Pou jwenn plis enfòmasyon, promosyon ak nouveautés : https://chat.whatsapp.com/LW3tSzIAznP8Zf1LJl1WlE\n\n👉🏽 Rejoignez notre communauté WhatsApp\n\n' +
-      '📲 Channel Kerry Topup : https://whatsapp.com/channel/0029Vb7SDqG1NCrMyxNOGo3Z\n\n👉🏽 Suivez-nous pou pa rate okenn promo 🔥\n\n🌐 Vizite boutique nou an :\n👉🏽 KerryTopup.com\n\n📩 Support :\n👉🏽 kerrytopup54@gmail.com\n\n💚 <b>KERRY TOPUP OFFICIAL</b>\n⚡ Rapid • 🔐 Sécurisé • 🤝 Fiable\n\n🙏🏽 Mèsi pou konfyans ou, epi ankò yon fwa: BYENVENI NAN FANMI KERRY TOPUP! 💚💎🚀',
-    connBtn: '🔑 Konekte',
+    welcome: '💚 <b>Byenveni lakay Kerry Topup</b>\n<i>Top-up Free Fire, kat kado ak plis ankò — rapid epi sekirize.</i>\n\n⚡ Livrezon rapid\n🔒 Peman sekirize\n🇭🇹 Sèvis an Kreyòl',
+    connBtn: '🔑 Konekte nan kont mwen',
     outBtn: '🚪 Dekonekte',
     outDone: '🚪 <b>Ou dekonekte.</b>\nM bliye kont lan sou telefòn sa a.\n\nPou w konekte ankò, voye <b>ID kont ou</b> (8 chif).',
-    hello_named: '👋 Bonjou <b>{n}</b>! Kisa m ka fè pou ou?',
-    products: '🛍️ Pwodwi',
+    hello_named: '👋 Bonjou <b>{n}</b>\n💰 Balans ou : <b>{b}</b>',
+    products: '🛍️ Achte yon pwodwi',
     balance: '💰 Balans',
     orders: '📦 Kòmand mwen',
     recharge: '➕ Rechaj',
     help: '🆘 Èd',
     lang: '🌐 Lang',
+    settings: '⚙️ Paramètres',
+    setTitle: '⚙️ <b>Paramètres</b>',
+    myAcct: '👤 Kont mwen',
+    acctInfo: '👤 <b>Kont ou</b>\n\nNon : <b>{n}</b>\nID kont : <code>{id}</code>',
     human: '🙋 Yon moun',
     pickProduct: '🛍️ <b>Pwodwi nou yo</b>\nChwazi yon pwodwi:',
-    pickVariant: 'Chwazi opsyon an:',
+    pickVariant: 'Chwazi opsyon an 👇',
     options: 'Opsyon ki disponib yo:',
     buy: '🛒 Achte sou kerrytopup.com',
     back: '⬅️ Retounen',
@@ -42,15 +46,15 @@ const T = {
     pickLang: '🌐 Chwazi lang ou:',
     langSet: '✅ Lang chanje.',
     err: '⚠️ Gen yon ti pwoblèm. Eseye ankò.',
-    askId: '🔑 Pou m rekonèt ou, ekri <b>ID Kerry Topup ou</b> (8 chif). Ou jwenn li nan Kominote oswa nan pwofil ou.',
+    askId: '🔑 <b>Konekte</b> · Etap 1/2\nEkri <b>ID Kerry Topup ou</b> (8 chif).\n📍 Ou jwenn li nan pwofil ou sou sit la.',
     idBad: '❌ Mwen pa jwenn ID sa a. Verifye l epi ekri l ankò (8 chif).',
     idOk: '✅ Mwen jwenn ou, <b>{n}</b>!',
-    askPin: '🔐 Ekri <b>PIN 4 chif</b> ou (m ap efase mesaj la):',
-    pinWrong: '❌ PIN la pa bon. Ou rete {n} eseye.',
+    askPin: '🔐 <b>PIN ou</b> · Etap 2/2\nEkri PIN 4 chif ou.\nMesaj la ap efase otomatikman.',
+    pinWrong: '❌ <b>PIN la pa bon</b>\nOu rete {n} eseye.',
     pinLocked: '⛔ Twòp move PIN. Eseye ankò nan {m} minit.',
     noPin: '⚠️ Ou poko gen PIN. Ale sou kerrytopup.com pou kreye l.',
     balanceIs: '💰 Balans ou: <b>{b}</b>',
-    ordersTitle: '📦 <b>Dènye kòmand yo</b>',
+    ordersTitle: '📦 <b>Kòmand mwen yo</b>\n',
     noOrders: 'Ou poko gen kòmand.',
     needId: 'Anvan, mwen bezwen konnen ki moun ou ye.',
     productPick: '💎 <b>{p}</b> — {v}\n💰 Pri: <b>{pr}</b>',
@@ -61,12 +65,12 @@ const T = {
     askField: 'Ekri: <b>{f}</b>',
     askAmount: 'Ki montan ou vle (an $)? Ant {a} ak {b}.',
     amountBad: '❌ Montan an dwe ant {a} ak {b} $.',
-    confirmQ: 'Kontinye?',
-    yes: '🟢 Wi, kontinye',
-    no: '🔙 Non',
+    confirmQ: '<i>Tout bon? Peze pou konfime.</i>',
+    yes: '✅ Konfime',
+    no: '❌ Anile',
     cancelled: 'Dakò, mwen anile.',
     total: '💰 Total: <b>{p}</b>',
-    insufficient: '⚠️ Balans ou pa sifi. Fè yon rechaj sou kerrytopup.com.',
+    insufficient: '⚠️ <b>Balans ou pa sifi</b>\n━━━━━━━━━━━━\n💰 Ou gen : <b>{h}</b>\n🛒 Ou bezwen : <b>{n}</b>',
     orderOk: '✅ <b>Kòmand reyisi!</b>\n{p} — {v}',
     orderPending: '✅ <b>Kòmand resevwa</b> #{n}\n⏳ An kou. M ap ba w nouvèl lè l fini.',
     newBal: '💰 Nouvo balans: <b>{b}</b>',
@@ -84,13 +88,27 @@ const T = {
     st_remboursee: '↩️ Ranbouse',
     st_echouee: '❌ Echwe',
     tut:'🎬 Tutoryèl',
+    rwBtn:'🏆 Free Fire Reward',
+    rwTitle:'🏆 <b>Free Fire Reward</b>\nAche epi jwenn rekonpans gratis!\n',
+    rwNone:'Pa gen pwogram rekonpans pou kounya.',
+    rwLeft:'{n} acha ki rete',
+    rwReady:'✅ Ou rive! Ou ka mande rekonpans ou.',
+    rwAsk:'🎁 Mande',
+    rwMine:'🎁 Rekonpans mwen',
+    rwMineTitle:'🎁 <b>Rekonpans mwen</b>\n',
+    rwMineNone:'Ou poko gen rekonpans disponib.',
+    rwWait:'⏳ {n} demann ap tann (admin ap voye kòd la).',
+    rwSent:'✅ Demann voye! Admin lan ap voye kòd rekonpans ou a talè.',
+    rwNotYet:'Ou poko rive nan objektif la.',
+    rwCode:'🔑 Kòd',
     tutTitle:'🎬 <b>Tutoryèl</b>\n👆 Peze kesyon ou vle wè repons lan.',
     tutNone:'Pa gen tutoryèl pou kounya.',
-    waBtn:'💬 WhatsApp',
+    waBtn:'💬 WhatsApp · 38347487',
     waTxt:'📱 Ou ka ekri nou sou WhatsApp tou:',
     nextP:'Pwochen',
+    viewBtn:'👁️ Voir',
     wait:'⏳ Ap trete kòmand ou...',
-    succTitle:'🎉 <b>Achte reyisi !</b>',
+    succTitle: '✅ <b>Kòmand lan pase!</b>',
     succDesc:'Kòmand ou resevwa avèk siksè.\nMèsi dèske w chwazi <b>Kerry Topup Official</b>, pwofite byen nan acha ou yo 🤗🛒💎',
     pendNote:'M ap ba w nouvèl lè l fini.',
     reorder:'🔁 Kòmande ankò',
@@ -105,28 +123,40 @@ const T = {
     rcPhoto:'📸 Kounya voye <b>foto resi a</b>.',
     rcPhotoBad:'Mwen bezwen yon foto resi a (pa yon tèks).',
     rcReceiptUsed:'❌ Foto sa a deja itilize.',
-    rcDone:'✅ <b>Demann rechaj resevwa</b>\n💰 {a} · 🔖 {r}\n⏳ Ekip la ap verifye l. M ap ba w nouvèl lè wallet ou kredite.',
+    rcDone: '✅ <b>Rechaj resevwa</b>\n━━━━━━━━━━━━\n💰 Montan : <b>{a}</b>\n🔖 Referans : <code>{r}</code>\n⏳ Estati : <b>Ap verifye</b>\n━━━━━━━━━━━━\nM ap ba w nouvèl lè wallet ou kredite.',
     rcFail:'⚠️ Demann lan pa sove. Eseye ankò pita.',
     rcApproved:'🔔 <b>Rechaj ou apwouve ✅</b>\n💰 +{a}',
     rcRejected:'🔔 <b>Rechaj ou pa apwouve</b>\n🔖 {r}\nKontakte nou si w panse se yon erè.',
   },
+    siteBtn: '🛒 Sit la',
+    rwShort: '🏆 Rekonpans',
+    reorderLast: '🔄 Rachte dènye a',
+    lblPlayer: 'ID jwè',
+    lblTotal: 'Total',
+    paid: '💰 Peye : <b>{p}</b>',
+    balL: '👛 Balans : <b>{b}</b>',
+    thanks: 'Mèsi pou konfyans ou 💚',
+    rechargeNow: '➕ Rechaje kounya',
   fr: {
     hello: '👋 Bonjour, bienvenue chez <b>Kerry Topup</b> !\nÉcrivez ce qu’il vous faut, ou choisissez un bouton :',
-    welcome: '👋🏽 <b>BONJOUR / BONSOIR</b> 👋🏽\n\n💚 <b>BIENVENUE CHEZ KERRY TOPUP OFFICIAL !</b> 💎🔥\n\nNous sommes ravis que vous nous contactiez. 🙏🏽\nKerry Topup est là pour rendre vos recharges et services numériques plus faciles, plus rapides et plus pratiques. ⚡\n\n🎮 <b>Quelques-uns de nos services :</b>\n1️⃣ Free Fire Diamonds 💎\n2️⃣ Recharge Wise &amp; Meru\n3️⃣ Top-up E-Football ⚽\n4️⃣ Recharge PayPal 💰\n5️⃣ Blood Strike 🎯\n6️⃣ Flex City 🎮\n➕ D’autres services à venir...\n\n📢 Pour plus d’infos, promotions et nouveautés : https://chat.whatsapp.com/LW3tSzIAznP8Zf1LJl1WlE\n\n' +
-      '👉🏽 Rejoignez notre communauté WhatsApp\n\n📲 Channel Kerry Topup : https://whatsapp.com/channel/0029Vb7SDqG1NCrMyxNOGo3Z\n\n👉🏽 Suivez-nous pour ne manquer aucune promo 🔥\n\n🌐 Visitez notre boutique :\n👉🏽 KerryTopup.com\n\n📩 Support :\n👉🏽 kerrytopup54@gmail.com\n\n💚 <b>KERRY TOPUP OFFICIAL</b>\n⚡ Rapide • 🔐 Sécurisé • 🤝 Fiable\n\n🙏🏽 Merci de votre confiance, et encore une fois : BIENVENUE DANS LA FAMILLE KERRY TOPUP ! 💚💎🚀',
-    connBtn: '🔑 Se connecter',
+    welcome: '💚 <b>Bienvenue chez Kerry Topup</b>\n<i>Recharges Free Fire, cartes cadeaux et plus — rapide et sécurisé.</i>\n\n⚡ Livraison rapide\n🔒 Paiement sécurisé\n🇭🇹 Service en créole',
+    connBtn: '🔑 Me connecter',
     outBtn: '🚪 Se déconnecter',
     outDone: '🚪 <b>Vous êtes déconnecté.</b>\nJ’ai oublié le compte sur ce téléphone.\n\nPour vous reconnecter, envoyez votre <b>ID de compte</b> (8 chiffres).',
-    hello_named: '👋 Bonjour <b>{n}</b> ! Que puis-je faire pour vous ?',
-    products: '🛍️ Produits',
+    hello_named: '👋 Bonjour <b>{n}</b>\n💰 Votre solde : <b>{b}</b>',
+    products: '🛍️ Acheter un produit',
     balance: '💰 Solde',
     orders: '📦 Mes commandes',
     recharge: '➕ Recharge',
     help: '🆘 Aide',
     lang: '🌐 Langue',
+    settings: '⚙️ Paramètres',
+    setTitle: '⚙️ <b>Paramètres</b>',
+    myAcct: '👤 Mon compte',
+    acctInfo: '👤 <b>Votre compte</b>\n\nNom : <b>{n}</b>\nID du compte : <code>{id}</code>',
     human: '🙋 Une personne',
     pickProduct: '🛍️ <b>Nos produits</b>\nChoisissez un produit :',
-    pickVariant: 'Choisissez l’option :',
+    pickVariant: 'Choisissez l’option 👇',
     options: 'Options disponibles :',
     buy: '🛒 Acheter sur kerrytopup.com',
     back: '⬅️ Retour',
@@ -139,15 +169,15 @@ const T = {
     pickLang: '🌐 Choisissez votre langue :',
     langSet: '✅ Langue modifiée.',
     err: '⚠️ Un petit problème est survenu. Réessayez.',
-    askId: '🔑 Pour vous reconnaître, écrivez votre <b>ID Kerry Topup</b> (8 chiffres). Vous le trouvez dans la Communauté ou votre profil.',
+    askId: '🔑 <b>Connexion</b> · Étape 1/2\nÉcrivez votre <b>ID Kerry Topup</b> (8 chiffres).\n📍 Vous le trouvez dans votre profil sur le site.',
     idBad: '❌ Je ne trouve pas cet ID. Vérifiez-le et réécrivez-le (8 chiffres).',
     idOk: '✅ Je vous ai trouvé, <b>{n}</b> !',
-    askPin: '🔐 Écrivez votre <b>PIN à 4 chiffres</b> (je supprime le message) :',
-    pinWrong: '❌ PIN incorrect. Il vous reste {n} essai(s).',
+    askPin: '🔐 <b>Votre PIN</b> · Étape 2/2\nÉcrivez votre PIN à 4 chiffres.\nLe message sera effacé automatiquement.',
+    pinWrong: '❌ <b>PIN incorrect</b>\nIl vous reste {n} essai(s).',
     pinLocked: '⛔ Trop de mauvais PIN. Réessayez dans {m} minutes.',
     noPin: '⚠️ Vous n’avez pas encore de PIN. Allez sur kerrytopup.com pour en créer un.',
     balanceIs: '💰 Votre solde : <b>{b}</b>',
-    ordersTitle: '📦 <b>Dernières commandes</b>',
+    ordersTitle: '📦 <b>Mes commandes</b>\n',
     noOrders: 'Vous n’avez pas encore de commande.',
     needId: 'D’abord, j’ai besoin de savoir qui vous êtes.',
     productPick: '💎 <b>{p}</b> — {v}\n💰 Prix : <b>{pr}</b>',
@@ -158,12 +188,12 @@ const T = {
     askField: 'Écrivez : <b>{f}</b>',
     askAmount: 'Quel montant voulez-vous (en $) ? Entre {a} et {b}.',
     amountBad: '❌ Le montant doit être entre {a} et {b} $.',
-    confirmQ: 'Continuer ?',
-    yes: '🟢 Oui, continuer',
-    no: '🔙 Non',
+    confirmQ: '<i>Tout est bon ? Appuyez pour confirmer.</i>',
+    yes: '✅ Confirmer',
+    no: '❌ Annuler',
     cancelled: 'D’accord, j’annule.',
     total: '💰 Total : <b>{p}</b>',
-    insufficient: '⚠️ Solde insuffisant. Faites une recharge sur kerrytopup.com.',
+    insufficient: '⚠️ <b>Solde insuffisant</b>\n━━━━━━━━━━━━\n💰 Vous avez : <b>{h}</b>\n🛒 Il faut : <b>{n}</b>',
     orderOk: '✅ <b>Commande réussie !</b>\n{p} — {v}',
     orderPending: '✅ <b>Commande reçue</b> #{n}\n⏳ En cours. Je vous préviens dès qu’elle est terminée.',
     newBal: '💰 Nouveau solde : <b>{b}</b>',
@@ -181,13 +211,27 @@ const T = {
     st_remboursee: '↩️ Remboursée',
     st_echouee: '❌ Échouée',
     tut:'🎬 Tutoriel',
+    rwBtn:'🏆 Free Fire Reward',
+    rwTitle:'🏆 <b>Free Fire Reward</b>\nAchetez et gagnez des récompenses gratuites !\n',
+    rwNone:'Aucun programme de récompense pour le moment.',
+    rwLeft:'{n} achat(s) restant(s)',
+    rwReady:'✅ Objectif atteint ! Vous pouvez demander votre récompense.',
+    rwAsk:'🎁 Demander',
+    rwMine:'🎁 Mes récompenses',
+    rwMineTitle:'🎁 <b>Mes récompenses</b>\n',
+    rwMineNone:'Vous n\'avez pas encore de récompense disponible.',
+    rwWait:'⏳ {n} demande(s) en attente (l\'admin enverra le code).',
+    rwSent:'✅ Demande envoyée ! L\'admin vous enverra bientôt votre code.',
+    rwNotYet:'Vous n\'avez pas encore atteint l\'objectif.',
+    rwCode:'🔑 Code',
     tutTitle:'🎬 <b>Tutoriel</b>\n👆 Touchez la question dont vous voulez voir la réponse.',
     tutNone:'Aucun tutoriel pour le moment.',
-    waBtn:'💬 WhatsApp',
+    waBtn:'💬 WhatsApp · 38347487',
     waTxt:'📱 Vous pouvez aussi nous écrire sur WhatsApp :',
     nextP:'Suivant',
+    viewBtn:'👁️ Voir',
     wait:'⏳ Traitement de votre commande...',
-    succTitle:'🎉 <b>Achat réussi !</b>',
+    succTitle: '✅ <b>Commande effectuée !</b>',
     succDesc:'Votre commande a été reçue avec succès.\nMerci d’avoir choisi <b>Kerry Topup Official</b>, profitez bien de vos achats 🤗🛒💎',
     pendNote:'Je vous préviens dès qu’elle est terminée.',
     reorder:'🔁 Commander à nouveau',
@@ -202,28 +246,40 @@ const T = {
     rcPhoto:'📸 Envoyez maintenant la <b>photo du reçu</b>.',
     rcPhotoBad:'J’ai besoin d’une photo du reçu (pas un texte).',
     rcReceiptUsed:'❌ Cette photo a déjà été utilisée.',
-    rcDone:'✅ <b>Demande de recharge reçue</b>\n💰 {a} · 🔖 {r}\n⏳ L’équipe la vérifie. Je vous préviens quand votre wallet est crédité.',
+    rcDone: '✅ <b>Recharge reçue</b>\n━━━━━━━━━━━━\n💰 Montant : <b>{a}</b>\n🔖 Référence : <code>{r}</code>\n⏳ Statut : <b>En vérification</b>\n━━━━━━━━━━━━\nNous vous informerons dès que votre wallet sera crédité.',
     rcFail:'⚠️ La demande n’a pas été enregistrée. Réessayez plus tard.',
     rcApproved:'🔔 <b>Recharge approuvée ✅</b>\n💰 +{a}',
     rcRejected:'🔔 <b>Recharge non approuvée</b>\n🔖 {r}\nContactez-nous si vous pensez que c’est une erreur.',
   },
+    siteBtn: '🛒 Le site',
+    rwShort: '🏆 Récompenses',
+    reorderLast: '🔄 Racheter la dernière',
+    lblPlayer: 'ID joueur',
+    lblTotal: 'Total',
+    paid: '💰 Payé : <b>{p}</b>',
+    balL: '👛 Solde : <b>{b}</b>',
+    thanks: 'Merci pour votre confiance 💚',
+    rechargeNow: '➕ Recharger maintenant',
   en: {
     hello: '👋 Hello, welcome to <b>Kerry Topup</b>!\nWrite what you need, or choose a button:',
-    welcome: '👋🏽 <b>HELLO / GOOD EVENING</b> 👋🏽\n\n💚 <b>WELCOME TO KERRY TOPUP OFFICIAL!</b> 💎🔥\n\nWe are very happy you contacted us. 🙏🏽\nKerry Topup is here to make your top-ups and digital services easier, faster and more convenient. ⚡\n\n🎮 <b>Some of our services:</b>\n1️⃣ Free Fire Diamonds 💎\n2️⃣ Wise &amp; Meru recharge\n3️⃣ E-Football Top-up ⚽\n4️⃣ PayPal recharge 💰\n5️⃣ Blood Strike 🎯\n6️⃣ Flex City 🎮\n➕ More services coming soon...\n\n📢 For more info, promotions and news: https://chat.whatsapp.com/LW3tSzIAznP8Zf1LJl1WlE\n\n👉🏽 Join our WhatsApp community\n\n' +
-      '📲 Kerry Topup Channel: https://whatsapp.com/channel/0029Vb7SDqG1NCrMyxNOGo3Z\n\n👉🏽 Follow us so you never miss a promo 🔥\n\n🌐 Visit our shop:\n👉🏽 KerryTopup.com\n\n📩 Support:\n👉🏽 kerrytopup54@gmail.com\n\n💚 <b>KERRY TOPUP OFFICIAL</b>\n⚡ Fast • 🔐 Secure • 🤝 Reliable\n\n🙏🏽 Thank you for your trust, and once again: WELCOME TO THE KERRY TOPUP FAMILY! 💚💎🚀',
-    connBtn: '🔑 Log in',
+    welcome: '💚 <b>Welcome to Kerry Topup</b>\n<i>Free Fire top-ups, gift cards and more — fast and secure.</i>\n\n⚡ Fast delivery\n🔒 Secure payment\n🇭🇹 Service in Creole',
+    connBtn: '🔑 Log in to my account',
     outBtn: '🚪 Log out',
     outDone: '🚪 <b>You are logged out.</b>\nI forgot the account on this phone.\n\nTo log in again, send your <b>account ID</b> (8 digits).',
-    hello_named: '👋 Hello <b>{n}</b>! What can I do for you?',
-    products: '🛍️ Products',
+    hello_named: '👋 Hello <b>{n}</b>\n💰 Your balance: <b>{b}</b>',
+    products: '🛍️ Buy a product',
     balance: '💰 Balance',
     orders: '📦 My orders',
     recharge: '➕ Top up',
     help: '🆘 Help',
     lang: '🌐 Language',
+    settings: '⚙️ Settings',
+    setTitle: '⚙️ <b>Settings</b>',
+    myAcct: '👤 My account',
+    acctInfo: '👤 <b>Your account</b>\n\nName: <b>{n}</b>\nAccount ID: <code>{id}</code>',
     human: '🙋 A person',
     pickProduct: '🛍️ <b>Our products</b>\nChoose a product:',
-    pickVariant: 'Choose the option:',
+    pickVariant: 'Choose the option 👇',
     options: 'Available options:',
     buy: '🛒 Buy on kerrytopup.com',
     back: '⬅️ Back',
@@ -236,15 +292,15 @@ const T = {
     pickLang: '🌐 Choose your language:',
     langSet: '✅ Language changed.',
     err: '⚠️ Something went wrong. Please try again.',
-    askId: '🔑 To recognise you, write your <b>Kerry Topup ID</b> (8 digits). You can find it in the Community or your profile.',
+    askId: '🔑 <b>Log in</b> · Step 1/2\nSend your <b>Kerry Topup ID</b> (8 digits).\n📍 You can find it in your profile on the site.',
     idBad: '❌ I can’t find that ID. Check it and write it again (8 digits).',
     idOk: '✅ Found you, <b>{n}</b>!',
-    askPin: '🔐 Write your <b>4-digit PIN</b> (I will delete the message):',
-    pinWrong: '❌ Wrong PIN. {n} attempt(s) left.',
+    askPin: '🔐 <b>Your PIN</b> · Step 2/2\nSend your 4-digit PIN.\nThe message will be deleted automatically.',
+    pinWrong: '❌ <b>Wrong PIN</b>\n{n} attempt(s) left.',
     pinLocked: '⛔ Too many wrong PINs. Try again in {m} minutes.',
     noPin: '⚠️ You don’t have a PIN yet. Go to kerrytopup.com to create one.',
     balanceIs: '💰 Your balance: <b>{b}</b>',
-    ordersTitle: '📦 <b>Latest orders</b>',
+    ordersTitle: '📦 <b>My orders</b>\n',
     noOrders: 'You have no orders yet.',
     needId: 'First, I need to know who you are.',
     productPick: '💎 <b>{p}</b> — {v}\n💰 Price: <b>{pr}</b>',
@@ -255,12 +311,12 @@ const T = {
     askField: 'Write: <b>{f}</b>',
     askAmount: 'What amount do you want (in $)? Between {a} and {b}.',
     amountBad: '❌ The amount must be between {a} and {b} $.',
-    confirmQ: 'Continue?',
-    yes: '🟢 Yes, continue',
-    no: '🔙 No',
+    confirmQ: '<i>All good? Tap to confirm.</i>',
+    yes: '✅ Confirm',
+    no: '❌ Cancel',
     cancelled: 'OK, cancelled.',
     total: '💰 Total: <b>{p}</b>',
-    insufficient: '⚠️ Insufficient balance. Top up on kerrytopup.com.',
+    insufficient: '⚠️ <b>Insufficient balance</b>\n━━━━━━━━━━━━\n💰 You have: <b>{h}</b>\n🛒 You need: <b>{n}</b>',
     orderOk: '✅ <b>Order successful!</b>\n{p} — {v}',
     orderPending: '✅ <b>Order received</b> #{n}\n⏳ In progress. I will tell you when it is done.',
     newBal: '💰 New balance: <b>{b}</b>',
@@ -278,13 +334,27 @@ const T = {
     st_remboursee: '↩️ Refunded',
     st_echouee: '❌ Failed',
     tut:'🎬 Tutorials',
+    rwBtn:'🏆 Free Fire Reward',
+    rwTitle:'🏆 <b>Free Fire Reward</b>\nBuy and earn free rewards!\n',
+    rwNone:'No reward programs right now.',
+    rwLeft:'{n} purchase(s) left',
+    rwReady:'✅ Goal reached! You can claim your reward.',
+    rwAsk:'🎁 Claim',
+    rwMine:'🎁 My rewards',
+    rwMineTitle:'🎁 <b>My rewards</b>\n',
+    rwMineNone:'You have no reward available yet.',
+    rwWait:'⏳ {n} request(s) pending (admin will send the code).',
+    rwSent:'✅ Request sent! The admin will send your reward code shortly.',
+    rwNotYet:'You haven\'t reached the goal yet.',
+    rwCode:'🔑 Code',
     tutTitle:'🎬 <b>Tutorials</b>\n👆 Tap the question you want to see the answer to.',
     tutNone:'No tutorials yet.',
-    waBtn:'💬 WhatsApp',
+    waBtn:'💬 WhatsApp · 38347487',
     waTxt:'📱 You can also message us on WhatsApp:',
     nextP:'Next',
+    viewBtn:'👁️ View',
     wait:'⏳ Processing your order...',
-    succTitle:'🎉 <b>Purchase successful!</b>',
+    succTitle: '✅ <b>Order placed!</b>',
     succDesc:'Your order has been received successfully.\nThank you for choosing <b>Kerry Topup Official</b>, enjoy your purchases 🤗🛒💎',
     pendNote:'I will tell you when it is done.',
     reorder:'🔁 Order again',
@@ -299,28 +369,40 @@ const T = {
     rcPhoto:'📸 Now send the <b>receipt photo</b>.',
     rcPhotoBad:'I need a photo of the receipt (not text).',
     rcReceiptUsed:'❌ This photo has already been used.',
-    rcDone:'✅ <b>Top-up request received</b>\n💰 {a} · 🔖 {r}\n⏳ The team is checking it. I will tell you when your wallet is credited.',
+    rcDone: '✅ <b>Top-up received</b>\n━━━━━━━━━━━━\n💰 Amount: <b>{a}</b>\n🔖 Reference: <code>{r}</code>\n⏳ Status: <b>Being verified</b>\n━━━━━━━━━━━━\nWe will let you know when your wallet is credited.',
     rcFail:'⚠️ The request was not saved. Try again later.',
     rcApproved:'🔔 <b>Top-up approved ✅</b>\n💰 +{a}',
     rcRejected:'🔔 <b>Top-up not approved</b>\n🔖 {r}\nContact us if you think this is a mistake.',
   },
+    siteBtn: '🛒 Website',
+    rwShort: '🏆 Rewards',
+    reorderLast: '🔄 Buy the last one again',
+    lblPlayer: 'Player ID',
+    lblTotal: 'Total',
+    paid: '💰 Paid: <b>{p}</b>',
+    balL: '👛 Balance: <b>{b}</b>',
+    thanks: 'Thank you for your trust 💚',
+    rechargeNow: '➕ Top up now',
   es: {
     hello: '👋 ¡Hola, bienvenido a <b>Kerry Topup</b>!\nEscribe lo que necesitas, o elige un botón:',
-    welcome: '👋🏽 <b>HOLA / BUENAS</b> 👋🏽\n\n💚 <b>¡BIENVENIDO A KERRY TOPUP OFFICIAL!</b> 💎🔥\n\nNos alegra mucho que nos contactes. 🙏🏽\nKerry Topup está aquí para hacer tus recargas y servicios digitales más fáciles, rápidos y prácticos. ⚡\n\n🎮 <b>Algunos de nuestros servicios:</b>\n1️⃣ Free Fire Diamonds 💎\n2️⃣ Recarga Wise &amp; Meru\n3️⃣ Top-up E-Football ⚽\n4️⃣ Recarga PayPal 💰\n5️⃣ Blood Strike 🎯\n6️⃣ Flex City 🎮\n➕ Más servicios próximamente...\n\n📢 Para más información, promociones y novedades: https://chat.whatsapp.com/LW3tSzIAznP8Zf1LJl1WlE\n\n👉🏽 Únete a nuestra comunidad de WhatsApp\n\n' +
-      '📲 Canal Kerry Topup: https://whatsapp.com/channel/0029Vb7SDqG1NCrMyxNOGo3Z\n\n👉🏽 Síguenos para no perderte ninguna promo 🔥\n\n🌐 Visita nuestra tienda:\n👉🏽 KerryTopup.com\n\n📩 Soporte:\n👉🏽 kerrytopup54@gmail.com\n\n💚 <b>KERRY TOPUP OFFICIAL</b>\n⚡ Rápido • 🔐 Seguro • 🤝 Confiable\n\n🙏🏽 Gracias por tu confianza, y una vez más: ¡BIENVENIDO A LA FAMILIA KERRY TOPUP! 💚💎🚀',
-    connBtn: '🔑 Conectar',
+    welcome: '💚 <b>Bienvenido a Kerry Topup</b>\n<i>Recargas Free Fire, tarjetas de regalo y más — rápido y seguro.</i>\n\n⚡ Entrega rápida\n🔒 Pago seguro\n🇭🇹 Servicio en criollo',
+    connBtn: '🔑 Entrar a mi cuenta',
     outBtn: '🚪 Desconectar',
     outDone: '🚪 <b>Has cerrado sesión.</b>\nOlvidé la cuenta en este teléfono.\n\nPara volver a conectarte, envía tu <b>ID de cuenta</b> (8 dígitos).',
-    hello_named: '👋 ¡Hola <b>{n}</b>! ¿Qué puedo hacer por ti?',
-    products: '🛍️ Productos',
+    hello_named: '👋 Hola <b>{n}</b>\n💰 Tu saldo: <b>{b}</b>',
+    products: '🛍️ Comprar un producto',
     balance: '💰 Saldo',
     orders: '📦 Mis pedidos',
     recharge: '➕ Recarga',
     help: '🆘 Ayuda',
     lang: '🌐 Idioma',
+    settings: '⚙️ Ajustes',
+    setTitle: '⚙️ <b>Ajustes</b>',
+    myAcct: '👤 Mi cuenta',
+    acctInfo: '👤 <b>Tu cuenta</b>\n\nNombre: <b>{n}</b>\nID de cuenta: <code>{id}</code>',
     human: '🙋 Una persona',
     pickProduct: '🛍️ <b>Nuestros productos</b>\nElige un producto:',
-    pickVariant: 'Elige la opción:',
+    pickVariant: 'Elige la opción 👇',
     options: 'Opciones disponibles:',
     buy: '🛒 Comprar en kerrytopup.com',
     back: '⬅️ Atrás',
@@ -333,15 +415,15 @@ const T = {
     pickLang: '🌐 Elige tu idioma:',
     langSet: '✅ Idioma cambiado.',
     err: '⚠️ Hubo un problema. Inténtalo de nuevo.',
-    askId: '🔑 Para reconocerte, escribe tu <b>ID de Kerry Topup</b> (8 dígitos). Lo encuentras en la Comunidad o en tu perfil.',
+    askId: '🔑 <b>Iniciar sesión</b> · Paso 1/2\nEscribe tu <b>ID de Kerry Topup</b> (8 dígitos).\n📍 Lo encuentras en tu perfil en el sitio.',
     idBad: '❌ No encuentro ese ID. Revísalo y escríbelo otra vez (8 dígitos).',
     idOk: '✅ ¡Te encontré, <b>{n}</b>!',
-    askPin: '🔐 Escribe tu <b>PIN de 4 dígitos</b> (borraré el mensaje):',
-    pinWrong: '❌ PIN incorrecto. Te quedan {n} intento(s).',
+    askPin: '🔐 <b>Tu PIN</b> · Paso 2/2\nEscribe tu PIN de 4 dígitos.\nEl mensaje se borrará automáticamente.',
+    pinWrong: '❌ <b>PIN incorrecto</b>\nTe quedan {n} intento(s).',
     pinLocked: '⛔ Demasiados PIN incorrectos. Inténtalo en {m} minutos.',
     noPin: '⚠️ Aún no tienes PIN. Ve a kerrytopup.com para crearlo.',
     balanceIs: '💰 Tu saldo: <b>{b}</b>',
-    ordersTitle: '📦 <b>Últimos pedidos</b>',
+    ordersTitle: '📦 <b>Mis pedidos</b>\n',
     noOrders: 'Aún no tienes pedidos.',
     needId: 'Primero, necesito saber quién eres.',
     productPick: '💎 <b>{p}</b> — {v}\n💰 Precio: <b>{pr}</b>',
@@ -352,12 +434,12 @@ const T = {
     askField: 'Escribe: <b>{f}</b>',
     askAmount: '¿Qué monto quieres (en $)? Entre {a} y {b}.',
     amountBad: '❌ El monto debe estar entre {a} y {b} $.',
-    confirmQ: '¿Continuar?',
-    yes: '🟢 Sí, continuar',
-    no: '🔙 No',
+    confirmQ: '<i>¿Todo bien? Pulsa para confirmar.</i>',
+    yes: '✅ Confirmar',
+    no: '❌ Cancelar',
     cancelled: 'De acuerdo, cancelado.',
     total: '💰 Total: <b>{p}</b>',
-    insufficient: '⚠️ Saldo insuficiente. Recarga en kerrytopup.com.',
+    insufficient: '⚠️ <b>Saldo insuficiente</b>\n━━━━━━━━━━━━\n💰 Tienes: <b>{h}</b>\n🛒 Necesitas: <b>{n}</b>',
     orderOk: '✅ <b>¡Pedido exitoso!</b>\n{p} — {v}',
     orderPending: '✅ <b>Pedido recibido</b> #{n}\n⏳ En proceso. Te aviso cuando termine.',
     newBal: '💰 Nuevo saldo: <b>{b}</b>',
@@ -375,13 +457,27 @@ const T = {
     st_remboursee: '↩️ Reembolsado',
     st_echouee: '❌ Fallido',
     tut:'🎬 Tutoriales',
+    rwBtn:'🏆 Free Fire Reward',
+    rwTitle:'🏆 <b>Free Fire Reward</b>\n¡Compra y gana recompensas gratis!\n',
+    rwNone:'No hay programas de recompensa por ahora.',
+    rwLeft:'{n} compra(s) restante(s)',
+    rwReady:'✅ ¡Meta alcanzada! Puedes pedir tu recompensa.',
+    rwAsk:'🎁 Pedir',
+    rwMine:'🎁 Mis recompensas',
+    rwMineTitle:'🎁 <b>Mis recompensas</b>\n',
+    rwMineNone:'Aún no tienes recompensas disponibles.',
+    rwWait:'⏳ {n} solicitud(es) pendiente(s) (el admin enviará el código).',
+    rwSent:'✅ ¡Solicitud enviada! El admin te enviará tu código pronto.',
+    rwNotYet:'Aún no alcanzas la meta.',
+    rwCode:'🔑 Código',
     tutTitle:'🎬 <b>Tutoriales</b>\n👆 Toca la pregunta que quieres ver la respuesta.',
     tutNone:'Aún no hay tutoriales.',
-    waBtn:'💬 WhatsApp',
+    waBtn:'💬 WhatsApp · 38347487',
     waTxt:'📱 También puedes escribirnos por WhatsApp:',
     nextP:'Siguiente',
+    viewBtn:'👁️ Ver',
     wait:'⏳ Procesando tu pedido...',
-    succTitle:'🎉 <b>¡Compra exitosa!</b>',
+    succTitle: '✅ <b>¡Pedido realizado!</b>',
     succDesc:'Tu pedido ha sido recibido con éxito.\nGracias por elegir <b>Kerry Topup Official</b>, disfruta tus compras 🤗🛒💎',
     pendNote:'Te aviso cuando termine.',
     reorder:'🔁 Pedir de nuevo',
@@ -396,11 +492,21 @@ const T = {
     rcPhoto:'📸 Ahora envía la <b>foto del recibo</b>.',
     rcPhotoBad:'Necesito una foto del recibo (no texto).',
     rcReceiptUsed:'❌ Esta foto ya fue usada.',
-    rcDone:'✅ <b>Solicitud de recarga recibida</b>\n💰 {a} · 🔖 {r}\n⏳ El equipo la está verificando. Te aviso cuando tu wallet esté acreditada.',
+    rcDone: '✅ <b>Recarga recibida</b>\n━━━━━━━━━━━━\n💰 Monto: <b>{a}</b>\n🔖 Referencia: <code>{r}</code>\n⏳ Estado: <b>En verificación</b>\n━━━━━━━━━━━━\nTe avisaremos cuando tu wallet esté acreditada.',
     rcFail:'⚠️ La solicitud no se guardó. Inténtalo más tarde.',
     rcApproved:'🔔 <b>Recarga aprobada ✅</b>\n💰 +{a}',
     rcRejected:'🔔 <b>Recarga no aprobada</b>\n🔖 {r}\nContáctanos si crees que es un error.',
   },
+    siteBtn: '🛒 El sitio',
+    rwShort: '🏆 Recompensas',
+    reorderLast: '🔄 Comprar el último otra vez',
+    lblPlayer: 'ID de jugador',
+    lblTotal: 'Total',
+    paid: '💰 Pagado: <b>{p}</b>',
+    balL: '👛 Saldo: <b>{b}</b>',
+    thanks: 'Gracias por tu confianza 💚',
+    rechargeNow: '➕ Recargar ahora',
+
 };
 const LANGS = [['ht', 'Kreyòl'], ['fr', 'Français'], ['en', 'English'], ['es', 'Español']];
 
@@ -437,12 +543,13 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
     } catch (_) {}
   }
 
-  const kbMenu = (t) => ({ inline_keyboard: [[{ text: t.products, callback_data: 'l:0' }, { text: t.balance, callback_data: 'bal' }], [{ text: t.orders, callback_data: 'ord' }, { text: t.recharge, callback_data: 'rec' }], [{ text: t.tut, callback_data: 'tut' }, { text: t.help, callback_data: 'h' }], [{ text: t.human, callback_data: 'hum' }, { text: t.lang, callback_data: 'g' }], [{ text: t.outBtn, callback_data: 'out' }]] });
+  const kbMenu = (t) => ({ inline_keyboard: [[{ text: t.products, callback_data: 'l:0' }], [{ text: t.recharge, callback_data: 'rec' }, { text: t.orders, callback_data: 'ord' }], [{ text: t.rwShort, callback_data: 'rw' }, { text: t.tut, callback_data: 'tut' }], [{ text: t.help, callback_data: 'h' }, { text: t.settings, callback_data: 'set' }]] });
+  const kbWithWa = (t) => { const k = kbMenu(t); return { inline_keyboard: [[{ text: t.waBtn, url: WA_LINK }], ...k.inline_keyboard] }; };
   const kbMenuOnly = (t) => ({ inline_keyboard: [[{ text: t.menu, callback_data: 'm' }]] });
 
   /* ----- catalog ----- */
   async function loadProducts() {
-    const { data, error } = await db.from('products').select('id,name,icon,active,sort_order,type,form_fields').order('sort_order', { ascending: true });
+    const { data, error } = await db.from('products').select('id,name,icon,image,active,sort_order,type,form_fields').order('sort_order', { ascending: true });
     if (error) throw error;
     return (data || []).filter((p) => p.active !== false);
   }
@@ -484,32 +591,76 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
 
   /* ----- views ----- */
   async function showMenu(chat, t, edit) {
-    if (!chat.user_id) return out(chat, edit, t.welcome, { inline_keyboard: [[{ text: t.connBtn, callback_data: 'conn' }, { text: t.lang, callback_data: 'g' }]] });
-    const text = chat.name ? fill(t.hello_named, { n: esc(chat.name) }) : t.hello;
+    if (!chat.user_id) return out(chat, edit, t.welcome, { inline_keyboard: [[{ text: t.connBtn, callback_data: 'conn' }], [{ text: t.lang, callback_data: 'g' }, { text: t.siteBtn, url: SITE }]] });
+    let bal = 0; try { bal = await getBalance(chat.user_id); } catch (_) {}
+    const text = chat.name ? fill(t.hello_named, { n: esc(chat.name), b: money(bal) }) : t.hello;
     return out(chat, edit, text, kbMenu(t));
   }
   function out(chat, edit, text, kb) {
-    if (edit && edit.message_id) return api('editMessageText', { chat_id: chat.chat_id, message_id: edit.message_id, text, parse_mode: 'HTML', reply_markup: kb, disable_web_page_preview: true });
+    if (edit && edit.message_id) {
+      return api('editMessageText', { chat_id: chat.chat_id, message_id: edit.message_id, text, parse_mode: 'HTML', reply_markup: kb, disable_web_page_preview: true }).then(async (r) => {
+        if (r && r.ok === false && !/not modified/i.test(String(r.description || ''))) {
+          try { await api('deleteMessage', { chat_id: chat.chat_id, message_id: edit.message_id }); } catch (_) {}
+          return send(chat.chat_id, text, kb);
+        }
+        return r;
+      });
+    }
     return send(chat.chat_id, text, kb);
+  }
+  async function sendPhotoSmart(chatId, image, caption, kb) {
+    try {
+      let img = String(image || '').trim();
+      if (img.startsWith('/')) img = SITE + img;
+      if (/^https?:\/\//i.test(img)) return await api('sendPhoto', { chat_id: chatId, photo: img, caption, parse_mode: 'HTML', reply_markup: kb });
+      const m = img.match(/^data:(image\/(?:png|jpe?g|webp|gif));base64,(.+)$/i);
+      if (m) {
+        const bin = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+        const fd = new FormData();
+        fd.append('chat_id', String(chatId)); fd.append('caption', caption); fd.append('parse_mode', 'HTML'); fd.append('reply_markup', JSON.stringify(kb));
+        fd.append('photo', new Blob([bin], { type: m[1] }), 'p.' + m[1].split('/')[1].replace('jpeg', 'jpg'));
+        const r = await fetchFn(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: fd });
+        return await r.json().catch(() => ({ ok: false }));
+      }
+    } catch (_) {}
+    return { ok: false };
+  }
+  async function clearCards(chat, edit) {
+    const ids = new Set(((chat.state && chat.state.cards) || []).map(Number));
+    if (edit && edit.message_id) ids.add(Number(edit.message_id));
+    await Promise.all([...ids].filter(Boolean).map((id) => api('deleteMessage', { chat_id: chat.chat_id, message_id: id }).catch(() => {})));
+    if (chat.state && chat.state.cards) { chat.state = { ...chat.state, cards: [] }; }
   }
 
   async function listProducts(chat, t, page, edit) {
     const list = await loadProducts();
-    if (!list.length) return out(chat, edit, t.noProducts, kbMenuOnly(t));
-    const pages = Math.ceil(list.length / PER_PAGE);
+    await clearCards(chat, edit);
+    if (!list.length) return send(chat.chat_id, t.noProducts, kbMenuOnly(t));
+    const pages = Math.ceil(list.length / CARDS_PER_PAGE);
     const pg = Math.min(Math.max(parseInt(page || '0', 10) || 0, 0), pages - 1);
-    const rows = list.slice(pg * PER_PAGE, pg * PER_PAGE + PER_PAGE).map((p) => [{ text: ((p.icon && String(p.icon).length <= 4) ? p.icon + ' ' : '') + p.name, callback_data: 'p:' + p.id }]);
+    const ids = [];
+    const h = await send(chat.chat_id, t.pickProduct + (pages > 1 ? ' (' + (pg + 1) + '/' + pages + ')' : ''));
+    if (h && h.result) ids.push(h.result.message_id);
+    for (const p of list.slice(pg * CARDS_PER_PAGE, pg * CARDS_PER_PAGE + CARDS_PER_PAGE)) {
+      const cap = ((p.icon && String(p.icon).length <= 4) ? p.icon + ' ' : '') + '<b>' + esc(p.name) + '</b>';
+      const kb = { inline_keyboard: [[{ text: t.viewBtn, callback_data: 'p:' + p.id }]] };
+      let r = p.image ? await sendPhotoSmart(chat.chat_id, p.image, cap, kb) : { ok: false };
+      if (!r || !r.ok) r = await send(chat.chat_id, cap, kb);
+      if (r && r.result) ids.push(r.result.message_id);
+    }
     const nav = [];
     if (pg > 0) nav.push({ text: t.prev + ' ' + pg + '/' + pages, callback_data: 'l:' + (pg - 1) });
     if (pg < pages - 1) nav.push({ text: t.nextP + ' ➡️ ' + (pg + 2) + '/' + pages, callback_data: 'l:' + (pg + 1) });
-    if (nav.length) rows.push(nav);
-    rows.push([{ text: t.menu, callback_data: 'm' }]);
-    return out(chat, edit, t.pickProduct + (pages > 1 ? ' (' + (pg + 1) + '/' + pages + ')' : ''), { inline_keyboard: rows });
+    const rows = []; if (nav.length) rows.push(nav); rows.push([{ text: t.menu, callback_data: 'm' }]);
+    const n = await send(chat.chat_id, pages > 1 ? '📄 ' + (pg + 1) + '/' + pages : '👆', { inline_keyboard: rows });
+    if (n && n.result) ids.push(n.result.message_id);
+    chat.state = { ...(chat.state || {}), cards: ids }; await saveChat(chat);
   }
 
   async function showProduct(chat, t, pid, edit) {
-    const { data: p } = await db.from('products').select('id,name,active,type,form_fields').eq('id', pid).maybeSingle();
+    const { data: p } = await db.from('products').select('id,name,image,active,type,form_fields').eq('id', pid).maybeSingle();
     if (!p || p.active === false) return listProducts(chat, t, 0, edit);
+    await clearCards(chat, edit); edit = null; await saveChat(chat);
     if (p.type === 'calculator') {
       const c = await loadCalc(p.id);
       const body = '<b>' + esc(p.name) + '</b>' + (c ? '\n' + c.min + ' – ' + c.max + ' $ · ' + c.taux + ' G' : '');
@@ -517,7 +668,13 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
     }
     const vars = await loadVariants(p.id);
     if (!vars.length) return out(chat, edit, '<b>' + esc(p.name) + '</b>\n\n' + t.noVariants, { inline_keyboard: [[{ text: t.back, callback_data: 'l:0' }]] });
-    const body = '<b>' + esc(p.name) + '</b>\n\n' + t.pickVariant + '\n' + vars.map((v) => '• ' + esc(v.label) + ' — <b>' + money(v.price) + '</b>').join('\n');
+    if (p.image) {
+      const rowsP = vars.slice(0, 40).map((v) => [{ text: v.label + ' · ' + money(v.price), callback_data: 'v:' + v.id }]);
+      rowsP.push([{ text: t.back, callback_data: 'l:0' }, { text: t.menu, callback_data: 'm' }]);
+      const rp = await sendPhotoSmart(chat.chat_id, p.image, '<b>' + esc(p.name) + '</b>\n' + t.pickVariant, { inline_keyboard: rowsP });
+      if (rp && rp.ok) return rp;
+    }
+    const body = '<b>' + esc(p.name) + '</b>\n' + t.pickVariant;
     const rows = vars.slice(0, 40).map((v) => [{ text: v.label + ' · ' + money(v.price), callback_data: 'v:' + v.id }]);
     rows.push([{ text: t.back, callback_data: 'l:0' }, { text: t.menu, callback_data: 'm' }]);
     return out(chat, edit, body, { inline_keyboard: rows });
@@ -544,6 +701,8 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
     if (then.kind === 'bal') return showBalance(chat, t);
     if (then.kind === 'ord') return showOrders(chat, t);
     if (then.kind === 'rec') return rcStart(chat, t);
+    if (then.kind === 'rw') return showRewards(chat, t);
+    if (then.kind === 'rwm') return showMyRewards(chat, t);
     if (then.kind === 'variant') return startVariant(chat, t, then.id);
     if (then.kind === 'calc') return startCalc(chat, t, then.id);
     return showMenu(chat, t);
@@ -571,6 +730,8 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
     await saveChat(chat);
     if (action.kind === 'bal') { chat.state = {}; await saveChat(chat); return showBalance(chat, t); }
     if (action.kind === 'ord') { chat.state = {}; await saveChat(chat); return showOrders(chat, t); }
+    if (action.kind === 'rw') { chat.state = {}; await saveChat(chat); return showRewards(chat, t); }
+    if (action.kind === 'rwm') { chat.state = {}; await saveChat(chat); return showMyRewards(chat, t); }
     if (action.kind === 'buy') return executeBuy(chat, t, action.buy);
     chat.state = {}; await saveChat(chat);
     return showMenu(chat, t);
@@ -585,13 +746,24 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
   }
   const stLabel = (t, s) => t['st_' + s] || s;
   async function showOrders(chat, t) {
-    const { data } = await db.from('orders').select('order_no,product,variant,status,created_at').eq('user_id', chat.user_id).order('created_at', { ascending: false }).limit(10);
+    const { data } = await db.from('orders').select('order_no,product,variant,status,created_at,price').eq('user_id', chat.user_id).order('created_at', { ascending: false }).limit(8);
     if (!data || !data.length) return send(chat.chat_id, t.noOrders, kbMenuOnly(t));
-    const lines = data.map((o) => '#' + esc(o.order_no) + ' · ' + esc(o.product) + ' ' + esc(o.variant || '') + ' · ' + stLabel(t, o.status));
-    return send(chat.chat_id, t.ordersTitle + '\n' + lines.join('\n'), kbMenuOnly(t));
+    const loc = { ht: 'fr-FR', fr: 'fr-FR', en: 'en-GB', es: 'es-ES' }[chat.lang] || 'fr-FR';
+    const ico = { terminee: '✅', en_cours: '⏳', annulee: '❌', remboursee: '↩️', echouee: '❌' };
+    const lines = data.map((o) => {
+      let d = ''; try { d = new Date(o.created_at).toLocaleDateString(loc, { day: 'numeric', month: 'short' }); } catch (_) {}
+      return (ico[o.status] || '📦') + ' <b>' + esc(o.product || '') + ' ' + esc(o.variant || '') + '</b>\n' + d + ' · ' + money(o.price || 0);
+    });
+    const rows = [];
+    try {
+      const last = data[0];
+      const { data: ps } = await db.from('products').select('id,name').eq('name', last.product).limit(1);
+      if (ps && ps[0]) { const { data: vs } = await db.from('variants').select('id,label').eq('product_id', ps[0].id).eq('label', last.variant).limit(1); if (vs && vs[0]) rows.push([{ text: t.reorderLast, callback_data: 'v:' + vs[0].id }]); }
+    } catch (_) {}
+    rows.push([{ text: t.menu, callback_data: 'm' }]);
+    return send(chat.chat_id, t.ordersTitle + '\n' + lines.join('\n\n'), { inline_keyboard: rows });
   }
 
-  /* ----- tutoryèl ----- */
   async function showTutorials(chat, t, edit) {
     const { data } = await db.from('tutorials_v2').select('id,title,video_url,active,order_num').order('order_num', { ascending: true });
     const list = (data || []).filter((x) => x.active !== false && x.video_url);
@@ -685,6 +857,14 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
   }
 
   /* ----- purchase flows ----- */
+  function confirmText(t, buy) {
+    const L = ['💎 <b>' + esc(buy.pname || '') + (buy.vlabel ? ' ' + esc(buy.vlabel) : '') + '</b>', '━━━━━━━━━━━━'];
+    if (buy.player_id) L.push('🎮 ' + t.lblPlayer + ' : <code>' + esc(buy.player_id) + '</code>');
+    if (buy.player_name) L.push('✅ ' + t.lblAcct + ' : <b>' + esc(buy.player_name) + '</b>');
+    for (const [k, v] of Object.entries(buy.fields || {})) L.push('✉️ ' + esc(k) + ' : ' + esc(v));
+    L.push('💰 ' + t.lblTotal + ' : <b>' + money(buy.price) + '</b>', '━━━━━━━━━━━━', t.confirmQ);
+    return L.join('\n');
+  }
   const confirmKb = (t) => ({ inline_keyboard: [[{ text: t.yes, callback_data: 'ok' }, { text: t.no, callback_data: 'no' }]] });
 
   async function startVariant(chat, t, variantId) {
@@ -704,7 +884,7 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
     if (p.type === 'form') {
       const fields = (p.form_fields || []);
       buy.mode = 'form'; buy.fields = {}; buy.idx = 0; buy.step = 'field';
-      if (!fields.length) { buy.step = 'confirm'; chat.state = { step: 'buy', buy }; await saveChat(chat); return send(chat.chat_id, head + '\n' + t.total.replace('{p}', money(v.price)) + '\n\n' + t.confirmQ, confirmKb(t)); }
+      if (!fields.length) { buy.step = 'confirm'; chat.state = { step: 'buy', buy }; await saveChat(chat); return send(chat.chat_id, confirmText(t, buy), confirmKb(t)); }
       chat.state = { step: 'buy', buy }; await saveChat(chat);
       return send(chat.chat_id, head + '\n\n' + fill(t.askField, { f: esc(fieldLabel(fields[0])) }));
     }
@@ -713,7 +893,7 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
       const { data: g } = await db.from('gift_card_variant_config').select('variant_id').eq('variant_id', v.id).maybeSingle();
       if (g) buy.mode = 'gift';
       chat.state = { step: 'buy', buy }; await saveChat(chat);
-      return send(chat.chat_id, head + '\n\n' + t.confirmQ, confirmKb(t));
+      return send(chat.chat_id, confirmText(t, buy), confirmKb(t));
     }
     return send(chat.chat_id, t.notOnBot, { inline_keyboard: [[{ text: t.buy, url: SITE }], [{ text: t.menu, callback_data: 'm' }]] });
   }
@@ -751,14 +931,14 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
       if (buy.idx < fields.length) { chat.state = { step: 'buy', buy }; await saveChat(chat); return send(chat.chat_id, fill(t.askField, { f: esc(fieldLabel(fields[buy.idx])) })); }
       if (buy.mode === 'calc') { const c = await loadCalc(buy.product_id); buy.step = 'amount'; chat.state = { step: 'buy', buy }; await saveChat(chat); return send(chat.chat_id, fill(t.askAmount, { a: c.min, b: c.max })); }
       buy.step = 'confirm'; chat.state = { step: 'buy', buy }; await saveChat(chat);
-      return send(chat.chat_id, fill(t.total, { p: money(buy.price) }) + '\n\n' + t.confirmQ, confirmKb(t));
+      return send(chat.chat_id, confirmText(t, buy), confirmKb(t));
     }
     if (buy.step === 'amount') {
       const c = await loadCalc(buy.product_id); const amt = parseFloat(text.replace(',', '.'));
       if (!(amt >= c.min && amt <= c.max)) return send(chat.chat_id, fill(t.amountBad, { a: c.min, b: c.max }));
       buy.amount = amt; buy.price = Math.round((amt + feeFor(c, amt)) * c.taux); buy.vlabel = amt + ' $'; buy.step = 'confirm';
       chat.state = { step: 'buy', buy }; await saveChat(chat);
-      return send(chat.chat_id, '<b>' + esc(buy.pname) + '</b> — ' + amt + ' $\n' + fill(t.total, { p: money(buy.price) }) + '\n\n' + t.confirmQ, confirmKb(t));
+      return send(chat.chat_id, confirmText(t, buy), confirmKb(t));
     }
     return send(chat.chat_id, t.confirmQ, confirmKb(t));
   }
@@ -770,7 +950,7 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
       if (error || !data || data.error || data.valid === false || !data.name) throw new Error('verify');
       buy.player_name = data.name; buy.step = 'confirm';
       chat.state = { step: 'buy', buy }; await saveChat(chat);
-      return send(chat.chat_id, fill(t.playerOk, { n: esc(data.name) }) + '\n' + fill(t.total, { p: money(buy.price) }) + '\n\n' + t.confirmQ, confirmKb(t));
+      return send(chat.chat_id, confirmText(t, buy), confirmKb(t));
     } catch (_) {
       buy.step = 'player'; chat.state = { step: 'buy', buy }; await saveChat(chat);
       return send(chat.chat_id, t.playerBad + '\n' + t.askPlayer);
@@ -778,24 +958,91 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
   }
 
   function orderCard(t, chat, buy, done, orderNo, pin, bal) {
-    const L = [];
-    L.push(t.succTitle, t.succDesc, '', '👤 <b>' + esc(chat.name || '') + '</b>', '📦 ' + esc(buy.pname), '🎯 ' + esc(buy.vlabel), '💰 HTG ' + Number(buy.price).toLocaleString('en-US'));
-    if (buy.player_id) L.push('🎮 Player ID : ' + esc(buy.player_id));
-    if (buy.player_name) L.push('✅ ' + t.lblAcct + ' : ' + esc(buy.player_name));
+    const L = [t.succTitle, '', '💎 <b>' + esc(buy.pname) + ' ' + esc(buy.vlabel) + '</b>'];
+    if (buy.player_name || buy.player_id) L.push('🎮 ' + (buy.player_name ? esc(buy.player_name) : '') + (buy.player_name && buy.player_id ? ' · ' : '') + (buy.player_id ? esc(buy.player_id) : ''));
     for (const [k, v] of Object.entries(buy.fields || {})) L.push('✉️ ' + esc(k) + ' : ' + esc(v));
-    L.push('📊 ' + (done ? stLabel(t, 'terminee') : stLabel(t, 'en_cours')));
+    L.push('━━━━━━━━━━━━', fill(t.paid, { p: money(buy.price) }), fill(t.balL, { b: money(bal) }));
+    if (!done) L.push('⏳ ' + stLabel(t, 'en_cours').replace(/^⏳\s*/, ''));
     L.push('🆔 <code>' + esc(orderNo || '') + '</code>');
     if (pin) L.push('', fill(t.pinCode, { c: esc(pin) }));
     if (!done) L.push('', t.pendNote);
-    L.push('', fill(t.newBal, { b: money(bal) }));
+    L.push('', t.thanks);
     return L.join('\n');
+  }
+
+  async function rwData(uid) {
+    const [pg, pr, vs] = await Promise.all([
+      db.from('reward_programs').select('*').eq('active', true),
+      db.from('reward_progress').select('program_id,count').eq('user_id', uid),
+      db.from('variants').select('id,label,equivalence_group').limit(3000),
+    ]);
+    const cnt = {}; (pr.data || []).forEach((r) => { cnt[r.program_id] = Number(r.count) || 0; });
+    const vm = {}; (vs.data || []).forEach((v) => { vm[v.id] = v; });
+    return { progs: pg.data || [], cnt, vm };
+  }
+  async function showRewards(chat, t, edit) {
+    if (!chat.user_id) return askIdentify(chat, t, { kind: 'rw' });
+    const { progs, cnt, vm } = await rwData(chat.user_id);
+    if (!progs.length) return out(chat, edit, t.rwTitle + '\n' + t.rwNone, { inline_keyboard: [[{ text: t.rwMine, callback_data: 'rwm' }], [{ text: t.menu, callback_data: 'm' }]] });
+    const L = [t.rwTitle]; const btns = [];
+    for (const p of progs) {
+      const need = Number(p.purchases_required) || 1; const c = Math.min(cnt[p.id] || 0, need);
+      const filled = Math.round((c / need) * 10);
+      const v = vm[p.variant_id]; const r = vm[p.reward_variant_id];
+      L.push('💎 <b>' + esc(v ? v.label : '?') + '</b> → 🎁 <b>' + esc(r ? r.label : '?') + '</b>');
+      L.push('▰'.repeat(filled) + '▱'.repeat(10 - filled) + '  ' + c + '/' + need);
+      if (c >= need) { L.push(t.rwReady); btns.push([{ text: t.rwAsk + ' · ' + (r ? r.label : ''), callback_data: 'rwr:' + p.id }]); }
+      else L.push(fill(t.rwLeft, { n: need - c }));
+      L.push('');
+    }
+    btns.push([{ text: t.rwMine, callback_data: 'rwm' }]); btns.push([{ text: t.menu, callback_data: 'm' }]);
+    return out(chat, edit, L.join('\n'), { inline_keyboard: btns });
+  }
+  async function showMyRewards(chat, t, edit) {
+    if (!chat.user_id) return askIdentify(chat, t, { kind: 'rwm' });
+    const [cl, pd, vs] = await Promise.all([
+      db.from('reward_claims').select('variant_id,pin_code,created_at').eq('user_id', chat.user_id).order('created_at', { ascending: false }).limit(10),
+      db.from('reward_pending').select('id').eq('user_id', chat.user_id).eq('fulfilled', false),
+      db.from('variants').select('id,label').limit(3000),
+    ]);
+    const vm = {}; (vs.data || []).forEach((v) => { vm[v.id] = v.label; });
+    const L = [t.rwMineTitle];
+    const claims = cl.data || []; const wait = (pd.data || []).length;
+    if (wait) L.push(fill(t.rwWait, { n: wait }), '');
+    if (!claims.length && !wait) L.push(t.rwMineNone);
+    for (const c of claims) L.push('🎁 <b>' + esc(vm[c.variant_id] || '') + '</b>\n' + t.rwCode + ' : <code>' + esc(c.pin_code || '') + '</code>\n');
+    return out(chat, edit, L.join('\n'), { inline_keyboard: [[{ text: t.back, callback_data: 'rw' }, { text: t.menu, callback_data: 'm' }]] });
+  }
+  async function requestRewardBot(chat, t, pid, edit) {
+    if (!chat.user_id) return askIdentify(chat, t, { kind: 'rw' });
+    const { data: p } = await db.from('reward_programs').select('*').eq('id', pid).eq('active', true).maybeSingle();
+    const { data: pr } = await db.from('reward_progress').select('count').eq('user_id', chat.user_id).eq('program_id', pid).maybeSingle();
+    if (!p || (Number(pr && pr.count) || 0) < Number(p.purchases_required)) return out(chat, edit, t.rwNotYet, { inline_keyboard: [[{ text: t.back, callback_data: 'rw' }]] });
+    const up = await db.from('reward_progress').upsert({ user_id: chat.user_id, program_id: pid, count: 0, updated_at: new Date().toISOString() });
+    if (up.error) return out(chat, edit, t.orderFail, kbMenuOnly(t));
+    await db.from('reward_pending').insert({ user_id: chat.user_id, program_id: pid, fulfilled: false });
+    try { await ntfy('🎁 Demand Rekonpans (Telegram)', '👤 Kliyan : ' + (chat.name || '') + '\n🎯 Rekonpans mande — ale nan Admin → Demande Rekonpans pou antre yon kòd.', 'high', 'gift'); } catch (_) {}
+    return out(chat, edit, t.rwSent, { inline_keyboard: [[{ text: t.rwMine, callback_data: 'rwm' }, { text: t.menu, callback_data: 'm' }]] });
+  }
+  async function bumpReward(uid, variantId, user) {
+    try {
+      const { progs, vm } = await rwData(uid);
+      const grp = vm[variantId] && vm[variantId].equivalence_group;
+      for (const p of progs) {
+        const pv = vm[p.variant_id];
+        if (!(p.variant_id === variantId || (grp && pv && pv.equivalence_group === grp))) continue;
+        let r = await user.rpc('increment_reward_progress', { p_user_id: uid, p_program_id: p.id });
+        if (r.error) r = await db.rpc('increment_reward_progress', { p_user_id: uid, p_program_id: p.id });
+        if (r.error) { try { await ntfy('⚠️ Erè Reward (bot)', r.error.message, 'high', 'warning'); } catch (_) {} }
+      }
+    } catch (_) {}
   }
   async function executeBuy(chat, t, buy) {
     chat.state = {}; await saveChat(chat);
     try {
       send(chat.chat_id, t.wait);
       const [bal0, user] = await Promise.all([getBalance(chat.user_id), mintUser(chat.user_id)]);
-      if (bal0 < buy.price) return send(chat.chat_id, t.insufficient, kbMenuOnly(t));
+      if (bal0 < buy.price) return send(chat.chat_id, fill(t.insufficient, { h: money(bal0), n: money(buy.price) }), { inline_keyboard: [[{ text: t.rechargeNow, callback_data: 'rec' }], [{ text: t.menu, callback_data: 'm' }]] });
       let order = null; let done = false; let pin = null; let orderNo = null;
       if (buy.mode === 'api' || buy.mode === 'api_pin') {
         orderNo = 'KT-' + Math.random().toString(36).slice(2, 10).toUpperCase();
@@ -828,6 +1075,7 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
         if (error) throw new Error('calc');
         orderNo = data.order_no;
       }
+      if (buy.mode !== 'calc' && buy.variant_id) await bumpReward(chat.user_id, buy.variant_id, user);
       const bal = await getBalance(chat.user_id);
       let msg = orderCard(t, chat, buy, done, orderNo, pin, bal);
       try { await ntfy('🛒 Nouvelle commande (Telegram)', '👤 ' + (chat.name || '') + '\n📦 ' + buy.pname + '\n🎯 ' + buy.vlabel + '\n💰 HTG ' + buy.price + (buy.player_id ? '\n🎮 Player ID : ' + buy.player_id : '') + (buy.player_name ? '\n✅ Non kont : ' + buy.player_name : '') + '\n📊 ' + (done ? 'Terminée' : 'En cours') + '\n🆔 #' + (orderNo || ''), 'high', 'shopping_cart'); } catch (_) {}
@@ -947,14 +1195,14 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
         if (opts.length > 1) return send(chat.chat_id, t.pickVariant, { inline_keyboard: [...opts.slice(0, 8).map((o) => [{ text: o.p.name + (o.v ? ' · ' + o.v.label + ' · ' + money(o.v.price) : ''), callback_data: o.v ? 'v:' + o.v.id : 'p:' + o.p.id }]), [{ text: t.menu, callback_data: 'm' }]] });
         return listProducts(chat, t, 0);
       }
-      case 'question': if (u.answer) return send(chat.chat_id, esc(u.answer), kbMenu(t)); return send(chat.chat_id, t.notSure, kbMenu(t));
-      default: return send(chat.chat_id, t.notSure, kbMenu(t));
+      case 'question': if (u.answer) return send(chat.chat_id, esc(u.answer), kbMenu(t)); return send(chat.chat_id, t.notSure, kbWithWa(t));
+      default: return send(chat.chat_id, t.notSure, kbWithWa(t));
     }
   }
 
   async function human(chat, t, text) {
     try { await ntfy('🙋 Telegram: kliyan bezwen yon moun', '👤 ' + (chat.name || 'Pa idantifye') + (chat.user_id ? '\n🆔 ' + chat.user_id : '') + '\n💬 ' + String(text || '').slice(0, 300) + '\n📱 chat_id: ' + chat.chat_id, 'high', 'raising_hand'); } catch (_) {}
-    return send(chat.chat_id, t.humanOk + '\n\n' + t.waTxt + '\n' + WA_LINK, { inline_keyboard: [[{ text: t.waBtn, url: WA_LINK }], [{ text: t.menu, callback_data: 'm' }]] });
+    return send(chat.chat_id, t.humanOk + '\n\n' + t.waTxt, { inline_keyboard: [[{ text: t.waBtn, url: WA_LINK }], [{ text: t.menu, callback_data: 'm' }]] });
   }
 
   /* ----- notifikasyon estati (webhook DB) ----- */
@@ -1014,11 +1262,23 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy }) {
         if (kind === 's') { if (T[arg]) { chat.lang = arg; t = T[arg]; await saveChat(chat); } return showMenu(chat, t, edit); }
         if (kind === 'm') { chat.state = {}; await saveChat(chat); return showMenu(chat, t, edit); }
         if (kind === 'g') return out(chat, edit, t.pickLang, { inline_keyboard: [LANGS.map(([c, n]) => ({ text: n, callback_data: 's:' + c })), [{ text: t.menu, callback_data: 'm' }]] });
-        if (kind === 'h') return out(chat, edit, t.helpTxt, { inline_keyboard: [[{ text: t.buy, url: SITE }], [{ text: t.waBtn, url: WA_LINK }], [{ text: t.menu, callback_data: 'm' }]] });
+        if (kind === 'h') return out(chat, edit, t.helpTxt, { inline_keyboard: [[{ text: t.buy, url: SITE }], [{ text: t.waBtn, url: WA_LINK }], [{ text: t.human, callback_data: 'hum' }], [{ text: t.menu, callback_data: 'm' }]] });
         if (kind === 'l') return listProducts(chat, t, arg, edit);
         if (kind === 'p') return showProduct(chat, t, arg, edit);
         if (kind === 'conn') return askIdentify(chat, t, null);
+        if (kind === 'set') {
+          if (!chat.user_id) return showMenu(chat, t, edit);
+          return out(chat, edit, t.setTitle, { inline_keyboard: [[{ text: t.myAcct, callback_data: 'acc' }, { text: t.lang, callback_data: 'g' }], [{ text: t.outBtn, callback_data: 'out' }, { text: t.menu, callback_data: 'm' }]] });
+        }
+        if (kind === 'acc') {
+          if (!chat.user_id) return showMenu(chat, t, edit);
+          const { data: pr } = await db.from('profiles').select('name,public_id').eq('id', chat.user_id).maybeSingle();
+          return out(chat, edit, fill(t.acctInfo, { n: esc((pr && pr.name) || chat.name || ''), id: esc((pr && pr.public_id) || '') }), { inline_keyboard: [[{ text: t.back, callback_data: 'set' }, { text: t.menu, callback_data: 'm' }]] });
+        }
         if (kind === 'out') { chat.user_id = null; chat.name = null; chat.state = {}; chat.pin_fail = 0; chat.locked_until = null; await saveChat(chat); return send(chat.chat_id, t.outDone); }
+        if (kind === 'rw') return showRewards(chat, t, edit);
+        if (kind === 'rwm') return showMyRewards(chat, t, edit);
+        if (kind === 'rwr') return requestRewardBot(chat, t, arg, edit);
         if (kind === 'tut') return showTutorials(chat, t, edit);
         if (kind === 'tu') return sendTutorial(chat, t, arg);
         if (kind === 'rcgo') return rcAskAmount(chat, t);
@@ -1063,8 +1323,12 @@ export async function webReply(deps, body) {
     const method = String(u).split('/').pop();
     if (method === 'getFile') return { json: async () => ({ ok: !!photoBytes, result: { file_path: 'web.jpg' } }) };
     let b = {};
-    try { b = JSON.parse((o && o.body) || '{}'); } catch (_) {}
+    try {
+      if (o && o.body && typeof o.body !== 'string' && typeof o.body.get === 'function') { b = { caption: o.body.get('caption') || '', reply_markup: JSON.parse(o.body.get('reply_markup') || 'null') }; }
+      else b = JSON.parse((o && o.body) || '{}');
+    } catch (_) {}
     const id = base + (++seq);
+    if (method === 'sendPhoto') { msgs.push({ m: 'send', id, text: b.caption || '', kb: b.reply_markup || null }); return { json: async () => ({ ok: true, result: { message_id: id } }) }; }
     if (method === 'sendMessage') msgs.push({ m: 'send', id, text: b.text || '', kb: b.reply_markup || null });
     else if (method === 'editMessageText') msgs.push({ m: 'edit', id: b.message_id, text: b.text || '', kb: b.reply_markup || null });
     else if (method === 'sendVideo') msgs.push({ m: 'video', id, video: b.video, text: b.caption || '', kb: b.reply_markup || null });
@@ -1109,10 +1373,21 @@ if (typeof Deno !== 'undefined' && Deno.serve) {
     const ntfy = async (title, message, priority, tag) => {
       try {
         const { data } = await db.from('site_content').select('content').eq('key', 'payment_settings').maybeSingle();
-        const topic = JSON.parse(data?.content || '{}').ntfyTopic;
-        if (!topic) return;
-        await fetch('https://ntfy.sh/' + topic, { method: 'POST', body: message, headers: { Title: title.replace(/[^\x00-\x7F]/g, '').trim() || 'Kerry Topup', Priority: priority || 'high', Tags: tag || 'bell' } });
-      } catch (_) {}
+        let cfg = data?.content; if (typeof cfg === 'string') { try { cfg = JSON.parse(cfg); } catch (_) { cfg = {}; } }
+        const topic = String((cfg && cfg.ntfyTopic) || '').trim();
+        if (!topic) { console.error('ntfy: pa gen ntfyTopic'); return; }
+        const pri = { urgent: 5, high: 4, default: 3, low: 2, min: 1 }[priority || 'high'] || 4;
+        let lastErr = '';
+        for (let i = 0; i < 3; i++) {
+          try {
+            const r = await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic, title: title || 'Kerry Topup', message, priority: pri, tags: [tag || 'bell'] }) });
+            if (r.ok) return;
+            lastErr = r.status + ' ' + (await r.text().catch(() => '')).slice(0, 200);
+          } catch (e) { lastErr = String(e && e.message || e); }
+          await new Promise((res) => setTimeout(res, 700));
+        }
+        console.error('ntfy echwe:', lastErr);
+      } catch (e) { console.error('ntfy erè:', e && e.message || e); }
     };
     const groq = async (messages) => {
       const key = Deno.env.get('GROQ_API_KEY');
