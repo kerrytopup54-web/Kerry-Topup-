@@ -652,7 +652,7 @@ async function sha256hex(s) {
 }
 
 /* ---------------- Asistan: repons pou mo kouran (achte / topup) ---------------- */
-const ASSISTANT_NAME = 'Kerry Assistant';
+const ASSISTANT_NAME = 'Touski';
 const A = {
   ht: {
     want: '👋 Bonjou! Mwen se <b>' + ASSISTANT_NAME + '</b>, asistan <b>Kerry Topup Official</b>.\nOu di : <i>« {q} »</i> — se byen, mwen kapab ede w!\n\nMen mwen gen yon kesyon pou ou : <b>ki pwodwi ou bezwen achte?</b> 👇',
@@ -1440,7 +1440,11 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy, waPush }) {
   async function mentionedProducts(text) {
     const nt = norm(text);
     const list = await loadProducts();
-    return list.filter((p) => { const pn = norm(String(p.name).replace(/\(.*?\)/g, '')); return pn.length >= 4 && nt.includes(pn); });
+    const base = (p) => norm(String(p.name).replace(/\(.*?\)/g, ''));
+    const hit = list.filter((p) => { const pn = base(p); return pn.length >= 4 && nt.includes(pn); });
+    if (!hit.length) return hit;
+    const keys = hit.map(base);
+    return list.filter((p) => hit.includes(p) || keys.some((k) => norm(p.name).startsWith(k)));
   }
 
   /* Kliyan di li vle achte/topup san li pa di ki pwodwi: asistan an poze kesyon an */
