@@ -1,3 +1,4 @@
+// ===== KERRY BOT V2 ✅ TOUSKI + FREE FIRE PLIZYE PWODWI — 2026-12-01 =====
 // ============================================================
 // telegram-bot — Kerry Topup (ETAP 2)
 // Menu, pwodwi, ID + PIN, balans, kòmand, tèks lib (IA), achte, moun reyèl.
