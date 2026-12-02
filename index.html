@@ -27,7 +27,7 @@ window.KT_NATCASH_ICON_SRC = "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 <meta name="twitter:description" content="Tout Top-up ou bezwen yo, yon sèl kote! Rapid • Sékirisé • Fiyab.">
 <meta name="twitter:image" content="https://kerrytopup.com/billboard-og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F8F5;
@@ -175,6 +175,36 @@ input,textarea,select{font-family:'Inter',sans-serif;}
 }
 .chip.active{background:var(--green-dim);border-color:var(--green);color:var(--green);}
 
+.xmas-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 18px;padding:12px 8px;border-radius:16px;background:radial-gradient(ellipse at center,rgba(201,162,75,.16),rgba(201,162,75,0) 70%);}
+.xmas-head .ln{flex:1;max-width:80px;height:1px;background:linear-gradient(90deg,transparent,#C9A24B);position:relative;}
+.xmas-head .ln.r{background:linear-gradient(270deg,transparent,#C9A24B);}
+.xmas-head .ln::after{content:'◆';position:absolute;right:-2px;top:50%;transform:translateY(-52%);font-size:7px;color:#C9A24B;}
+.xmas-head .ln.r::after{right:auto;left:-2px;}
+.xmas-head .sp{font-size:15px;color:#C9A24B;animation:xmTw 2.4s ease-in-out infinite;}
+.xmas-head .sp:last-of-type{animation-delay:1.2s;}
+.xmas-head h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:25px;letter-spacing:.3px;white-space:nowrap;background:linear-gradient(100deg,#8A6417 0%,#D9B25A 40%,#8A6417 60%,#C9A24B 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:xmSh 5s linear infinite;}
+html.dark .xmas-head h2{background-image:linear-gradient(100deg,#C9A24B 0%,#FFE9A8 40%,#C9A24B 60%,#E6C46A 100%);}
+@keyframes xmTw{0%,100%{opacity:.45;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+@keyframes xmSh{0%{background-position:0 0}100%{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.xmas-head .sp,.xmas-head h2{animation:none}}
+.xm-hero{position:relative;width:100%;height:290px;margin-top:14px;overflow:hidden;background:#fff;color:#0B5A2E;text-align:center;border-bottom:2px solid #D4AF37;}
+html.dark .xm-hero{background:#fff;}
+.xm-hero .back{position:absolute;top:12px;left:12px;z-index:6;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #E3E8E0;border-radius:50%;width:38px;height:38px;box-shadow:0 2px 8px rgba(0,0,0,.18);}
+.xm-hero .bl{position:absolute;top:0;width:1.5px;background:linear-gradient(#E8CF7A,#B8902B);transform-origin:50% 0;animation:xmSw 3s ease-in-out infinite;}
+.xm-hero .bl i{position:absolute;left:50%;bottom:-34px;width:34px;height:34px;margin-left:-17px;border-radius:50%;box-shadow:0 4px 8px rgba(0,0,0,.3),inset -3px -4px 6px rgba(0,0,0,.25);}
+.xm-hero .bl i::before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:8px;margin-left:-6px;border-radius:2px;background:linear-gradient(#F1DC8E,#B8902B);}
+.xm-hero .bl i::after{content:'';position:absolute;top:6px;left:8px;width:9px;height:6px;border-radius:50%;background:rgba(255,255,255,.65);transform:rotate(-30deg);}
+.xm-hero .bl.r i{background:radial-gradient(circle at 35% 30%,#FF7A7A,#D31F2E 55%,#8F0F1B);}
+.xm-hero .bl.g i{background:radial-gradient(circle at 35% 30%,#FFF1B0,#E2B93B 55%,#9A741A);}
+.xm-hero .big{position:absolute;top:-2px;width:92px;height:auto;transform-origin:50% 0;animation:xmSw 2.8s ease-in-out infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));}
+.xm-hero .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:92px 30px 0;}
+.xm-hero .k{font-size:11px;letter-spacing:5px;font-weight:800;text-transform:uppercase;color:#0C8A45;}
+.xm-hero .t2{font-size:11px;letter-spacing:3.5px;font-weight:700;text-transform:uppercase;color:#B8892A;margin-top:10px;}
+.xm-hero .sp{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px;line-height:1.12;margin:8px 0 0;color:#0B5A2E;max-width:100%;word-break:break-word;}
+.xm-hero .dv{width:76px;height:2px;margin:10px auto 8px;background:linear-gradient(90deg,transparent,#D4AF37,transparent);}
+.xm-hero .t3{font-size:10px;letter-spacing:2.5px;font-weight:600;text-transform:uppercase;color:#5C6B60;}
+@keyframes xmSw{0%,100%{transform:rotate(-3.5deg)}20%{transform:rotate(3deg)}45%{transform:rotate(-2.5deg)}70%{transform:rotate(3.2deg)}}
+@media (prefers-reduced-motion:reduce){.xm-hero .bl,.xm-hero .big{animation:none}}
 .cat-heading{display:flex;align-items:center;gap:10px;margin:22px 0 14px;}
 .cat-heading:first-child{margin-top:0;}
 .cat-heading .bar{width:4px;height:18px;background:var(--green);border-radius:2px;flex-shrink:0;}
@@ -1412,7 +1442,7 @@ function detectLang(){
 let currentLang = detectLang();
 const TRANSLATIONS = {
   ht: {
-    nav_shop:'Boutik', nav_wallet:'Wallet', nav_commandes:'Kòmand', nav_historique:'Historique', nav_redeem:'Redeem Free Fire',
+    xmas_title:'Bòn fèt Nwèl', xmas_special:'Espesyal', xmas_tag:'Tonton Nwèl pote kado', xmas_sub:'Rapid • Fasil • Fyab • Sekirize', nav_shop:'Boutik', nav_wallet:'Wallet', nav_commandes:'Kòmand', nav_historique:'Historique', nav_redeem:'Redeem Free Fire',
     wallet_title:'Wallet', wallet_sub:'Jere balans ak tranzaksyon ou', wallet_balance:'Balans Aktyèl',
     wallet_secure:'100% Sekirize', tab_recharge:'Recharge', tab_transfert:'Transfert', tab_historique:'Historique',
     btn_buy_now:'Acheter maintenant', btn_add_cart:'Ajouter au panier', btn_send:'Voye demand lan', btn_view_order:'👁️ Voir kòmand lan',
@@ -1620,7 +1650,7 @@ const TRANSLATIONS = {
     tuto_popup_title:'Tutoriel Kerry Topup', tuto_popup_sub:'Men tutoriel enpòtan pou itilize Kerry Topup byen', btn_later:'Pita',
   },
   fr: {
-    nav_shop:'Boutique', nav_wallet:'Portefeuille', nav_commandes:'Commandes', nav_historique:'Historique', nav_redeem:'Redeem Free Fire',
+    xmas_title:'Joyeux Noël', xmas_special:'Spécial', xmas_tag:'Tonton Noël apporte des cadeaux', xmas_sub:'Rapide • Facile • Fiable • Sécurisé', nav_shop:'Boutique', nav_wallet:'Portefeuille', nav_commandes:'Commandes', nav_historique:'Historique', nav_redeem:'Redeem Free Fire',
     wallet_title:'Portefeuille', wallet_sub:'Gérez votre solde et vos transactions', wallet_balance:'Solde Actuel',
     wallet_secure:'100% Sécurisé', tab_recharge:'Recharger', tab_transfert:'Transfert', tab_historique:'Historique',
     btn_buy_now:'Acheter maintenant', btn_add_cart:'Ajouter au panier', btn_send:'Envoyer la demande', btn_view_order:'👁️ Voir la commande',
@@ -1828,7 +1858,7 @@ const TRANSLATIONS = {
     tuto_popup_title:'Tutoriel Kerry Topup', tuto_popup_sub:'Voici les tutoriels indispensables pour bien utiliser Kerry Topup', btn_later:'Plus tard',
   },
   en: {
-    nav_shop:'Shop', nav_wallet:'Wallet', nav_commandes:'Orders', nav_historique:'History', nav_redeem:'Redeem Free Fire',
+    xmas_title:'Merry Christmas', xmas_special:'Special', xmas_tag:'Santa brings gifts', xmas_sub:'Fast • Easy • Reliable • Secure', nav_shop:'Shop', nav_wallet:'Wallet', nav_commandes:'Orders', nav_historique:'History', nav_redeem:'Redeem Free Fire',
     wallet_title:'Wallet', wallet_sub:'Manage your balance and transactions', wallet_balance:'Current Balance',
     wallet_secure:'100% Secure', tab_recharge:'Recharge', tab_transfert:'Transfer', tab_historique:'History',
     btn_buy_now:'Buy now', btn_add_cart:'Add to cart', btn_send:'Send request', btn_view_order:'👁️ View order',
@@ -2036,7 +2066,7 @@ const TRANSLATIONS = {
     tuto_popup_title:'Kerry Topup Tutorial', tuto_popup_sub:'Here are the essential tutorials to use Kerry Topup well', btn_later:'Later',
   },
   es: {
-    nav_shop:'Tienda', nav_wallet:'Billetera', nav_commandes:'Pedidos', nav_historique:'Historial', nav_redeem:'Redeem Free Fire',
+    xmas_title:'Feliz Navidad', xmas_special:'Especial', xmas_tag:'Papá Noel trae regalos', xmas_sub:'Rápido • Fácil • Confiable • Seguro', nav_shop:'Tienda', nav_wallet:'Billetera', nav_commandes:'Pedidos', nav_historique:'Historial', nav_redeem:'Redeem Free Fire',
     wallet_title:'Billetera', wallet_sub:'Gestiona tu saldo y tus transacciones', wallet_balance:'Saldo Actual',
     wallet_secure:'100% Seguro', tab_recharge:'Recargar', tab_transfert:'Transferencia', tab_historique:'Historial',
     btn_buy_now:'Comprar ahora', btn_add_cart:'Añadir al carrito', btn_send:'Enviar solicitud', btn_view_order:'👁️ Ver pedido',
@@ -3286,7 +3316,7 @@ function subscribeToSupportMessages(conversationId){
         const m = payload.new;
         if(m.sender === 'admin'){
           addSupportMessage('admin', m.content, true, { id:m.id, reactions:m.reactions, deleted:!!m.deleted });
-          if(!supportChatOpen){ updateSupportFabBadge(); }
+          if(!supportChatOpen){ updateSupportFabBadge(); if(!m.deleted) ktFabTip('support', m.content); }
           else { sb.from('support_messages').update({ read_by_customer:true }).eq('id', m.id); }
         }
       })
@@ -3300,6 +3330,45 @@ function subscribeToSupportMessages(conversationId){
   });
 }
 
+
+/* ===== Bil apèsi mesaj sou bouton chat la ===== */
+const KT_FABTIP_T = {
+  support:{ht:'💬 Support',fr:'💬 Support',en:'💬 Support',es:'💬 Soporte'},
+  community:{ht:'👥 Kominote',fr:'👥 Communauté',en:'👥 Community',es:'👥 Comunidad'},
+  photo:{ht:'📷 Foto',fr:'📷 Photo',en:'📷 Photo',es:'📷 Foto'}
+};
+let __ktFabTipTimer = null;
+function ktFabTip(kind, content, who){
+  try{
+    if(typeof supportChatOpen !== 'undefined' && supportChatOpen) return;
+    let txt = String(content || '').replace(/\s+/g,' ').trim();
+    if(!txt) return;
+    const L = (typeof currentLang !== 'undefined' && currentLang) || 'ht';
+    if(/^https?:\/\/\S+$/i.test(txt)) txt = (KT_FABTIP_T.photo[L] || KT_FABTIP_T.photo.ht);
+    if(txt.length > 38) txt = txt.slice(0, 38).trim() + '…';
+    let tip = document.getElementById('ktFabTip');
+    if(!tip){
+      tip = document.createElement('div'); tip.id = 'ktFabTip';
+      tip.style.cssText = 'position:fixed;bottom:116px;right:74px;z-index:61;background:#fff;color:#14181c;border-radius:16px 16px 4px 16px;box-shadow:0 8px 22px rgba(0,0,0,.18);padding:9px 14px;max-width:230px;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;';
+      tip.onclick = function(){
+        const k = tip.getAttribute('data-kind');
+        tip.style.opacity = '0'; tip.style.pointerEvents = 'none';
+        try{ if(!supportChatOpen) toggleSupportChat(); }catch(e){}
+        setTimeout(() => { try{ window.kcCommunity && window.kcCommunity.setTab(k === 'community' ? 'community' : 'support'); }catch(e){} }, 400);
+      };
+      document.body.appendChild(tip);
+    }
+    tip.setAttribute('data-kind', kind);
+    tip.innerHTML = '<div style="font-size:10.5px;color:#0a9e3d;font-weight:800;margin-bottom:2px;"></div><div style="font-size:12.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>';
+    tip.firstChild.textContent = (KT_FABTIP_T[kind][L] || KT_FABTIP_T[kind].ht);
+    tip.lastChild.textContent = (who ? who + ' : ' : '') + txt;
+    tip.style.pointerEvents = 'auto';
+    void tip.offsetWidth; tip.style.opacity = '1'; tip.style.transform = 'translateY(0)';
+    clearTimeout(__ktFabTipTimer);
+    __ktFabTipTimer = setTimeout(() => { tip.style.opacity = '0'; tip.style.pointerEvents = 'none'; }, 6000);
+  }catch(e){}
+}
+window.ktFabTip = ktFabTip;
 function updateSupportFabBadge(){
   const badge = document.getElementById('supportFabBadge');
   if(!badge) return;
@@ -6487,7 +6556,7 @@ async function syncLocalUserFromAuth(authUser, fallbackName){
   let newReferralCode = null;
   if(!profile && !profileFetchFailed){
     try{
-      newReferralCode = await generateUniqueReferralCode(name);
+      try{ newReferralCode = await generateUniqueReferralCode(name); }catch(e){ newReferralCode = null; try{ sendNtfyNotification('⚠️ Erè kreyasyon pwofil (kòd referans)', '📧 ' + authUser.email + '\n🛠️ ' + (e?.message||e), 'high', 'warning'); }catch(_){} }
       let referredByUserId = null;
       const pendingRef = localStorage.getItem('kt_pending_ref_code');
       if(pendingRef){
@@ -6496,8 +6565,13 @@ async function syncLocalUserFromAuth(authUser, fallbackName){
         if(sponsor && sponsor.id !== authUser.id){ referredByUserId = sponsor.id; }
         localStorage.removeItem('kt_pending_ref_code');
       }
-      await sb.from('profiles').insert({ id: authUser.id, name, email: authUser.email, is_admin: false, is_super_admin: false, referral_code: newReferralCode, referred_by: referredByUserId });
-    }catch(e){ /* best-effort — row may already exist from a race, or RLS may need adjustment */ }
+      const _ins = await sb.from('profiles').insert({ id: authUser.id, name, email: authUser.email, is_admin: false, is_super_admin: false, referral_code: newReferralCode, referred_by: referredByUserId });
+      if(_ins && _ins.error){
+        let _err2 = null;
+        try{ const _r2 = await sb.from('profiles').insert({ id: authUser.id, name, email: authUser.email, is_admin: false, is_super_admin: false }); _err2 = _r2 && _r2.error; }catch(e2){ _err2 = e2; }
+        try{ sendNtfyNotification('⚠️ Erè kreyasyon pwofil', '📧 ' + authUser.email + '\n🛠️ 1è esè: ' + (_ins.error.message||'') + '\n🔁 2yèm esè: ' + (_err2 ? (_err2.message||String(_err2)) : 'OK'), 'high', 'warning'); }catch(_){}
+      }
+    }catch(e){ try{ sendNtfyNotification('⚠️ Erè kreyasyon pwofil', '📧 ' + authUser.email + '\n🛠️ ' + (e?.message||e), 'high', 'warning'); }catch(_){} }
     await grantWelcomeBonusIfEligible(authUser.id, authUser.email);
     sendNtfyNotification('🆕 Nouvo kliyan', '👤 Non : ' + name + '\n📧 Imèl : ' + authUser.email, 'default', 'bust_in_silhouette');
   } else if(profile){
@@ -7104,7 +7178,7 @@ function render(){
   const heroWrap = document.getElementById('productHeroWrap');
   if(currentPage === 'product'){
     const p = state.products.find(x=>x.id===viewingProductId);
-    heroWrap.innerHTML = p && p.image ? `
+    heroWrap.innerHTML = p && ktXmasOn() ? ktXmasHeroHtml(p) : p && p.image ? `
       <div style="position:relative;width:100%;height:290px;margin-top:14px;background:#0B0F0C;">
         <img src="${p.image.replace(/"/g,'')}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;display:block;">
         <button onclick="goPage('shop')" style="position:absolute;top:12px;left:12px;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:38px;height:38px;box-shadow:0 2px 8px rgba(0,0,0,0.25);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11151A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
@@ -7555,8 +7629,40 @@ function renderBottomNav(){
 }
 
 /* ================= SHOP PAGE ================= */
+function ktXmasBall(kind, style){
+  const gold = kind === 'gold';
+  const c1 = gold ? '#F8E8A6' : '#FF7B7B', c2 = gold ? '#DDB34C' : '#C8202F', c3 = gold ? '#9C721B' : '#760B17';
+  const id = 'xb' + kind;
+  return `<svg class="big" viewBox="0 0 120 190" style="${style}" aria-hidden="true">
+    <defs>
+      <radialGradient id="${id}g" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
+      <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#9C721B"/><stop offset=".5" stop-color="#F6E4A0"/><stop offset="1" stop-color="#A47A1F"/></linearGradient>
+      <filter id="${id}f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="${gold ? 3 : 9}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -5.1" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in"/></filter>
+    </defs>
+    <path d="M60 0 V64" stroke="#E0262F" stroke-width="6"/>
+    <path d="M60 52 C 28 22, 8 42, 26 56 C 38 64, 54 58, 60 52 C 66 58, 82 64, 94 56 C 112 42, 92 22, 60 52 Z" fill="#E8262F"/>
+    <path d="M60 52 C 40 62, 30 82, 24 96 M60 52 C 80 62, 90 82, 96 96" stroke="#C81822" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="52" r="6" fill="#C81822"/>
+    <rect x="48" y="64" width="24" height="16" rx="3" fill="url(#${id}c)"/>
+    <circle cx="60" cy="130" r="52" fill="url(#${id}g)"/>
+    <circle cx="60" cy="130" r="52" fill="#fff" filter="url(#${id}f)" opacity=".9"/>
+    <ellipse cx="42" cy="104" rx="14" ry="9" fill="#fff" opacity=".3" transform="rotate(-35 42 104)"/>
+  </svg>`;
+}
+function ktXmasHeroHtml(p){
+  return `<div class="xm-hero">
+    ${ktXmasBall('gold','left:14%;margin-left:-8px;')}${ktXmasBall('red','right:6%;animation-delay:-1.1s;')}
+    <div class="bl r" style="left:31%;height:30px;animation-delay:-.6s;"><i style="width:26px;height:26px;margin-left:-13px;bottom:-26px;"></i></div>
+    <div class="bl g" style="left:68%;height:20px;animation-delay:-1.7s;"><i style="width:26px;height:26px;margin-left:-13px;bottom:-26px;"></i></div>
+    <div class="bl g" style="left:4%;height:62px;animation-delay:-2.2s;"><i style="width:22px;height:22px;margin-left:-11px;bottom:-22px;"></i></div>
+    <button class="back" onclick="goPage('shop')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C8A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="in"><div class="k">Kerry Topup</div><div class="t2">${t('xmas_tag')}</div><div class="sp">${t('xmas_special')} ${escapeHtml(p.name)}</div><div class="dv"></div><div class="t3">${t('xmas_sub')}</div></div>
+  </div>`;
+}
+function ktXmasOn(){ const n = new Date(); return n >= new Date(n.getFullYear(), 11, 1) && n < new Date(n.getFullYear() + 1, 0, 1); }
 function pageShop(){
-  return `<div id="promoBannerBox"></div><div id="shopGrid"></div>`;
+  const xm = ktXmasOn() ? `<div class="xmas-head"><span class="ln"></span><span class="sp">✦</span><h2>${t('xmas_title')}</h2><span class="sp">✦</span><span class="ln r"></span></div>` : '';
+  return xm + `<div id="promoBannerBox"></div><div id="shopGrid"></div>`;
 }
 
 let shopHasRenderedOnce = false;
@@ -7824,7 +7930,7 @@ function pageProduct(){
   else if(p.type === 'api_topup' && !ktIsApiPinProduct(p)){ inner = renderApiTopupSheet(p); }
   else { inner = renderVariantSheet(p); }
   inner = inner.replace('<div class="sheet-handle"></div>', '');
-  return `${p.image ? '' : '<button onclick="goPage(\'shop\')" style="display:inline-flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:20px;color:var(--text);padding:8px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;width:auto;">🚪 Retounen</button>'}${inner}`;
+  return `${(p.image || ktXmasOn()) ? '' : '<button onclick="goPage(\'shop\')" style="display:inline-flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:20px;color:var(--text);padding:8px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;width:auto;">🚪 Retounen</button>'}${inner}`;
 }
 function renderApiTopupSheet(p){
   const sv = sortedVariants(p);
@@ -15899,7 +16005,7 @@ async function fetchAllOrdersForAdmin(){
         byUser[o.user_id].push({
           id:o.id, orderNo:o.order_no, type:o.type, status:o.status, product:o.product, variant:o.variant,
           price:Number(o.price), pin:o.pin_code, fields:o.fields, montantUSD:o.montant_usd, fraisUSD:o.frais_usd, date:o.created_at,
-          adminResponse:o.admin_response
+          adminResponse:o.admin_response, playerId:o.player_id, serverId:o.server_id, playerName:o.player_name
         });
       });
       state.orders = byUser;
@@ -18491,7 +18597,7 @@ function onRemoteInsert(m){
     appendRow(m); if(near || mine) feed.scrollTop = feed.scrollHeight;
   }
   if(viewing) markSeen();
-  else if(!mine && !kc.me.muted){ kc.unread++; if(mentionsMe(m)) kc.mentUnread = true; updateUnread(); }
+  else if(!mine && !kc.me.muted){ kc.unread++; if(mentionsMe(m)) kc.mentUnread = true; updateUnread(); try{ if(!m.deleted && window.ktFabTip) window.ktFabTip('community', m.content, (m.name||'').split(' ')[0]); }catch(e){} }
 }
 function onRemoteUpdate(m){
   if(!m || !kc.byId.has(m.id)) return;
