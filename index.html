@@ -84,7 +84,7 @@ input,textarea,select{font-family:'Inter',sans-serif;}
 .app{
   width:100%;min-height:100vh;position:relative;
   display:flex;flex-direction:column;
-  padding-bottom:78px;
+  padding-bottom:100px;
   background:linear-gradient(180deg, rgba(15,166,84,0.03), transparent 200px);
 }
 
@@ -218,12 +218,13 @@ html.dark .xm-hero{background:#fff;}
 @media (min-width:640px){.prod-grid{grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));gap:18px;}}
 @media (min-width:1024px){.prod-grid{grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));gap:22px;}}
 .prod-card{
-  background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--panel);border:1px solid var(--panel);border-radius:28px;overflow:hidden;padding:9px 9px 6px;
+  box-shadow:0 1px 0 rgba(0,0,0,0.02),0 8px 22px rgba(20,24,28,0.06);
   display:flex;flex-direction:column;cursor:pointer;
 }
 .prod-cover{
   height:135px;display:flex;align-items:center;justify-content:center;
-  font-size:30px;position:relative;
+  font-size:30px;position:relative;border-radius:20px;overflow:hidden;
   box-shadow:inset 0 -10px 14px -8px rgba(0,0,0,0.14);
 }
 .prod-badge{
@@ -231,7 +232,7 @@ html.dark .xm-hero{background:#fff;}
   font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:0.04em;
 }
 .prod-badge.hot{background:#E23B57;color:#fff;}
-.prod-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;}
+.prod-body{padding:10px 6px 8px;flex:1;display:flex;flex-direction:column;}
 .prod-name{font-weight:700;font-size:13px;margin-bottom:2px;}
 .prod-sub{font-size:11px;color:var(--muted);margin-bottom:10px;}
 .prod-foot{display:flex;align-items:center;justify-content:space-between;}
@@ -267,15 +268,38 @@ html.dark .xm-hero{background:#fff;}
 .variant-item .vname{font-weight:600;font-size:13.5px;}
 .variant-item .vstock{font-size:10.5px;color:var(--muted);margin-top:2px;}
 .variant-item .vprice{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--green);font-size:14.5px;}
-.variant-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.variant-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-bottom:18px;}
 .variant-tile{
-  position:relative;padding:14px 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--panel-2);cursor:pointer;text-align:center;
-  transition:border-color .12s, background .12s;
+  position:relative;padding:16px 12px;border-radius:20px;border:2px solid #dcefe3;background:linear-gradient(180deg,#fff,#f6fbf8);cursor:pointer;text-align:center;
+  box-shadow:0 6px 16px rgba(15,166,84,.08),inset 0 1px 0 #fff;
+  transition:border-color .12s, background .12s, box-shadow .12s;
 }
-.variant-tile.selected{border-color:var(--green);background:var(--green-dim);}
+.variant-tile.selected{border:2.5px solid transparent;background:linear-gradient(#effaf3,#e3f6ea) padding-box,linear-gradient(135deg,#0fa654,#e23b57 60%,#0fa654) border-box;box-shadow:0 8px 22px rgba(226,59,87,.22);}
+.variant-tile.selected > div[style*="border-radius:50%"]{top:-9px!important;right:-7px!important;width:26px!important;height:26px!important;background:linear-gradient(135deg,#e23b57,#b3202f)!important;font-size:14px!important;font-weight:800;box-shadow:0 4px 10px rgba(226,59,87,.4);border:2px solid #fff;}
+html.dark .variant-tile{background:var(--panel-2);border:1.5px solid var(--line);box-shadow:none;}
+html.dark .variant-tile.selected{background:var(--green-dim) padding-box,linear-gradient(135deg,#0fa654,#e23b57 60%,#0fa654) border-box;border:2.5px solid transparent;box-shadow:none;}
 .variant-tile .vname{font-weight:700;font-size:14px;margin-bottom:4px;}
 .variant-tile .vprice{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--green);font-size:15px;}
 .variant-tile .vstock{font-size:10px;color:var(--muted);margin-top:3px;}
+
+/* ---- Kalkilatris (style A + montan rapid) ---- */
+.kt-calc-in{display:flex;align-items:center;border:2px solid #dcefe3;border-radius:20px;padding:6px 8px 6px 18px;background:linear-gradient(180deg,#fff,#f6fbf8);box-shadow:0 6px 16px rgba(15,166,84,.08);}
+.field-uid .kt-calc-in input{flex:1;min-width:0;border:0!important;background:transparent!important;outline:none;font-size:30px!important;font-weight:800;padding:6px 0!important;color:var(--text);}
+.kt-calc-in span{background:#e8f7ee;color:#0a7a35;font-weight:800;border-radius:14px;padding:10px 14px;font-size:14px;}
+.kt-calc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.kt-chip{font-weight:700;font-size:13px;padding:9px 15px;border-radius:999px;background:#f1f3f2;border:2px solid transparent;color:inherit;}
+.kt-chip.on{background:#e8f7ee;color:#0a7a35;border-color:#17c964;}
+.kt-calc-sum{border-radius:22px;padding:12px 16px;background:#f6f8f7;margin-bottom:12px;}
+.kt-calc-row{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:#4b5259;}
+.kt-calc-row b{color:var(--text);}
+.kt-calc-total{border-radius:24px;padding:16px 18px;margin-bottom:14px;border:2.5px solid transparent;background:linear-gradient(#effaf3,#e3f6ea) padding-box,linear-gradient(135deg,#0fa654,#e23b57 60%,#0fa654) border-box;box-shadow:0 8px 22px rgba(226,59,87,.2);}
+.kt-calc-total small{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.kt-calc-total div{font-size:30px;font-weight:800;color:var(--green);margin-top:2px;}
+html.dark .kt-calc-in{background:var(--panel-2);border-color:var(--line);box-shadow:none;}
+html.dark .kt-calc-in span{background:var(--green-dim);}
+html.dark .kt-chip{background:var(--panel-2);}
+html.dark .kt-calc-sum{background:var(--panel-2);}
+html.dark .kt-calc-total{background:var(--green-dim) padding-box,linear-gradient(135deg,#0fa654,#e23b57 60%,#0fa654) border-box;box-shadow:none;}
 .field-uid{margin-bottom:16px;}
 .field-uid label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:6px;}
 .field-uid input{
@@ -308,30 +332,24 @@ html.dark .xm-hero{background:#fff;}
 /* ---------- Bottom nav ---------- */
 .bottomnav{
   position:fixed;bottom:0;left:0;right:0;z-index:40;
-  display:flex;justify-content:center;
+  display:flex;justify-content:center;padding:0 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none;
 }
 .bottomnav-inner{
-  width:100%;max-width:1200px;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);
-  border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  width:100%;max-width:560px;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);pointer-events:auto;
+  border:1px solid rgba(15,166,84,0.12);border-radius:30px;gap:4px;box-shadow:0 10px 30px rgba(20,24,28,0.14);
+  display:flex;padding:8px;
 }
 html.dark .bottomnav-inner{background:rgba(22,27,34,0.92);}
-@media (min-width:640px){
-  .bottomnav-inner{padding-left:32px;padding-right:32px;}
-}
-@media (min-width:1024px){
-  .bottomnav-inner{padding-left:56px;padding-right:56px;}
-}
 .nav-btn{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:8px 2px 2px;border-radius:12px;color:var(--muted);min-height:50px;text-align:center;line-height:1.1;
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 2px 7px;border-radius:22px;color:var(--muted);min-height:58px;text-align:center;line-height:1.1;
 }
 .nav-btn svg{width:20px;height:20px;}
 .nav-btn span{font-size:9.5px;font-weight:600;}
-.nav-btn .icon-wrap{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;}
-.nav-btn.active{color:var(--green);}
-.nav-btn.active .icon-wrap{width:52px;height:52px;background:var(--green);color:#fff;transform:translateY(-14px);margin-bottom:-14px;border:4px solid #fff;box-shadow:0 6px 16px rgba(22,163,74,0.45);animation:navPop .3s cubic-bezier(.3,1.5,.5,1);}
-html.dark .nav-btn.active .icon-wrap{border-color:#161b22;}
+.nav-btn .icon-wrap{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;}
+.nav-btn.active{background:linear-gradient(135deg,#17c964,#0a9e3d);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,0.35);}
+.nav-btn.active .icon-wrap{width:26px;height:26px;background:transparent;color:#fff;transform:none;margin:0;border:0;box-shadow:none;}
 .nav-btn.active svg{width:22px;height:22px;}
-.nav-btn.active span{font-weight:800;}
+.nav-btn.active span{font-weight:800;color:#fff;}
 @keyframes navPop{from{transform:translateY(0) scale(.7);}to{transform:translateY(-14px) scale(1);}}
 
 /* ---------- Auth modal ---------- */
@@ -548,7 +566,7 @@ html.dark .nav-btn.active .icon-wrap{border-color:#161b22;}
 /* Toast */
 .rapo-bar:hover .rapo-tooltip{opacity:1;}
 .toast{
-  position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(14px) scale(0.96);
+  position:fixed;bottom:108px;left:50%;transform:translateX(-50%) translateY(14px) scale(0.96);
   background:rgba(16,20,28,0.96);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.08);color:#FFFFFF;
   padding:12px 20px;border-radius:14px;font-size:13px;font-weight:500;line-height:1.4;opacity:0;pointer-events:none;
   transition:opacity .25s cubic-bezier(0.4,0,0.2,1), transform .25s cubic-bezier(0.4,0,0.2,1); z-index:95;box-shadow:0 12px 32px rgba(0,0,0,0.28);max-width:85%;text-align:center;
@@ -1155,6 +1173,7 @@ textarea.admin-ta{
 
   <!-- ===== CONTENT ===== -->
   <div class="content" id="content"></div>
+  <div id="ktCopy" style="text-align:center;font-size:10.5px;color:#7a8580;line-height:1.55;padding:6px 20px 14px;"></div>
 </div>
 
 <!-- Bottom nav -->
@@ -1168,8 +1187,8 @@ textarea.admin-ta{
 </div>
 
 <!-- Support AI widget -->
-<div id="supportTooltip" style="display:none;position:fixed;bottom:108px;right:74px;z-index:59;background:#fff;color:#14181c;font-size:12px;font-weight:600;border-radius:16px 16px 4px 16px;box-shadow:0 8px 20px rgba(0,0,0,0.15);line-height:1.35;white-space:nowrap;overflow:hidden;max-width:0;padding:0;opacity:0;transition:max-width 1.4s cubic-bezier(0.22,0.9,0.28,1), padding 1.4s cubic-bezier(0.22,0.9,0.28,1), opacity 1s ease;">Je suis là pour t'aider ! 👋</div>
-<div id="supportFabHalo" style="display:none;position:fixed;bottom:98px;right:16px;z-index:59;width:52px;height:52px;border-radius:50%;background:#3fce7c;animation:supportFabPulse 2.2s ease-out infinite;pointer-events:none;"></div>
+<div id="supportTooltip" style="display:none;position:fixed;bottom:124px;right:74px;z-index:59;background:#fff;color:#14181c;font-size:12px;font-weight:600;border-radius:16px 16px 4px 16px;box-shadow:0 8px 20px rgba(0,0,0,0.15);line-height:1.35;white-space:nowrap;overflow:hidden;max-width:0;padding:0;opacity:0;transition:max-width 1.4s cubic-bezier(0.22,0.9,0.28,1), padding 1.4s cubic-bezier(0.22,0.9,0.28,1), opacity 1s ease;">Je suis là pour t'aider ! 👋</div>
+<div id="supportFabHalo" style="display:none;position:fixed;bottom:114px;right:16px;z-index:59;width:52px;height:52px;border-radius:50%;background:#3fce7c;animation:supportFabPulse 2.2s ease-out infinite;pointer-events:none;"></div>
 <style>@keyframes supportFabBreath{0%,100%{transform:scale(1);}50%{transform:scale(1.14);}}#supportFab.kcBreath{animation:supportFabBreath 1.8s ease-in-out infinite;}@keyframes supportFabPulse{0%{transform:scale(1);opacity:0.55;}100%{transform:scale(1.7);opacity:0;}}</style>
 <style>
 #ktSuccessOverlay{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;pointer-events:none;background:rgba(20,24,28,0);transition:background 0.3s ease;overflow:hidden;}
@@ -1214,7 +1233,7 @@ textarea.admin-ta{
     </div>
   </div>
 </div>
-<button id="supportFab" onclick="toggleSupportChat()" style="position:fixed;bottom:98px;right:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#31AF91;color:#fff;border:none;padding:0;box-shadow:0 6px 16px rgba(49,175,145,0.45);font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="52" height="52" viewBox="0 0 225 225" style="display:block;border-radius:50%;" aria-hidden="true"><circle cx="112.5" cy="112.5" r="112.5" fill="#31AF91"/><path fill="#fff" d="M52 66h121a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H103l-37 33 5-33H52a8 8 0 0 1-8-8V74a8 8 0 0 1 8-8z"/><circle cx="76" cy="103" r="10.5" fill="#31AF91"/><circle cx="112.5" cy="103" r="10.5" fill="#31AF91"/><circle cx="149" cy="103" r="10.5" fill="#31AF91"/></svg><span id="supportFabBadge" style="display:none;position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;background:#E23B57;border-radius:10px;border:2px solid #fff;color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;font-family:sans-serif;"></span></button>
+<button id="supportFab" onclick="toggleSupportChat()" style="position:fixed;bottom:114px;right:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#31AF91;color:#fff;border:none;padding:0;box-shadow:0 6px 16px rgba(49,175,145,0.45);font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="52" height="52" viewBox="0 0 225 225" style="display:block;border-radius:50%;" aria-hidden="true"><circle cx="112.5" cy="112.5" r="112.5" fill="#31AF91"/><path fill="#fff" d="M52 66h121a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H103l-37 33 5-33H52a8 8 0 0 1-8-8V74a8 8 0 0 1 8-8z"/><circle cx="76" cy="103" r="10.5" fill="#31AF91"/><circle cx="112.5" cy="103" r="10.5" fill="#31AF91"/><circle cx="149" cy="103" r="10.5" fill="#31AF91"/></svg><span id="supportFabBadge" style="display:none;position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;background:#E23B57;border-radius:10px;border:2px solid #fff;color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;font-family:sans-serif;"></span></button>
 <div id="supportChatBg" style="display:none;position:fixed;inset:0;background:linear-gradient(160deg, #071a10 0%, #0a1710 40%, #050b08 100%);z-index:70;flex-direction:column;overflow:hidden;">
   <style>
     .ktc-glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle, rgba(63,206,124,0.18) 0%, transparent 70%);}
@@ -7626,6 +7645,12 @@ function renderBottomNav(){
     '<div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + it.icon + '</svg></div>' +
     '<span>' + it.label + '</span></button>'
   ).join('');
+  ktCopyRender();
+}
+function ktCopyRender(){
+  const el = document.getElementById('ktCopy'); if(!el) return;
+  const R = { ht:'Tout dwa rezève', fr:'Tous droits réservés', en:'All rights reserved', es:'Todos los derechos reservados' };
+  el.innerHTML = '© ' + new Date().getFullYear() + ' <b style="color:#0a7a35;">Kerry Topup Official</b> · ' + (R[currentLang] || R.fr) + '<br>ᴘᴏᴡᴇʀᴇᴅ ʙʏ <b style="color:#0a7a35;">KC GlobaL StudiO</b>';
 }
 
 /* ================= SHOP PAGE ================= */
@@ -7949,10 +7974,10 @@ function renderApiTopupSheet(p){
     <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;margin:6px 0 16px;">${minP} — ${maxP} <span style="font-size:12px;color:var(--muted);font-weight:600;">HTG</span></div>
     <div class="variant-grid" id="variantList" style="margin-bottom:16px;">
       ${sv.map(v => `
-        <div onclick="selectApiTopupVariant('${v.id}','${p.id}')" style="position:relative;border:2px solid ${v.id===selectedVariantId?'var(--green)':'var(--line)'};border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;background:${v.id===selectedVariantId?'rgba(15,166,84,0.06)':'var(--panel)'};">
+        <div class="variant-tile ${v.id===selectedVariantId?'selected':''}" onclick="selectApiTopupVariant('${v.id}','${p.id}')">
           ${v.id===selectedVariantId ? '<div style="position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div>' : ''}
-          <div style="font-weight:700;font-size:14px;color:var(--text);">${escapeHtml(v.label)}</div>
-          <div style="color:var(--green);font-weight:700;font-size:13px;margin-top:2px;">${ktPriceHtml(v,'money')}</div>
+          <div class="vname">${escapeHtml(v.label)}</div>
+          <div class="vprice">${ktPriceHtml(v,'money')}</div>
         </div>
       `).join('')}
     </div>
@@ -8465,30 +8490,31 @@ function renderManualSheet(p){
     ${renderDescriptionBlocks(p, 'above')}
     <span class="pill ok" style="margin-bottom:14px;display:inline-block;">${t('rate_label')} : ${c.taux} G</span>
     ${(c.fields||[]).map(normalizeManualField).map((f,i) => `<div class="field-uid"><label>${escapeHtml(f.label)} *</label><input type="text" id="mField-${i}" placeholder="${escapeHtml(f.placeholder||'')}" required></div>`).join('')}
-    <div class="field-uid">
+    <div class="field-uid" style="margin-bottom:6px;">
       <label>${t('amount_wanted_label')}</label>
-      <input type="text" inputmode="decimal" pattern="[0-9]*" id="manualAmount" placeholder="Ex: 20" oninput="updateManualTotal('${p.id}')">
+      <div class="kt-calc-in"><input type="text" inputmode="decimal" pattern="[0-9]*" id="manualAmount" placeholder="Ex: 20" oninput="updateManualTotal('${p.id}')"><span>USD</span></div>
+      <div class="kt-calc-chips" id="manualChips">${[5,10,20,50,100,200].filter(n => n >= (c.min||0) && n <= (c.max||999999)).map(n => '<button type="button" class="kt-chip" data-v="' + n + '" onclick="ktManualPick(\'' + p.id + '\',' + n + ')">' + n + '</button>').join('')}</div>
       <div id="manualMaxError" style="color:var(--red);font-size:11.5px;margin-top:6px;display:none;"></div>
     </div>
-    <div class="card" style="background:var(--panel-2);padding:12px 14px;margin-bottom:8px;">
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">${t('field_amount')}</div>
-      <div id="manualAmountDisplay" style="font-weight:700;font-size:16px;">0 USD</div>
+    <div style="font-size:11.5px;color:var(--muted);margin:2px 2px 12px;">${t('minimum_label')} : ${c.min} USD${c.max ? ' · '+t('maximum_label')+' : '+c.max+' USD' : ''}</div>
+    <div class="kt-calc-sum">
+      <div class="kt-calc-row"><span>${t('field_amount')}</span><b id="manualAmountDisplay">0 USD</b></div>
+      <div class="kt-calc-row"><span>${t('field_fees')}</span><b id="manualFraisDisplay">+${c.frais||0} USD</b></div>
     </div>
-    <div class="card" style="background:var(--panel-2);padding:12px 14px;margin-bottom:8px;">
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">${t('field_fees')}</div>
-      <div id="manualFraisDisplay" style="font-weight:700;font-size:16px;">+${c.frais||0} USD</div>
+    <div class="kt-calc-total">
+      <small>${t('field_total')}</small>
+      <div id="manualTotalDisplay">0 HTG</div>
     </div>
-    <div class="card" style="background:var(--green-dim);padding:12px 14px;margin-bottom:8px;">
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">${t('field_total')}</div>
-      <div id="manualTotalDisplay" style="font-weight:700;font-size:18px;color:var(--green);">0 HTG</div>
-    </div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">${t('minimum_label')} : ${c.min} USD${c.max ? ' · '+t('maximum_label')+' : '+c.max+' USD' : ''}</div>
     ${renderDescriptionBlocks(p, 'below')}
     <div style="display:flex;gap:10px;" id="manualBuyButtons">
       <button class="btn btn-ghost" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addManualToCart('${p.id}')" ${p.outOfStock?'disabled':''}>${t('btn_add_cart')}</button>
       <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="confirmManualOrder('${p.id}')" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_short')}</button>
     </div>
   `;
+}
+function ktManualPick(productId, n){
+  const inp = document.getElementById('manualAmount'); if(!inp) return;
+  inp.value = String(n); updateManualTotal(productId);
 }
 function updateManualTotal(productId){
   const p = state.products.find(x=>x.id===productId);
@@ -8497,6 +8523,7 @@ function updateManualTotal(productId){
   const frais = feeForAmount(c, amt);
   const total = (amt + frais) * (c.taux||0);
   document.getElementById('manualAmountDisplay').textContent = amt + ' USD';
+  document.querySelectorAll('#manualChips .kt-chip').forEach(b => b.classList.toggle('on', parseFloat(b.dataset.v) === amt));
   const fraisDisplay = document.getElementById('manualFraisDisplay');
   if(fraisDisplay) fraisDisplay.textContent = '+' + frais + ' USD';
   document.getElementById('manualTotalDisplay').textContent = money(Math.round(total));
@@ -13414,9 +13441,124 @@ function editWhatsappNumber(){
   const box = document.getElementById('editWhatsappBox');
   if(box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
 }
+/* ===== KT WA VERIFY: spinner + kòd 5 chif (bot notifikasyon) ===== */
+const KT_WA_NOTIFY = 'https://kerry-topup-wa-bot-commande.onrender.com';
+const KT_WAV_T = {
+  checking:{ht:'Verifikasyon nimewo telefòn nan ap fèt...',fr:'Vérification du numéro de téléphone en cours...',en:'Verifying your phone number...',es:'Verificando el número de teléfono...'},
+  title:{ht:'🔐 Kòd verifikasyon',fr:'🔐 Code de vérification',en:'🔐 Verification code',es:'🔐 Código de verificación'},
+  sent:{ht:'Nou voye yon kòd 5 chif sou WhatsApp ou',fr:'Nous avons envoyé un code à 5 chiffres sur votre WhatsApp',en:'We sent a 5-digit code to your WhatsApp',es:'Enviamos un código de 5 dígitos a tu WhatsApp'},
+  auto:{ht:'⚡ Verifikasyon otomatik depi dènye chif la',fr:'⚡ Vérification automatique dès le dernier chiffre',en:'⚡ Automatic check as soon as the last digit is typed',es:'⚡ Verificación automática al escribir el último dígito'},
+  resend:{ht:'Voye kòd la ankò',fr:'Renvoyer le code',en:'Resend the code',es:'Reenviar el código'},
+  change:{ht:'Chanje nimewo',fr:'Changer de numéro',en:'Change number',es:'Cambiar de número'},
+  e_not_on_whatsapp:{ht:'❌ Nimewo sa a pa sou WhatsApp. Verifye l epi eseye ankò.',fr:'❌ Ce numéro n\'est pas sur WhatsApp. Vérifiez-le et réessayez.',en:'❌ This number is not on WhatsApp. Check it and try again.',es:'❌ Este número no está en WhatsApp. Revísalo e inténtalo de nuevo.'},
+  e_invalid_number:{ht:'❌ Nimewo a pa valid.',fr:'❌ Numéro invalide.',en:'❌ Invalid number.',es:'❌ Número no válido.'},
+  e_bot_offline:{ht:'⚠️ Sèvis verifikasyon an pa disponib kounya. Eseye ankò nan kèk minit.',fr:'⚠️ Le service de vérification est indisponible. Réessayez dans quelques minutes.',en:'⚠️ The verification service is unavailable. Try again in a few minutes.',es:'⚠️ El servicio de verificación no está disponible. Inténtalo en unos minutos.'},
+  e_rate_limited:{ht:'⚠️ Twòp tantativ. Eseye ankò pita.',fr:'⚠️ Trop de tentatives. Réessayez plus tard.',en:'⚠️ Too many attempts. Try again later.',es:'⚠️ Demasiados intentos. Inténtalo más tarde.'},
+  e_send_failed:{ht:'⚠️ Nou pa t ka voye kòd la. Eseye ankò.',fr:'⚠️ Impossible d\'envoyer le code. Réessayez.',en:'⚠️ Could not send the code. Try again.',es:'⚠️ No se pudo enviar el código. Inténtalo de nuevo.'},
+  e_wrong_code:{ht:'❌ Kòd la pa bon. Eseye ankò.',fr:'❌ Code incorrect. Réessayez.',en:'❌ Wrong code. Try again.',es:'❌ Código incorrecto. Inténtalo de nuevo.'},
+  e_code_expired:{ht:'⌛ Kòd la ekspire. Mande yon lòt.',fr:'⌛ Code expiré. Demandez-en un nouveau.',en:'⌛ Code expired. Request a new one.',es:'⌛ Código vencido. Solicita uno nuevo.'},
+  e_too_many_tries:{ht:'⚠️ Twòp move kòd. Mande yon nouvo kòd.',fr:'⚠️ Trop de codes erronés. Demandez un nouveau code.',en:'⚠️ Too many wrong codes. Request a new code.',es:'⚠️ Demasiados códigos incorrectos. Solicita uno nuevo.'},
+  e_wait:{ht:'⏳ Tann yon ti moman anvan w mande yon lòt kòd.',fr:'⏳ Patientez un instant avant de redemander un code.',en:'⏳ Please wait a moment before requesting another code.',es:'⏳ Espera un momento antes de pedir otro código.'},
+  e_error:{ht:'⚠️ Erè. Eseye ankò.',fr:'⚠️ Erreur. Réessayez.',en:'⚠️ Error. Try again.',es:'⚠️ Error. Inténtalo de nuevo.'}
+};
+function ktWavT(k){ const o = KT_WAV_T[k]; return (o && (o[currentLang] || o.ht)) || ''; }
+function ktWavClose(){ const el = document.getElementById('ktWavOv'); if(el) el.remove(); if(window.__ktWavTimer){ clearInterval(window.__ktWavTimer); window.__ktWavTimer = null; } }
+function ktWavOverlay(inner){
+  if(!document.getElementById('ktWavCss')){
+    const st = document.createElement('style'); st.id = 'ktWavCss';
+    st.textContent = '@keyframes ktWavSpin{to{transform:rotate(360deg)}}@keyframes ktWavShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}';
+    document.head.appendChild(st);
+  }
+  let el = document.getElementById('ktWavOv');
+  if(!el){
+    el = document.createElement('div'); el.id = 'ktWavOv';
+    el.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(244,246,245,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = inner;
+  return el;
+}
+function ktWavSpinner(){
+  ktWavOverlay('<div style="text-align:center;max-width:280px;"><div style="width:54px;height:54px;border-radius:50%;border:6px solid #d3f2df;border-top-color:#17c964;margin:0 auto 16px;animation:ktWavSpin .8s linear infinite;"></div><div style="font-weight:700;font-size:15px;color:#14181c;line-height:1.4;">' + ktWavT('checking') + '</div></div>');
+}
+async function ktWavCall(path, body){
+  const sb = await getSupabase();
+  const { data } = await sb.auth.getSession();
+  const tok = data && data.session && data.session.access_token;
+  if(!tok) return { ok:false, reason:'error' };
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 45000);
+  try{
+    const r = await fetch(KT_WA_NOTIFY + path, { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + tok }, body: JSON.stringify(body), signal: ctl.signal });
+    return await r.json();
+  }catch(e){ return { ok:false, reason:'bot_offline' }; }
+  finally{ clearTimeout(tm); }
+}
+// val = nimewo ak endikatif (egz: 50938347487). onVerified = fonksyon ki sove nimewo a.
+async function ktWaVerifyFlow(val, onVerified){
+  if(window.__ktWavBusy) return;
+  window.__ktWavBusy = true;
+  const done = () => { window.__ktWavBusy = false; ktWavClose(); };
+  const ask = async () => {
+    ktWavSpinner();
+    const r = await ktWavCall('/verify', { phone: val, lang: currentLang });
+    if(r && r.ok && r.step === 'code_sent'){ showCodeBox(); return true; }
+    done();
+    showToast(ktWavT('e_' + ((r && r.reason) || 'error')) || ktWavT('e_error'), 5000);
+    return false;
+  };
+  const showCodeBox = () => {
+    const shown = '+' + val;
+    const el = ktWavOverlay('<div style="background:#fff;border-radius:18px;padding:20px 18px;max-width:340px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.18);text-align:center;">'
+      + '<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#14181c;">' + ktWavT('title') + '</div>'
+      + '<div style="font-size:12.5px;color:#6b7570;line-height:1.45;">' + ktWavT('sent') + ' <b style="color:#14181c;">' + shown + '</b></div>'
+      + '<div id="ktWavBoxes" style="position:relative;display:flex;gap:7px;justify-content:center;margin:16px 0 10px;">'
+      + [0,1,2,3,4].map(i => '<div class="ktWavB" style="width:44px;height:54px;border:2px solid #d5dbd8;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;color:#14181c;background:#fff;"></div>').join('')
+      + '<input id="ktWavIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="5" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;background:transparent;">'
+      + '</div>'
+      + '<div id="ktWavErr" style="min-height:18px;font-size:12.5px;font-weight:700;color:#b42318;margin-bottom:6px;"></div>'
+      + '<div style="font-size:11.5px;color:#0a9e3d;font-weight:700;">' + ktWavT('auto') + '</div>'
+      + '<button id="ktWavResend" type="button" style="margin-top:14px;width:100%;border:1.5px solid #17c964;background:transparent;color:#0a9e3d;border-radius:12px;padding:10px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;" disabled></button>'
+      + '<button id="ktWavCancel" type="button" style="margin-top:8px;width:100%;border:0;background:transparent;color:#6b7570;padding:8px;font-weight:600;font-size:12.5px;font-family:inherit;cursor:pointer;">' + ktWavT('change') + '</button>'
+      + '</div>');
+    const inp = el.querySelector('#ktWavIn'), boxes = el.querySelectorAll('.ktWavB'), err = el.querySelector('#ktWavErr');
+    const rs = el.querySelector('#ktWavResend');
+    let busy = false, left = 60;
+    const paint = () => { const v = inp.value; boxes.forEach((b, i) => { b.textContent = v[i] || ''; b.style.borderColor = (i === v.length && v.length < 5) ? '#17c964' : '#d5dbd8'; b.style.boxShadow = (i === v.length && v.length < 5) ? '0 0 0 3px rgba(23,201,100,.2)' : 'none'; }); };
+    const tick = () => { rs.disabled = left > 0; rs.style.opacity = left > 0 ? '.55' : '1'; rs.textContent = ktWavT('resend') + (left > 0 ? ' (0:' + String(left).padStart(2,'0') + ')' : ''); };
+    tick();
+    if(window.__ktWavTimer) clearInterval(window.__ktWavTimer);
+    window.__ktWavTimer = setInterval(() => { if(left > 0){ left--; tick(); } }, 1000);
+    paint();
+    setTimeout(() => { try{ inp.focus(); }catch(e){} }, 150);
+    el.querySelector('#ktWavBoxes').addEventListener('click', () => inp.focus());
+    inp.addEventListener('input', async () => {
+      inp.value = inp.value.replace(/\D/g,'').slice(0,5); err.textContent = ''; paint();
+      if(inp.value.length === 5 && !busy){
+        busy = true; inp.blur();
+        const r = await ktWavCall('/confirm', { phone: val, code: inp.value, lang: currentLang });
+        if(r && r.ok){ done(); try{ await onVerified(); }catch(e){ console.warn('[wa] save after verify:', e && e.message); } return; }
+        busy = false;
+        const reason = (r && r.reason) || 'error';
+        err.textContent = ktWavT('e_' + reason) || ktWavT('e_error');
+        const bx = el.querySelector('#ktWavBoxes'); bx.style.animation = 'ktWavShake .35s'; setTimeout(() => { bx.style.animation = ''; }, 400);
+        inp.value = ''; paint(); try{ inp.focus(); }catch(e){}
+      }
+    });
+    rs.addEventListener('click', async () => { if(left > 0) return; await ask(); });
+    el.querySelector('#ktWavCancel').addEventListener('click', done);
+  };
+  await ask();
+}
+
 async function confirmWhatsappNumber(){
   const val = ktWaReadField('paramsWa');
   if(!val){ showToast(t('toast_enter_valid_number')); return; }
+  const u = currentUser();
+  if(!u) return;
+  if(u.savedWhatsapp && String(u.savedWhatsapp).replace(/\D/g,'') === val) return confirmWhatsappNumberSave(val);
+  return ktWaVerifyFlow(val, () => confirmWhatsappNumberSave(val));
+}
+async function confirmWhatsappNumberSave(val){
   const u = currentUser();
   if(!u) return;
   const oldNumber = u.savedWhatsapp || '';
@@ -13581,6 +13723,10 @@ async function ktWaSavePopup(){
   if(ktPin.busy) return;
   const val = ktWaReadField('ktWa');
   if(!val){ ktPinMsg(ktWaTxt('bad')); ktPinShake(); return; }
+  return ktWaVerifyFlow(val, () => ktWaSavePopupSave(val));
+}
+async function ktWaSavePopupSave(val){
+  if(ktPin.busy) return;
   ktPin.busy = true;
   try{
     const sb = await getSupabase();
