@@ -642,6 +642,13 @@ const emoNum = (n, label) => { const [e, r] = lead(label); return (e ? e + ' ' :
 const subIcon = (l) => (/semaine|week|semana|sman/i.test(l) ? '🎟️ ' : /booyah|pass/i.test(l) ? '🎫 ' : /mois|month|mes\b|mwa/i.test(l) ? '📅 ' : '');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const REDEEM_URL = 'https://kerrytopup.com/redeem';
+const redeemMsg = (lang) => ({
+  ht: '🎁 Pou itilize kòd la, ale sou paj Redeem nan:',
+  fr: '🎁 Pour utiliser le code, allez sur la page Redeem :',
+  en: '🎁 To use the code, go to the Redeem page:',
+  es: '🎁 Para usar el código, ve a la página Redeem:',
+}[lang] || '🎁 Pou itilize kòd la, ale sou paj Redeem nan:') + '\n' + REDEEM_URL;
 const money = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' HTG';
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ''));
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9+]/g, '');
@@ -1338,7 +1345,11 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy, waPush }) {
       try { await ntfy('🛒 Nouvelle commande (Telegram)', '👤 ' + (chat.name || '') + '\n📦 ' + buy.pname + '\n🎯 ' + buy.vlabel + '\n💰 HTG ' + buy.price + (buy.player_id ? '\n🎮 Player ID : ' + buy.player_id : '') + (buy.player_name ? '\n✅ Non kont : ' + buy.player_name : '') + '\n📊 ' + (done ? 'Terminée' : 'En cours') + '\n🆔 #' + (orderNo || ''), 'high', 'shopping_cart'); } catch (_) {}
       if (wa(chat)) return waDone(chat, buy, done, orderNo, pin);
       const again = buy.mode === 'calc' ? { text: t.reorder, callback_data: 'cx:' + buy.product_id } : { text: t.reorder, callback_data: 'v:' + buy.variant_id };
-      return send(chat.chat_id, msg, { inline_keyboard: [[again, { text: t.orders, callback_data: 'ord' }], [{ text: t.menu, callback_data: 'm' }]] });
+      await send(chat.chat_id, msg, { inline_keyboard: [[again, { text: t.orders, callback_data: 'ord' }], [{ text: t.menu, callback_data: 'm' }]] });
+      // Kòd la nan yon mesaj apa (peze l pou kopye)
+      if (pin) await send(chat.chat_id, '<code>' + esc(pin) + '</code>');
+      if (pin && buy.mode === 'gift') await send(chat.chat_id, redeemMsg(chat.lang));
+      return;
     } catch (_) {
       if (wa(chat)) return waFail(chat, buy);
       return send(chat.chat_id, t.orderFail, kbMenuOnly(t));
@@ -1356,7 +1367,10 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy, waPush }) {
     if (pin) L.push(fill(X.pinLine, { c: esc(pin) }));
     const again = buy.mode === 'calc' ? 'cx:' + buy.product_id : 'v:' + buy.variant_id;
     L.push('', X.thanks, '', emoNum(1, X.oAgain), emoNum(2, X.oOrders), emoNum(3, X.mainMenu));
-    return send(chat.chat_id, L.join('\n'), wkb([{ text: X.oAgain, callback_data: again, n: 1 }, { text: X.oOrders, callback_data: 'ord', n: 2 }, { text: X.mainMenu, callback_data: 'm', n: 3 }]));
+    await send(chat.chat_id, L.join('\n'), wkb([{ text: X.oAgain, callback_data: again, n: 1 }, { text: X.oOrders, callback_data: 'ord', n: 2 }, { text: X.mainMenu, callback_data: 'm', n: 3 }]));
+    // Kòd la nan yon mesaj apa, tèks sèlman, pou kliyan an ka kopye l fasil
+    if (pin) await send(chat.chat_id, '\u2063RAW\u2063' + pin);
+    if (pin && buy.mode === 'gift') await send(chat.chat_id, redeemMsg(chat.lang));
   }
   async function waFail(chat, buy) {
     const X = w(chat);
