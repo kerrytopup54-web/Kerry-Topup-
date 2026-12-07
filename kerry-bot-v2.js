@@ -1126,6 +1126,11 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy, waPush }) {
     const mode = v.order_mode || 'api_order';
     const buy = { kind: 'variant', variant_id: v.id, product_id: p.id, pname: p.name, vlabel: v.label, price: Number(v.price) };
     const head = fill(t.productPick, { p: esc(p.name), v: esc(v.label), pr: money(v.price) });
+    // Gift Card natif: si opsyon an gen konfigirasyon gift card, pa mande Player ID — achte dirèk epi bay PIN lan
+    {
+      const { data: g0 } = await db.from('gift_card_variant_config').select('variant_id').eq('variant_id', v.id).maybeSingle();
+      if (g0) { buy.mode = 'gift'; buy.step = 'confirm'; chat.state = { step: 'buy', buy }; await saveChat(chat); return sendConfirm(chat, t, buy); }
+    }
     if (p.type === 'api_topup' && mode !== 'api_pin') {
       buy.mode = 'api'; buy.step = 'player';
       chat.state = { step: 'buy', buy }; await saveChat(chat);
