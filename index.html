@@ -670,7 +670,7 @@ textarea.admin-ta{
 .verif-spinner{
   display:inline-block;width:16px;height:16px;border-radius:50%;
   border:2px solid rgba(124,58,237,0.2);border-top-color:#7C3AED;
-  animation:verifSpin 0.7s linear infinite;flex-shrink:0;
+  animation:verifSpin 1s linear infinite;flex-shrink:0;
 }
 @keyframes offlineBarMove { 0%{ transform:translateX(-100px); } 50%{ transform:translateX(180px); } 100%{ transform:translateX(-100px); } }
 @keyframes skelShimmer { 0%{ background-position:-200px 0; } 100%{ background-position:200px 0; } }
@@ -930,6 +930,19 @@ textarea.admin-ta{
 .ktbl-time{background:var(--green-dim,#E4F6EA);color:var(--green-2,#0C8A45);font-size:26px;font-weight:800;border-radius:16px;padding:12px 0;letter-spacing:1px;font-variant-numeric:tabular-nums}
 .ktbl-bar{height:6px;border-radius:3px;background:var(--line,#E3E8E0);margin-top:10px;overflow:hidden}
 .ktbl-bar>i{display:block;height:100%;background:var(--green,#0FA654);border-radius:3px;transition:width 1s linear}
+
+/* ===== BUSY OVERLAY (3 boul) ===== */
+#ktBusy{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(244,246,245,.2);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);}
+#ktBusy.show{display:flex;}
+.kt-orb{position:relative;width:70px;height:70px;animation:ktOrbSpin 1s linear infinite;}
+.kt-orb i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--green,#0fa654);box-shadow:0 4px 12px rgba(15,166,84,.45);}
+.kt-orb i:nth-child(1){background:#0fa654;box-shadow:0 4px 12px rgba(15,166,84,.5);animation:ktOrb1 1s ease-in-out infinite;}
+.kt-orb i:nth-child(2){background:#f5a524;box-shadow:0 4px 12px rgba(245,165,36,.5);animation:ktOrb2 1s ease-in-out infinite;}
+.kt-orb i:nth-child(3){background:#e5484d;box-shadow:0 4px 12px rgba(229,72,77,.5);animation:ktOrb3 1s ease-in-out infinite;}
+@keyframes ktOrbSpin{to{transform:rotate(360deg);}}
+@keyframes ktOrb1{0%,100%{transform:rotate(0deg) translateY(-26px);}50%{transform:rotate(0deg) translateY(-3px);}}
+@keyframes ktOrb2{0%,100%{transform:rotate(120deg) translateY(-26px);}50%{transform:rotate(120deg) translateY(-3px);}}
+@keyframes ktOrb3{0%,100%{transform:rotate(240deg) translateY(-26px);}50%{transform:rotate(240deg) translateY(-3px);}}
 </style>
 <script>(function(){ try{ localStorage.removeItem('kt_dark'); document.documentElement.classList.remove('dark'); }catch(e){} })();</script>
 </head>
@@ -959,7 +972,7 @@ textarea.admin-ta{
   .we-p1{width:5px;height:5px;top:15%;left:20%;animation-delay:0s;}
   .we-p2{width:3px;height:3px;top:25%;right:18%;animation-delay:1.2s;}
   .we-p3{width:4px;height:4px;top:65%;left:12%;animation-delay:2.4s;}
-  .we-p4{width:6px;height:6px;top:75%;right:22%;animation-delay:0.6s;}
+  .we-p4{width:6px;height:6px;top:75%;right:22%;animation-delay:1s;}
   .we-p5{width:3px;height:3px;top:45%;left:8%;animation-delay:3s;}
   .we-p6{width:4px;height:4px;top:10%;right:35%;animation-delay:1.8s;}
   @keyframes weFloat{0%,100%{transform:translateY(0) scale(1);opacity:0.3;}50%{transform:translateY(-18px) scale(1.3);opacity:0.8;}}
@@ -972,7 +985,7 @@ textarea.admin-ta{
   .we-logo-box img{width:100%;height:100%;object-fit:cover;}
   @keyframes weRiseIn{from{opacity:0;transform:translateY(24px) scale(0.92);}to{opacity:1;transform:translateY(0) scale(1);}}
   @keyframes weRiseIn2{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
-  .we-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:0.12em;color:#5fd996;margin-bottom:12px;position:relative;z-index:2;animation:weRiseIn2 0.7s 0.05s cubic-bezier(0.16,1,0.3,1) both;}
+  .we-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:0.12em;color:#5fd996;margin-bottom:12px;position:relative;z-index:2;animation:weRiseIn2 1s 0.05s cubic-bezier(0.16,1,0.3,1) both;}
   .we-brand{font-size:27px;font-weight:900;letter-spacing:-0.5px;line-height:1.1;margin-bottom:12px;position:relative;z-index:2;text-align:center;animation:weRiseIn2 0.8s 0.15s cubic-bezier(0.16,1,0.3,1) both;background:linear-gradient(135deg,#fff,#c9f0d8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
   .we-tagline{font-size:13.5px;color:#93b1a1;text-align:center;margin-bottom:18px;position:relative;z-index:2;line-height:1.55;animation:weRiseIn2 0.8s 0.28s cubic-bezier(0.16,1,0.3,1) both;}
   .we-trust-badge{background:rgba(63,206,124,0.1);border:1px solid rgba(63,206,124,0.3);border-radius:30px;padding:8px 16px;font-size:11px;font-weight:700;color:#7fe0a8;margin-bottom:30px;position:relative;z-index:2;animation:weRiseIn2 0.8s 0.36s cubic-bezier(0.16,1,0.3,1) both;}
@@ -1055,7 +1068,7 @@ textarea.admin-ta{
 }</script>
 <div id="updateBanner" style="display:none;position:fixed;left:16px;right:16px;bottom:20px;z-index:99997;border-radius:18px;padding:14px 14px 14px 16px;background:radial-gradient(120% 140% at 0% 0%, rgba(63,206,124,0.25), transparent 60%), linear-gradient(160deg, #0e1512 0%, #0a1710 55%, #050b08 100%);box-shadow:0 24px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(63,206,124,0.15), inset 0 1px 0 rgba(255,255,255,0.05);overflow:hidden;">
   <style>
-    #updateBanner{animation:ubSlideUp 0.6s cubic-bezier(0.16,1,0.3,1) both;}
+    #updateBanner{animation:ubSlideUp 1s cubic-bezier(0.16,1,0.3,1) both;}
     @keyframes ubSlideUp{from{opacity:0;transform:translateY(34px) scale(0.96);}to{opacity:1;transform:translateY(0) scale(1);}}
     .ub-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(63,206,124,0.3), transparent 70%);top:-90px;right:-50px;animation:ubGlowPulse 3s ease-in-out infinite;}
     @keyframes ubGlowPulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
@@ -1619,7 +1632,7 @@ const TRANSLATIONS = {
     footer_trust_badge:'Plis pase 50 000 kòmand livre avèk siksè. Mèsi pou konfyans ou !',
     footer_rights:'Tout dwa rezève. Fè avèk', footer_made_in_haiti:'an Ayiti',
     time_now:'kounye a', time_min:'min', time_hour:'è', time_day:'jou',
-    auth_continue_google:'Kontinye ak Google', auth_or:'OSWA', auth_login_tab:'Konekte', auth_register_tab:'Kreye yon kont',
+    auth_continue_google:'Kontinye ak Google', auth_continue_discord:'Kontinye ak Discord', auth_or_with:'OSWA KONTINYE AK', auth_or:'OSWA', auth_login_tab:'Konekte', auth_register_tab:'Kreye yon kont',
     auth_welcome_back:'Byenveni ankò !', auth_login_banner:'Byenveni ankò lakay nou ! Konekte pou aksede Wallet ou, kòmand ou yo epi kontinye achte w an tout sekirite.',
     label_name:'Non', your_name_placeholder:'Non ou', auth_remember_me:'Sonje m', auth_forgot_password:'Bliye modpas ou ?',
     auth_create_account:'Kreye Kont', auth_register_banner:'Byenveni lakay nou ! Kreye yon kont pou jwenn bonis eksklizif, pwofite Wallet sekirize nou an ak yon acha ki pi rapid.',
@@ -1827,7 +1840,7 @@ const TRANSLATIONS = {
     footer_trust_badge:'Plus de 50 000 commandes livrées avec succès. Merci de votre confiance !',
     footer_rights:'Tous droits réservés. Fait avec', footer_made_in_haiti:'en Haïti',
     time_now:'à l\'instant', time_min:'min', time_hour:'h', time_day:'jour',
-    auth_continue_google:'Continuer avec Google', auth_or:'OU', auth_login_tab:'Se connecter', auth_register_tab:'Créer un compte',
+    auth_continue_google:'Continuer avec Google', auth_continue_discord:'Continuer avec Discord', auth_or_with:'OU CONTINUER AVEC', auth_or:'OU', auth_login_tab:'Se connecter', auth_register_tab:'Créer un compte',
     auth_welcome_back:'Bon retour !', auth_login_banner:'Bon retour chez nous ! Connectez-vous pour accéder à votre Wallet, vos commandes et continuer vos achats en toute sécurité.',
     label_name:'Nom', your_name_placeholder:'Votre nom', auth_remember_me:'Se souvenir de moi', auth_forgot_password:'Mot de passe oublié ?',
     auth_create_account:'Créer un compte', auth_register_banner:"Bienvenue chez nous ! Créez un compte pour obtenir des bonus exclusifs, profiter de notre Wallet sécurisé et d'un achat plus rapide.",
@@ -2035,7 +2048,7 @@ const TRANSLATIONS = {
     footer_trust_badge:'Over 50,000 orders delivered successfully. Thank you for your trust!',
     footer_rights:'All rights reserved. Made with', footer_made_in_haiti:'in Haiti',
     time_now:'just now', time_min:'min', time_hour:'h', time_day:'day',
-    auth_continue_google:'Continue with Google', auth_or:'OR', auth_login_tab:'Log in', auth_register_tab:'Create account',
+    auth_continue_google:'Continue with Google', auth_continue_discord:'Continue with Discord', auth_or_with:'OR CONTINUE WITH', auth_or:'OR', auth_login_tab:'Log in', auth_register_tab:'Create account',
     auth_welcome_back:'Welcome back!', auth_login_banner:'Welcome back! Log in to access your Wallet, your orders and continue shopping safely.',
     label_name:'Name', your_name_placeholder:'Your name', auth_remember_me:'Remember me', auth_forgot_password:'Forgot password?',
     auth_create_account:'Create Account', auth_register_banner:'Welcome! Create an account to get exclusive bonuses, enjoy our secure Wallet and faster checkout.',
@@ -2243,7 +2256,7 @@ const TRANSLATIONS = {
     footer_trust_badge:'Más de 50,000 pedidos entregados con éxito. ¡Gracias por tu confianza!',
     footer_rights:'Todos los derechos reservados. Hecho con', footer_made_in_haiti:'en Haití',
     time_now:'ahora mismo', time_min:'min', time_hour:'h', time_day:'día',
-    auth_continue_google:'Continuar con Google', auth_or:'O', auth_login_tab:'Iniciar sesión', auth_register_tab:'Crear cuenta',
+    auth_continue_google:'Continuar con Google', auth_continue_discord:'Continuar con Discord', auth_or_with:'O CONTINÚA CON', auth_or:'O', auth_login_tab:'Iniciar sesión', auth_register_tab:'Crear cuenta',
     auth_welcome_back:'¡Bienvenido de nuevo!', auth_login_banner:'¡Bienvenido de nuevo! Inicia sesión para acceder a tu Billetera, tus pedidos y seguir comprando con seguridad.',
     label_name:'Nombre', your_name_placeholder:'Tu nombre', auth_remember_me:'Recordarme', auth_forgot_password:'¿Olvidaste tu contraseña?',
     auth_create_account:'Crear Cuenta', auth_register_banner:'¡Bienvenido! Crea una cuenta para obtener bonos exclusivos, disfrutar de nuestra Billetera segura y una compra más rápida.',
@@ -2470,6 +2483,7 @@ async function loadState(){
       const loaded = JSON.parse(res);
       state = Object.assign(state, loaded);
     }
+    state.cart = (state.cart || []).filter(i=>!i.buyNow);
   }catch(e){ /* first run */ }
   state.productsLoaded = false;
   render();
@@ -5417,7 +5431,7 @@ function pageKerryRewards(){
           </div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${t('kr_reward_label')} ${r?escapeHtml(r.label):'?'}</div>
           <div style="background:var(--panel-2);border-radius:20px;height:14px;overflow:hidden;margin-bottom:6px;">
-            <div style="background:#00D26A;height:100%;width:${pct}%;border-radius:20px;transition:width 0.6s ease;"></div>
+            <div style="background:#00D26A;height:100%;width:${pct}%;border-radius:20px;transition:width 1s ease;"></div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;${count>=p.purchasesRequired?'margin-bottom:10px;':''}">
             <span style="font-size:12px;color:var(--muted);font-weight:700;">${pct}%</span>
@@ -6346,7 +6360,7 @@ function ktShowSuccessPopup(orderId, productId, reorderItems){
         ktCloseSuccessPopup();
         if(reorderItems && reorderItems.length){
           // Pani an te gen plizyè atik — remete menm atik yo nan panye a epi ale dirèk nan checkout
-          reorderItems.forEach(it => { state.cart.push({ ...it, id: uid() }); });
+          reorderItems.forEach(it => { state.cart.push({ ...it, id: uid(), buyNow: false }); });
           try{ await saveCartToServer(); }catch(e){}
           await saveState();
           render();
@@ -6438,7 +6452,6 @@ function renderAuthModal(mode){
       ${tabs}
       <h2 style="text-align:center;">${t('auth_welcome_back')}</h2>
       <div class="led-banner"><div class="led-track">🤗 ${t('auth_login_banner')}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div></div>
-      ${googleBtn}
       <div class="field"><label>${t('label_email_address')}</label>
         <div style="display:flex;align-items:center;justify-content:space-between;border:1.5px solid #e6e9e7;border-radius:11px;padding:9px 12px;background:#fbfcfb;">
           <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="votre@email.com" style="border:none;outline:none;background:transparent;flex:1;font-size:13px;color:#14181c;padding:2px 0;">
@@ -6458,6 +6471,9 @@ function renderAuthModal(mode){
         <span style="color:#0a9e3d;font-weight:700;cursor:pointer;" onclick="sendPasswordReset()">${t('auth_forgot_password')}</span>
       </div>
       <button id="loginSubmitBtn" style="width:100%;border:none;border-radius:13px;padding:14px;background:linear-gradient(145deg, #262d35, #0a0d11);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 14px 28px rgba(10,13,17,0.30);" onclick="doLogin()">${t('auth_login_tab')}</button>
+      <div style="display:flex;align-items:center;gap:12px;margin:18px 0 14px;"><div style="flex:1;height:1px;background:#e8ecea;"></div><span style="font-size:10.5px;font-weight:800;color:#9aa39d;letter-spacing:1.2px;">${t('auth_or_with')}</span><div style="flex:1;height:1px;background:#e8ecea;"></div></div>
+      ${googleBtn.split('<div style="display:flex;align-items:center;gap:12px;margin:0 0 16px;">')[0]}
+      <button type="button" onclick="signInWithDiscord()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#5865F2;border:none;border-radius:13px;padding:13px;font-weight:700;font-size:13px;color:#fff;margin-top:10px;cursor:pointer;"><svg width="18" height="14" viewBox="0 0 127.14 96.36" fill="#fff"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>${t('auth_continue_discord')}</button>
     `;
   } else {
     box.innerHTML = `
@@ -6465,7 +6481,6 @@ function renderAuthModal(mode){
       ${tabs}
       <h2 style="text-align:center;">${t('auth_create_account')}</h2>
       <div class="led-banner"><div class="led-track">🤗 ${t('auth_register_banner')}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div></div>
-      ${googleBtn}
       <div class="field"><label>${t('label_name')}</label>
         <div style="display:flex;align-items:center;border:1.5px solid #e6e9e7;border-radius:11px;padding:9px 12px;background:#fbfcfb;">
           <input type="text" id="regName" placeholder="${t('your_name_placeholder')}" style="border:none;outline:none;background:transparent;flex:1;font-size:13px;color:#14181c;padding:2px 0;">
@@ -6493,6 +6508,9 @@ function renderAuthModal(mode){
         </div>
       </div>
       <button id="regSubmitBtn" style="width:100%;border:none;border-radius:13px;padding:14px;background:linear-gradient(145deg, #262d35, #0a0d11);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 14px 28px rgba(10,13,17,0.30);margin-top:6px;" onclick="doRegister()">${t('auth_register_tab')}</button>
+      <div style="display:flex;align-items:center;gap:12px;margin:18px 0 14px;"><div style="flex:1;height:1px;background:#e8ecea;"></div><span style="font-size:10.5px;font-weight:800;color:#9aa39d;letter-spacing:1.2px;">${t('auth_or_with')}</span><div style="flex:1;height:1px;background:#e8ecea;"></div></div>
+      ${googleBtn.split('<div style="display:flex;align-items:center;gap:12px;margin:0 0 16px;">')[0]}
+      <button type="button" onclick="signInWithDiscord()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#5865F2;border:none;border-radius:13px;padding:13px;font-weight:700;font-size:13px;color:#fff;margin-top:10px;cursor:pointer;"><svg width="18" height="14" viewBox="0 0 127.14 96.36" fill="#fff"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>${t('auth_continue_discord')}</button>
     `;
   }
 }
@@ -6508,6 +6526,16 @@ function checkRegPasswordStrength(){
   set('pwReq3', /[a-z]/.test(v));
   set('pwReq4', /[0-9]/.test(v));
   set('pwReq5', /[^A-Za-z0-9]/.test(v));
+}
+async function signInWithDiscord(){
+  try{
+    const sb = await getSupabase();
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: window.location.href } });
+    if(error){ showCustomerError('⚠️ Koneksyon Discord pa mache kounye a — eseye ak imèl/modpas.', error.message, 'Koneksyon Discord'); }
+  }catch(e){
+    console.error('Erè Discord Sign-In:', e);
+    showToast('Pa ka konekte ak Discord kounye a: ' + (e && e.message ? e.message : 'erè enkoni'));
+  }
 }
 async function signInWithGoogle(){
   try{
@@ -6673,7 +6701,7 @@ async function fetchCartFromServer(userId){
     const sb = await getSupabase();
     const { data } = await sb.from('cart_items').select('*').eq('user_id', userId).maybeSingle();
     if(data && Array.isArray(data.items)){
-      state.cart = data.items;
+      state.cart = (data.items || []).filter(i=>!i.buyNow).concat(state.cart.filter(i=>i.buyNow));
       renderTopIcons();
       if(currentPage==='panye' || currentPage==='checkout') render();
     }
@@ -6683,7 +6711,7 @@ async function saveCartToServer(){
   if(!isLoggedIn()) return;
   try{
     const sb = await getSupabase();
-    await sb.from('cart_items').upsert({ user_id: state.currentUserId, items: state.cart, updated_at: new Date().toISOString() });
+    await sb.from('cart_items').upsert({ user_id: state.currentUserId, items: state.cart.filter(i=>!i.buyNow), updated_at: new Date().toISOString() });
   }catch(e){ /* offline — cart stays local until next successful sync */ }
 }
 
@@ -7047,6 +7075,7 @@ function goPage(page, opts){
   if(guarded.includes(page) && !isLoggedIn()){
     openAuthModal('login'); pendingAction = ()=>goPage(page); return;
   }
+  if(page !== 'checkout' && page !== 'wallet' && state.cart.some(i=>i.buyNow)){ ktBuyNowReset(); try{ saveState(); renderTopIcons(); }catch(_){} }
   const contentEl = document.getElementById('content');
   const doSwitch = () => {
     currentPage = page;
@@ -8003,7 +8032,7 @@ function renderApiTopupSheet(p){
 
     <div style="display:flex;gap:10px;margin-bottom:16px;">
       <button class="btn btn-ghost" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addApiTopupToCart('${p.id}')" ${p.outOfStock?'disabled':''}>${t('btn_add_cart')}</button>
-      <button id="apiBuyBtn-${p.id}" class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="confirmApiTopupPurchase('${p.id}')" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_now')}</button>
+      <button id="apiBuyBtn-${p.id}" class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="buyNowApiTopup('${p.id}')" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_now')}</button>
     </div>
 
     <div style="background:rgba(15,166,84,0.08);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--green);font-weight:600;">
@@ -8047,6 +8076,12 @@ function buyNowApiTopup(productId){
   const p = state.products.find(x=>x.id===productId);
   const v = p.variants.find(x=>x.id===selectedVariantId);
   if(!v){ showToast(t('toast_select_option')); return; }
+  if(p.outOfStock){ showToast('⚠️ ' + t('toast_out_of_stock')); return; }
+  if(ktVarIsPin(v)){
+    ktBuyNowReset();
+    state.cart.push({ id:uid(), productId:p.id, productName:p.name, type:'pin', variantId:v.id, variantLabel:v.label, unitPrice:v.price, qty:1, price:v.price, fields:null, buyNow:true });
+    saveState(); renderTopIcons(); goPage('checkout'); return;
+  }
   const playerId = document.getElementById('apiPlayerId-'+productId).value.trim();
   const serverIdInput = document.getElementById('apiServerId-'+productId);
   const serverId = v.fixedServerId || (serverIdInput ? serverIdInput.value.trim() : '');
@@ -8054,13 +8089,13 @@ function buyNowApiTopup(productId){
   if(!window.verifiedPlayerNames || !window.verifiedPlayerNames[productId]){ showToast(t('verify_player_id_toast')); return; }
   if(v.requiresServerId && !v.fixedServerId && !serverId){ showToast(t('toast_enter_server_id')); return; }
   const qty = 1;
+  ktBuyNowReset();
   state.cart.push({
     id: uid(), productId: p.id, productName: p.name, type:'api_topup',
     variantId: v.id, variantLabel: v.label, unitPrice: v.price, qty, price: v.price*qty,
-    playerId, serverId: serverId || null, playerName: window.verifiedPlayerNames[productId] || null, fields: null
+    playerId, serverId: serverId || null, playerName: window.verifiedPlayerNames[productId] || null, fields: null, buyNow:true
   });
   saveState();
-  saveCartToServer();
   renderTopIcons();
   goPage('checkout');
 }
@@ -8383,7 +8418,7 @@ function renderFormSheet(p){
     }).join('')}
     <div style="display:flex;gap:10px;">
       <button class="btn btn-ghost" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addFormToCart('${p.id}')" ${p.outOfStock?'disabled':''}>${t('btn_add_cart')}</button>
-      <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="confirmFormOrder('${p.id}')" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_now')}</button>
+      <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addFormToCart('${p.id}', true)" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_now')}</button>
     </div>
   `;
 }
@@ -8464,7 +8499,7 @@ function renderVariantSheet(p){
     ${renderDescriptionBlocks(p, 'below')}
     <div style="display:flex;gap:10px;">
       <button class="btn btn-ghost" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addPinToCart('${p.id}')" ${p.outOfStock?'disabled':''}>${t('btn_add_cart')}</button>
-      <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" id="confirmBuyBtn" onclick="confirmPurchase('${p.id}')" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_now')}</button>
+      <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" id="confirmBuyBtn" onclick="addPinToCart('${p.id}', true)" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_now')}</button>
     </div>
   `;
 }
@@ -8508,7 +8543,7 @@ function renderManualSheet(p){
     ${renderDescriptionBlocks(p, 'below')}
     <div style="display:flex;gap:10px;" id="manualBuyButtons">
       <button class="btn btn-ghost" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addManualToCart('${p.id}')" ${p.outOfStock?'disabled':''}>${t('btn_add_cart')}</button>
-      <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="confirmManualOrder('${p.id}')" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_short')}</button>
+      <button class="btn btn-green" style="flex:1;${p.outOfStock?'opacity:0.5;pointer-events:none;':''}" onclick="addManualToCart('${p.id}', true)" ${p.outOfStock?'disabled':''}>${p.outOfStock?t('out_of_stock'):t('btn_buy_short')}</button>
     </div>
   `;
 }
@@ -8541,7 +8576,7 @@ function updateManualTotal(productId){
     }
   }
 }
-function addManualToCart(productId){
+function addManualToCart(productId, goCheckout){
   if(!isLoggedIn()){
     openAuthModal('login');
     pendingAction = () => openProduct(productId);
@@ -8563,10 +8598,12 @@ function addManualToCart(productId){
   });
   if(missingField){ showToast(t('toast_fill_all_required')); return; }
   const total = Math.round((amt + feeForAmount(c, amt)) * (c.taux||0));
-  state.cart.push({ id:uid(), productId:p.id, productName:p.name, type:'calculator', variantId:null, variantLabel:amt+' $', price:total, fields:customFields, montantUSD:amt, fraisUSD:feeForAmount(c, amt) });
+  if(goCheckout) ktBuyNowReset();
+  state.cart.push({ id:uid(), productId:p.id, productName:p.name, type:'calculator', variantId:null, variantLabel:amt+' $', price:total, fields:customFields, montantUSD:amt, fraisUSD:feeForAmount(c, amt) , buyNow:!!goCheckout });
   saveState();
   saveCartToServer();
   renderTopIcons();
+  if(goCheckout){ saveState(); renderTopIcons(); goPage('checkout'); return; }
   showToast(t('added_to_cart_toast'));
   goPage('shop');
 }
@@ -8870,55 +8907,128 @@ function kt2DayLabel(d){
   if(ymd(dt) === ymd(y)) return kt2L('yest');
   return dt.toLocaleDateString(ktLocale(), { day:'2-digit', month:'long', year:'numeric' });
 }
+let ktHistFilter = 'all', ktHistQuery = '', ktHistOnly = false;
+const KT_HI = {
+  ht:{sub:'Tout achte ak transfè ou yo', subR:'Tout rechaj wallet ou yo', search:'Chèche yon tranzaksyon', all:'Tout', buy:'Achte', refund:'Ranbousman', transfer:'Transfè', spent:'Depans mwa sa a', refunded:'Ranbousman', rech:'Rechaj mwa sa a', total:'Total rechaj', none:'Pa gen rezilta'},
+  fr:{sub:'Tous vos achats et transferts', subR:'Toutes vos recharges wallet', search:'Rechercher une transaction', all:'Tout', buy:'Achats', refund:'Remboursements', transfer:'Transferts', spent:'Dépensé ce mois', refunded:'Remboursé', rech:'Rechargé ce mois', total:'Total rechargé', none:'Aucun résultat'},
+  en:{sub:'All your purchases and transfers', subR:'All your wallet recharges', search:'Search a transaction', all:'All', buy:'Purchases', refund:'Refunds', transfer:'Transfers', spent:'Spent this month', refunded:'Refunded', rech:'Recharged this month', total:'Total recharged', none:'No results'},
+  es:{sub:'Todas tus compras y transferencias', subR:'Todas tus recargas de wallet', search:'Buscar una transacción', all:'Todo', buy:'Compras', refund:'Reembolsos', transfer:'Transferencias', spent:'Gastado este mes', refunded:'Reembolsado', rech:'Recargado este mes', total:'Total recargado', none:'Sin resultados'}
+};
+function ktHI(k){ return (KT_HI[currentLang] || KT_HI.fr)[k]; }
+function ktHistKind(x){ if(/^transf[eè]/i.test(x.label||'')) return 'transfer'; return x.type === 'in' ? 'refund' : 'buy'; }
+function ktHistBase(onlyRecharges){
+  const all = state.transactions[state.currentUserId] || [];
+  const isDeposit = x => x.isDepositCategory === true || (x.type === 'in' && (/rechaj/i.test(x.label||'') || /bonus/i.test(x.label||'') || /ajistman admin \(kredi/i.test(x.label||'')));
+  return { all, txs: onlyRecharges ? all.filter(isDeposit) : all.filter(x => !isDeposit(x)) };
+}
+function ktHistRow(x, all){
+  const isIn = x.type === 'in';
+  const isRechargeType = isIn && /rechaj/i.test(x.label||'');
+  const isTransferTx = /^transf[eè]/i.test(x.label||'');
+  const hasProof = isRechargeType && x.txnId;
+  const clickAttr = hasProof ? `onclick="openRechargeProof(${all.indexOf(x)})"` : '';
+  const icon = isTransferTx ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg>'
+    : isRechargeType ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>'
+    : (isIn ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
+             : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>');
+  const name = x.txnId ? escapeHtml(x.txnId) : (isRechargeType ? t('admin_added') : escapeHtml(ktTranslateTxLabel(x.label)));
+  const d = new Date(x.date);
+  const bg = isIn ? 'background:linear-gradient(145deg,#4fe08c,#0a9e3d);box-shadow:0 6px 14px rgba(10,158,61,.3);' : 'background:linear-gradient(145deg,#3a4249,#171b1e);box-shadow:0 6px 14px rgba(20,24,28,.25);';
+  return `<div ${clickAttr} style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #f0f2f0;${hasProof?'cursor:pointer;':''}">
+    <div style="flex-shrink:0;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;${bg}">${icon}</div>
+    <div style="flex:1 1 0%;min-width:0;">
+      <div style="font-weight:700;font-size:15px;color:#14181c;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;">${name}</div>
+      <div style="color:#8a9399;font-size:12.5px;margin-top:3px;">${d.toLocaleDateString(ktLocale())} · ${d.toLocaleTimeString(ktLocale(),{hour:'2-digit',minute:'2-digit'})}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;white-space:nowrap;">
+      <span style="color:${isIn?'#0a9e3d':'#14181c'};font-weight:800;font-size:16px;letter-spacing:-.2px;">${isIn?'+':'-'}${x.amount.toLocaleString('fr-FR')}</span>
+      <span style="color:#9aa1a7;font-weight:700;font-size:11px;margin-left:3px;">HTG</span>
+    </div>
+  </div>`;
+}
+function ktHistListHtml(onlyRecharges){
+  const { all, txs } = ktHistBase(onlyRecharges);
+  const q = (ktHistQuery || '').trim().toLowerCase();
+  let list = txs;
+  if(!onlyRecharges && ktHistFilter !== 'all') list = list.filter(x => ktHistKind(x) === ktHistFilter);
+  if(q) list = list.filter(x => ((x.txnId||'') + ' ' + (x.label||'') + ' ' + ktTranslateTxLabel(x.label||'') + ' ' + x.amount).toLowerCase().includes(q));
+  const countLabel = onlyRecharges ? t('count_recharges') : t('count_transactions');
+  if(list.length === 0){
+    const msg = (txs.length === 0) ? (t('no_x_yet') + ' ' + countLabel) : ktHI('none');
+    return `<div class="empty"><div class="em-icon">📭</div><div class="em-title">${msg}</div></div>`;
+  }
+  const filtered = (!onlyRecharges && ktHistFilter !== 'all') || !!q;
+  const visible = (historiqueExpanded || filtered) ? list : list.slice(0, HISTORIQUE_VISIBLE_COUNT);
+  const remaining = filtered ? 0 : list.length - HISTORIQUE_VISIBLE_COUNT;
+  let html = '', lastDay = '';
+  visible.forEach(x => {
+    const dl = kt2DayLabel(x.date);
+    if(dl !== lastDay){
+      html += onlyRecharges ? `<div style="font-size:12px;font-weight:800;letter-spacing:.8px;color:#5f6d66;padding:14px 18px 8px;border-top:1px solid #f0f2f0;display:flex;align-items:center;gap:10px;">${dl}<span style="flex:1;height:1px;background:#d6e3db;"></span></div>`
+        : `<div style="font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7b848b;padding:14px 18px 8px;border-top:1px solid #f0f2f0;">${dl}</div>`;
+      lastDay = dl;
+    }
+    html += ktHistRow(x, all);
+  });
+  if(remaining > 0){
+    html += `<button onclick="historiqueExpanded=!historiqueExpanded;refreshHistoriqueView();" style="${onlyRecharges ? 'width:calc(100% - 28px);margin:12px 14px 14px;border-radius:16px;box-shadow:0 8px 18px rgba(10,138,63,.3);display:flex;align-items:center;justify-content:center;gap:7px;padding:15px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(135deg,#12b35c,#0a8a3f);border:none;cursor:pointer;' : 'width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:18px;color:#0a9e3d;font-weight:700;font-size:13.5px;background:none;border:none;border-top:1px solid #f0f2f0;cursor:pointer;'}">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="transition:transform 0.2s;transform:rotate(${historiqueExpanded?'180deg':'0deg'});"><path d="M7 10l5 5 5-5z"/></svg>
+      ${historiqueExpanded ? t('show_less') : t('show_x_more').replace('{n}', remaining).replace('{label}', countLabel)}
+    </button>`;
+  }
+  return html;
+}
+function ktHistSearch(v){
+  ktHistQuery = v || '';
+  const w = document.getElementById('histListWrap');
+  if(w) w.innerHTML = ktHistListHtml(ktHistOnly);
+}
+function ktHistSetFilter(f){ ktHistFilter = f; refreshHistoriqueView(); }
 function pageHistorique(onlyRecharges){
-  const allTxs = state.transactions[state.currentUserId] || [];
-  const isDeposit = t => t.isDepositCategory === true || (t.type === 'in' && (/rechaj/i.test(t.label||'') || /bonus/i.test(t.label||'') || /ajistman admin \(kredi/i.test(t.label||'')));
-  const txs = onlyRecharges ? allTxs.filter(isDeposit) : allTxs.filter(t => !isDeposit(t));
-  const visible = historiqueExpanded ? txs : txs.slice(0, HISTORIQUE_VISIBLE_COUNT);
-  const remaining = txs.length - HISTORIQUE_VISIBLE_COUNT;
+  ktHistOnly = !!onlyRecharges;
+  const { txs } = ktHistBase(onlyRecharges);
   const titleText = onlyRecharges ? t('hist_wallet_title') : t('hist_purchases_title');
   const countLabel = onlyRecharges ? t('count_recharges') : t('count_transactions');
+  const now = new Date();
+  const inMonth = x => { const d = new Date(x.date); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); };
+  const sum = arr => arr.reduce((s,x) => s + (Number(x.amount)||0), 0);
+  const fmt = n => Number(n).toLocaleString('fr-FR');
+  const KT_HW = { ht:['Dènye rechaj','Pi gwo rechaj','Tout rechaj wallet ou yo','rechaj'], fr:['Dernière recharge','Plus grosse recharge','Toutes vos recharges wallet','recharges'], en:['Last recharge','Biggest recharge','All your wallet recharges','recharges'], es:['Última recarga','Mayor recarga','Todas tus recargas de wallet','recargas'] };
+  const hw = KT_HW[currentLang] || KT_HW.fr;
+  const compact = n => n >= 1e6 ? (Math.round(n/1e5)/10).toString().replace('.0','') + 'M' : fmt(n);
+  const lastTx = txs.slice().sort((a,b) => new Date(b.date) - new Date(a.date))[0];
+  const lastD = lastTx ? new Date(lastTx.date) : null;
+  const c1 = onlyRecharges ? { l: hw[0], v: lastD ? (String(lastD.getDate()).padStart(2,'0') + '/' + String(lastD.getMonth()+1).padStart(2,'0')) : '—', u: lastD ? lastD.toLocaleTimeString(ktLocale(),{hour:'2-digit',minute:'2-digit'}) : '', col:'#0a9e3d', dot:'#0a9e3d' }
+                           : { l: ktHI('spent'), v: fmt(sum(txs.filter(x => x.type==='out' && inMonth(x)))), col:'#14181c', dot:'#1a5fd6' };
+  const c2 = onlyRecharges ? { l: hw[1], v: '+' + compact(txs.reduce((m,x) => Math.max(m, Number(x.amount)||0), 0)), col:'#0a9e3d', dot:'#0a9e3d' }
+                           : { l: ktHI('refunded'), v: '+' + fmt(sum(txs.filter(x => x.type==='in' && inMonth(x)))), col:'#0a9e3d', dot:'#0a9e3d' };
+  const card = c => `<div style="flex:1;min-width:0;background:#fff;border-radius:18px;padding:13px 14px;box-shadow:0 8px 22px rgba(12,40,24,.12);">
+      <div style="font-size:12px;color:#7b848b;display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:${c.dot};flex-shrink:0;"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.l}</span></div>
+      <div style="font-size:20px;font-weight:800;margin-top:6px;letter-spacing:-.3px;color:${c.col};white-space:nowrap;">${c.v} <span style="font-size:12px;font-weight:700;color:#8a9096;">${c.u !== undefined ? c.u : 'HTG'}</span></div>
+    </div>`;
+  const chip = (k, label) => `<button onclick="ktHistSetFilter('${k}')" style="flex-shrink:0;border:none;cursor:pointer;font-size:13px;padding:8px 16px;border-radius:22px;margin-right:8px;${ktHistFilter===k ? 'background:linear-gradient(135deg,#12b35c,#0a8a3f);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(10,138,63,.35);' : 'background:#fff;color:#4d555c;font-weight:500;box-shadow:0 1px 4px rgba(12,40,24,.08);'}">${label}</button>`;
   return `
-    <div class="card" style="padding:0;overflow:hidden;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 20px 18px;gap:8px;">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div style="width:36px;height:36px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(20,24,28,.06);background:linear-gradient(135deg,#f4f7f5,#eef1ef);display:flex;align-items:center;justify-content:center;color:var(--text);flex-shrink:0;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.5 2"/></svg>
+    <div style="border-radius:24px;overflow:hidden;background:#f4f7f5;box-shadow:0 8px 24px rgba(12,40,24,.08);">
+      <div style="background:${onlyRecharges ? 'radial-gradient(110% 130% at 90% -10%,#1fae62 0%,#0c5a33 38%,#071a10 80%)' : 'radial-gradient(120% 140% at 85% 0%,#14663a 0%,#0b1a12 55%,#070b08 100%)'};padding:${onlyRecharges ? '24px 20px 62px' : '22px 20px 52px'};color:#fff;border-radius:0 0 26px 26px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="min-width:0;">
+            ${onlyRecharges ? `<div style="font-size:11.5px;letter-spacing:1.4px;font-weight:700;color:#7ff0b0;text-transform:uppercase;">${titleText}</div>
+            <div style="font-size:42px;font-weight:800;letter-spacing:-1px;line-height:1;margin-top:6px;">${txs.length}<span style="font-size:16px;font-weight:600;color:#a8e8c4;letter-spacing:0;margin-left:6px;">${hw[3]}</span></div>
+            <div style="font-size:12.5px;color:#b5d9c4;margin-top:8px;">${hw[2]}</div>` : `<div style="font-size:19px;font-weight:800;letter-spacing:.2px;">${titleText}</div>
+            <div style="font-size:12.5px;color:#9fb8a8;margin-top:4px;">${ktHI('sub')}</div>`}
           </div>
-          <div style="font-weight:800;font-size:14px;letter-spacing:0.2px;white-space:nowrap;">${titleText}</div>
+          ${onlyRecharges ? '' : `<span style="flex-shrink:0;font-size:12px;font-weight:700;background:rgba(63,206,124,.16);color:#6ee7a3;border:1px solid rgba(63,206,124,.35);padding:6px 12px;border-radius:20px;white-space:nowrap;">${txs.length} ${countLabel}</span>`}
         </div>
-        <span style="background:linear-gradient(135deg, #d8f5e2, #b8ecc9);color:#0a7c3d;font-weight:800;font-size:12px;padding:8px 13px;border-radius:30px;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 12px rgba(10,124,61,.12);">${txs.length} ${countLabel}</span>
       </div>
-      ${txs.length===0 ? `<div class="empty"><div class="em-icon">📭</div><div class="em-title">${t('no_x_yet')} ${countLabel}</div></div>` : `
-        <div>
-          ${visible.map((t,i) => {
-            const isRechargeType = t.type === 'in' && /rechaj/i.test(t.label||'');
-            const isTransferTx = /^transf[eè]/i.test(t.label||'');
-            const hasProof = isRechargeType && t.txnId;
-            const clickAttr = hasProof ? `onclick="openRechargeProof(${allTxs.indexOf(t)})"` : '';
-            return `
-            <div ${clickAttr} style="display:flex;flex-wrap:nowrap;align-items:center;gap:16px;padding:17px 24px;border-top:1px solid #f2f4f3;${hasProof?'cursor:pointer;':''}">
-              <div class="tx-icon-v2" style="flex-shrink:0;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;${t.type==='in'?'background:linear-gradient(145deg,#4fe08c,#0a9e3d);box-shadow:0 8px 18px rgba(10,158,61,.3),inset 0 2px 3px rgba(255,255,255,.3),inset 0 -3px 6px rgba(0,0,0,.15);':'background:linear-gradient(145deg,#3a4249,#171b1e);box-shadow:0 8px 18px rgba(20,24,28,.28),inset 0 2px 3px rgba(255,255,255,.1),inset 0 -3px 6px rgba(0,0,0,.25);'}color:#fff;">
-                ${isTransferTx ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg>' : isRechargeType ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>' : (t.type==='in'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>')}
-              </div>
-              <div style="flex:1 1 0%;min-width:0;">
-                <div style="font-weight:700;font-size:14.5px;color:#14181c;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.txnId ? escapeHtml(t.txnId) : (isRechargeType ? window.t('admin_added') : escapeHtml(ktTranslateTxLabel(t.label)))}</div>
-                <div style="color:#9aa39d;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${new Date(t.date).toLocaleDateString(ktLocale())} · ${new Date(t.date).toLocaleTimeString(ktLocale(),{hour:'2-digit',minute:'2-digit'})}</div>
-              </div>
-              <div style="text-align:right;flex-shrink:0;white-space:nowrap;">
-                <span style="color:${t.type==='in'?'#0a9e3d':'#e5484d'};font-weight:800;font-size:17px;letter-spacing:-.3px;">${t.type==='in'?'+':'-'}${t.amount.toLocaleString('fr-FR')}</span>
-                <span style="color:#9aa39d;font-weight:700;font-size:11px;margin-left:3px;">HTG</span>
-              </div>
-            </div>
-          `;}).join('')}
+      <div style="display:flex;gap:12px;padding:0 14px;margin-top:-32px;">${card(c1)}${card(c2)}</div>
+      <div style="padding:16px 14px 6px;">
+        <div style="background:#fff;border-radius:14px;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 2px 8px rgba(12,40,24,.06);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8a9096" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" value="${escapeHtml(ktHistQuery)}" oninput="ktHistSearch(this.value)" placeholder="${ktHI('search')}" autocomplete="off" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;color:#14181c;padding:0;">
         </div>
-        ${remaining > 0 ? `
-          <button onclick="historiqueExpanded=!historiqueExpanded;refreshHistoriqueView();" style="width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:18px;color:#0a9e3d;font-weight:700;font-size:13.5px;background:none;border:none;border-top:1px solid #f2f4f3;cursor:pointer;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="transition:transform 0.2s;transform:rotate(${historiqueExpanded?'180deg':'0deg'});"><path d="M7 10l5 5 5-5z"/></svg>
-            ${historiqueExpanded ? t('show_less') : t('show_x_more').replace('{n}', remaining).replace('{label}', countLabel)}
-          </button>
-        ` : ''}
-      `}
+        ${onlyRecharges ? '' : `<div style="margin:2px -4px 0;display:flex;overflow-x:auto;padding:10px 4px 14px;">${chip('all', ktHI('all'))}${chip('buy', ktHI('buy'))}${chip('refund', ktHI('refund'))}${chip('transfer', ktHI('transfer'))}</div>`}
+      </div>
+      <div id="histListWrap" style="margin:10px 14px 16px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(12,40,24,.08);overflow:hidden;">${ktHistListHtml(onlyRecharges)}</div>
     </div>
   `;
 }
@@ -10240,7 +10350,7 @@ function pageSuspended(){
   const isPermanent = u.accountStatus === 'suspended_permanent';
   return `
     <div style="min-height:80vh;background:linear-gradient(180deg,#2a0a10 0%,#150609 100%);margin:-16px;padding:32px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-      <div style="font-size:64px;animation:cherifShake 0.6s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(226,59,87,0.6));">🤖👮</div>
+      <div style="font-size:64px;animation:cherifShake 1s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(226,59,87,0.6));">🤖👮</div>
       <div style="background:var(--red);color:#fff;font-weight:800;font-size:11px;padding:5px 14px;border-radius:20px;margin:16px 0 10px;letter-spacing:0.05em;">
         ⚠️ ${isPermanent ? 'COMPTE BLOQUÉ DÉFINITIVEMENT' : 'COMPTE SUSPENDU'}
       </div>
@@ -10724,11 +10834,16 @@ async function subscribeToMyOrdersRealtime(){
 }
 
 /* ================= PANYE (Cart) ================= */
-function addPinToCart(productId){
+function addPinToCart(productId, goCheckout){
   const p = state.products.find(x=>x.id===productId);
   const v = p.variants.find(x=>x.id===selectedVariantId);
   if(!v){ showToast(t('toast_select_option')); return; }
-  const existing = state.cart.find(i => i.type==='pin' && i.variantId===v.id);
+  if(goCheckout){
+    ktBuyNowReset();
+    state.cart.push({ id:uid(), productId:p.id, productName:p.name, type:'pin', variantId:v.id, variantLabel:v.label, unitPrice:v.price, qty:1, price:v.price, fields:null, buyNow:true });
+    saveState(); renderTopIcons(); goPage('checkout'); return;
+  }
+  const existing = state.cart.find(i => i.type==='pin' && i.variantId===v.id && !i.buyNow);
   if(existing){
     existing.qty += 1;
     existing.price = existing.unitPrice * existing.qty;
@@ -10741,7 +10856,7 @@ function addPinToCart(productId){
   showToast(t('added_to_cart_toast'));
   goPage('shop');
 }
-function addFormToCart(productId){
+function addFormToCart(productId, goCheckout){
   const p = state.products.find(x=>x.id===productId);
   const v = p.variants.find(x=>x.id===selectedVariantId);
   if(!v){ showToast(t('toast_select_option')); return; }
@@ -10758,6 +10873,11 @@ function addFormToCart(productId){
     } else {
       collected[fields[i].label] = val;
     }
+  }
+  if(goCheckout){
+    ktBuyNowReset();
+    state.cart.push({ id:uid(), productId:p.id, productName:p.name, type:'form', variantId:v.id, variantLabel:v.label, price:v.price, fields:collected, buyNow:true });
+    saveState(); renderTopIcons(); goPage('checkout'); return;
   }
   state.cart.push({ id:uid(), productId:p.id, productName:p.name, type:'form', variantId:v.id, variantLabel:v.label, price:v.price, fields:collected });
   saveState();
@@ -10781,19 +10901,22 @@ function removeFromCart(itemId){
   saveCartToServer();
   render();
 }
-function cartTotal(){ return state.cart.reduce((s,i)=>s+i.price,0); }
+// "Acheter maintenant" : seulement cet article va au Checkout, le panier existant reste intact
+function ktCoItems(){ const b = state.cart.filter(i=>i.buyNow); return b.length ? b : state.cart; }
+function ktBuyNowReset(){ state.cart = state.cart.filter(i=>!i.buyNow); }
+function cartTotal(){ return ktCoItems().reduce((s,i)=>s+i.price,0); }
 
 /* ===== CODE PROMO ===== */
 window.ktPromo = null;
 const KT_PROMO_TXT = {
   ht:{ label:'Kòd promo', ph:'Antre kòd promo ou', apply:'Aplike', remove:'Retire', applied:'Kòd aplike', disc:'Rabè',
-       invalid:'Kòd sa a pa valab', expired:'Kòd sa a ekspire', not_yours:'Kòd sa a pa pou kont ou', used_up:'Kòd sa a fini', already:'Ou deja itilize kòd sa a', min:'Minimòm achte pou kòd sa a:', login:'Konekte anvan', empty:'Antre yon kòd' },
+       first_only:'Kòd sa a se pou premye acha sèlman', saved:'Ou ekonomize', invalid:'Kòd sa a pa valab', expired:'Kòd sa a ekspire', not_yours:'Kòd sa a pa pou kont ou', used_up:'Kòd sa a fini', already:'Ou deja itilize kòd sa a', min:'Minimòm achte pou kòd sa a:', login:'Konekte anvan', empty:'Antre yon kòd' },
   fr:{ label:'Code promo', ph:'Entrez votre code promo', apply:'Appliquer', remove:'Retirer', applied:'Code appliqué', disc:'Réduction',
-       invalid:'Code invalide', expired:'Ce code a expiré', not_yours:"Ce code n'est pas pour votre compte", used_up:'Ce code est épuisé', already:'Vous avez déjà utilisé ce code', min:'Achat minimum pour ce code :', login:'Connectez-vous d\'abord', empty:'Entrez un code' },
+       first_only:'Ce code est valable uniquement pour le premier achat', saved:'Vous économisez', invalid:'Code invalide', expired:'Ce code a expiré', not_yours:"Ce code n'est pas pour votre compte", used_up:'Ce code est épuisé', already:'Vous avez déjà utilisé ce code', min:'Achat minimum pour ce code :', login:'Connectez-vous d\'abord', empty:'Entrez un code' },
   en:{ label:'Promo code', ph:'Enter your promo code', apply:'Apply', remove:'Remove', applied:'Code applied', disc:'Discount',
-       invalid:'Invalid code', expired:'This code has expired', not_yours:'This code is not for your account', used_up:'This code is used up', already:'You already used this code', min:'Minimum purchase for this code:', login:'Please log in first', empty:'Enter a code' },
+       first_only:'This code is valid for the first purchase only', saved:'You save', invalid:'Invalid code', expired:'This code has expired', not_yours:'This code is not for your account', used_up:'This code is used up', already:'You already used this code', min:'Minimum purchase for this code:', login:'Please log in first', empty:'Enter a code' },
   es:{ label:'Código promo', ph:'Ingresa tu código promo', apply:'Aplicar', remove:'Quitar', applied:'Código aplicado', disc:'Descuento',
-       invalid:'Código inválido', expired:'Este código expiró', not_yours:'Este código no es para tu cuenta', used_up:'Este código se agotó', already:'Ya usaste este código', min:'Compra mínima para este código:', login:'Inicia sesión primero', empty:'Ingresa un código' }
+       first_only:'Este código es válido solo para la primera compra', saved:'Ahorras', invalid:'Código inválido', expired:'Este código expiró', not_yours:'Este código no es para tu cuenta', used_up:'Este código se agotó', already:'Ya usaste este código', min:'Compra mínima para este código:', login:'Inicia sesión primero', empty:'Ingresa un código' }
 };
 function ktPT(k){ const d = KT_PROMO_TXT[currentLang] || KT_PROMO_TXT.fr; return d[k] || KT_PROMO_TXT.fr[k] || k; }
 function ktPromoCalc(total){
@@ -10914,7 +11037,7 @@ function pagePanye(){
 
 let returnToCheckoutAfterRecharge = false;
 function pageCheckout(){
-  const items = state.cart;
+  const items = ktCoItems();
   const total = cartTotal();
   const promoDisc = ktPromoCalc(total);
   const totalPay = total - promoDisc;
@@ -10977,7 +11100,7 @@ function pageCheckout(){
       <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:14px;"><span style="color:#4b6b57;font-weight:800;">${t('total_to_pay')}</span><span style="font-weight:800;color:var(--green);">${money(totalPay)}</span></div>
       <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;"><span style="color:#4b6b57;">${t('remaining_after')}</span><span style="font-weight:700;color:var(--text);">${money(Math.max(0, bal-totalPay))}</span></div>
     </div>
-    <div style="text-align:center;background:var(--green-dim);border-radius:12px;padding:12px;margin-top:12px;font-size:12.5px;color:var(--green);font-weight:600;">🎉 Vous économisez <b>${money(promoDisc)}</b> avec votre solde actuel</div>
+    ${promoDisc > 0 ? `<div style="text-align:center;background:var(--green-dim);border-radius:12px;padding:12px;margin-top:12px;font-size:13.5px;color:var(--green);font-weight:600;">🎉 ${escapeHtml(ktPT('saved'))} <b>${money(promoDisc)}</b></div>` : ''}
     <div class="card" style="margin-top:16px;">
       <label id="acceptTermsLabel" style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--text);margin-bottom:14px;cursor:pointer;line-height:1.5;">
         <input type="checkbox" id="acceptTermsCheckbox" style="margin-top:2px;flex-shrink:0;">
@@ -11052,7 +11175,15 @@ function goToRechargeFromCheckout(){
   goPage('wallet');
 }
 
+
+function ktBusyShow(){ try{ let e=document.getElementById('ktBusy'); if(!e){ e=document.createElement('div'); e.id='ktBusy'; e.innerHTML='<div class="kt-orb"><i></i><i></i><i></i></div>'; document.body.appendChild(e); } e.classList.add('show'); }catch(_){} }
+function ktBusyHide(){ try{ const e=document.getElementById('ktBusy'); if(e) e.classList.remove('show'); }catch(_){} }
 async function checkoutCart(){
+  ktBusyShow();
+  try{ return await ktCheckoutCartInner(); }
+  finally{ ktBusyHide(); }
+}
+async function ktCheckoutCartInner(){
   if(!isLoggedIn()){
     openAuthModal('login');
     pendingAction = () => checkoutCart();
@@ -11076,7 +11207,7 @@ async function checkoutCart(){
       if(promoDisc > 0) await applyWalletChange(state.currentUserId, promoDisc, 'Code promo ' + promoCodeUsed, 'in', true);
     }catch(e){ showToast('⚠️ ' + ktPT('invalid')); window.ktPromo = null; render(); return; }
   } else if(walletBalance() < total){ showToast(t('toast_cart_insufficient_balance')); return; }
-  const itemsToProcess = [...state.cart];
+  const itemsToProcess = [...ktCoItems()];
   const failed = [];
   const manualOrdersCreated = [];
   let processedAmount = 0;
@@ -11148,6 +11279,7 @@ async function checkoutCart(){
         state.orders[state.currentUserId].unshift(order);
         sendOrderReceivedEmail(order, currentUser());
         processedCount++;
+        lastOrderId = order.id;
         manualOrdersCreated.push(order);
       }catch(e){ console.warn('create_manual_order_secure exception:', e?.message||e); failed.push(item); }
     } else if(item.type === 'form'){
@@ -11166,6 +11298,7 @@ async function checkoutCart(){
         state.orders[state.currentUserId].unshift(order);
         sendOrderReceivedEmail(order, currentUser());
         processedCount++;
+        lastOrderId = order.id;
         manualOrdersCreated.push(order);
       }catch(e){ console.warn('create_form_order_secure exception:', e?.message||e); failed.push(item); }
     } else if(item.type === 'api_topup'){
@@ -11194,6 +11327,7 @@ async function checkoutCart(){
           notifyAdminNewOrder(order);
           incrementRewardProgress(state.currentUserId, item.variantId);
           processedCount++;
+          lastOrderId = order.id;
           continue;
         }
 
@@ -11282,7 +11416,7 @@ async function checkoutCart(){
   }
   await fetchWalletFromServer(state.currentUserId);
   await fetchRewardProgress(state.currentUserId);
-  state.cart = failed; // keep unfulfilled units in cart so the customer can retry or remove them
+  { const _done = new Set(itemsToProcess.map(i=>i.id)); state.cart = state.cart.filter(i=>!_done.has(i.id)).concat(failed); } // garde les autres articles du panier + les unites non livrees
   if(promoCodeUsed && promoDisc > 0){ window.ktPromo = null; try{ sendNtfyNotification('🏷️ Code promo itilize', '👤 ' + ((currentUser()||{}).name||'Kliyan') + '\nKòd: ' + promoCodeUsed + '\nRabè: HTG ' + promoDisc.toLocaleString('fr-FR'), 'default', 'label'); }catch(e){} }
   else if(promoCodeUsed){ window.ktPromo = null; }
   await saveState();
@@ -12265,7 +12399,7 @@ async function checkReferralCodeInline(codeRaw){
   const code = codeRaw.trim().toUpperCase();
   const zone = document.getElementById('referralInlineResult');
   const btn = document.getElementById('referralInlineConfirmBtn');
-  zone.innerHTML = '<div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:8px;"><div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(15,166,84,0.2);border-top-color:var(--green);animation:spin 0.7s linear infinite;"></div>Vérification...</div>';
+  zone.innerHTML = '<div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:8px;"><div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(15,166,84,0.2);border-top-color:var(--green);animation:spin 1s linear infinite;"></div>Vérification...</div>';
   try{
     const sb = await getSupabase();
     const { data, error } = await sb.rpc('lookup_referral_code', { p_code: code });
@@ -17154,7 +17288,7 @@ function renderPromoBanner(){
     <div class="cat-heading" style="margin:0 0 10px;"><div class="bar"></div><h3>${t('promo_label')}</h3><div class="line"></div></div>
     <div style="position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;width:100%;aspect-ratio:16/9;height:auto;background:var(--panel-2);">
       ${banners.map((b,i) => `
-        <a href="${b.linkUrl ? escapeHtml(b.linkUrl) : '#'}" ${b.linkUrl ? 'target="_blank"' : 'onclick="return false;"'} style="position:absolute;inset:0;opacity:${i===0?1:0};transition:opacity 0.6s ease;" data-banner-slide="${i}">
+        <a href="${b.linkUrl ? escapeHtml(b.linkUrl) : '#'}" ${b.linkUrl ? 'target="_blank"' : 'onclick="return false;"'} style="position:absolute;inset:0;opacity:${i===0?1:0};transition:opacity 1s ease;" data-banner-slide="${i}">
           <img src="${b.imageUrl.replace(/"/g,'')}" style="width:100%;height:100%;object-fit:contain;display:block;">
         </a>
       `).join('')}
