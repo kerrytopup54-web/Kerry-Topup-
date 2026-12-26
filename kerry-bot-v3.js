@@ -553,7 +553,7 @@ const W = {
     assist: '🤖 Kerry Assistant — toujou disponib pou ede w.',
     shopTitle: '🛍️ *PWODWI KERRY TOPUP OFFICIAL*', shopWel: '💚 BYENVINI NAN BOUTIK NOU AN!\nMen tout pwodwi nou genyen kounye a 👇', catOther: 'Lòt', backMenu: '🏠 Retounen nan meni an', pickProd: '✍️ Voye nimewo pwodwi ou chwazi a.',
     packPick: '🔥 Chwazi pake ou vle achte a:', back: '↩️ Retounen', mainMenu: '🏠 Meni prensipal', packThanks: '💚 Mèsi paske ou chwazi Kerry Topup!\nPa ezite mande si w bezwen yon bagay ☺️',
-    idPicked: '📦 Pwodwi chwazi: {v}', price: '💰 Pri: {pr}', idGo: '🎮 Pou kontinye acha a:', idAsk: 'Tanpri voye ID jwè {p} ou.', idEg: '📌 Egzanp: "13068988754"', idWarn: '⚠️ Verifye ID a byen anvan ou voye li. Pa voye modpas kont ou.', idTag: '💚 Kerry Topup — Rapid • Fasil • Fyab',
+    idPicked: '📦 Pwodwi chwazi: {v}', price: '💰 Pri: {pr}', idGo: '🎮 Pou kontinye acha a:', idAsk: 'Tanpri voye ID jwè {p} ou.', idEg: '📌 Egzanp: "13068988754"', idWarn: '⚠️ Verifye ID a byen anvan ou voye li. Pa voye modpas kont ou.', idHow: '👆 Pou w jwenn ID a, gade foto ki anlè a pou w wè kijan.', idTag: '💚 Kerry Topup — Rapid • Fasil • Fyab',
     cfTitle: '✅ *ENFÒMASYON ACHA OU*', lProd: '💎 Pwodwi: {v}', lId: '🎮 ID jwè: {id}', lName: '👤 Non: *{n}*', lTotal: '💰 Pri: {pr}', cfQ: 'Èske enfòmasyon sa yo kòrèk?', oConfirm: 'Konfime acha a', oChange: 'Modifye ID a', oChangeAny: 'Modifye enfòmasyon yo', oCancel: 'Anile acha a', cfFoot: '💚 Kerry Topup Official',
     pinTitle: '🔐 *VERIFIKASYON SEKIRIZE*', pinBody: '🔐 *AUTORIZASYON ACHA A*\n\nPou pase kòmand lan, konfime aksyon an ak kòd PIN Kerry Topup ou a (4 chif).\n\nLè verifikasyon an fini, kòmand ou a ap trete otomatikman.',
     procTitle: '⏳ *KÒMAND LAN AP TRETE*', procOk: 'Peman ou verifye.', procBody: 'Tanpri tann pandan n ap livre dyaman ou yo.', lPaidTotal: '💰 Total: {pr}',
@@ -575,7 +575,7 @@ const W = {
     assist: '🤖 Kerry Assistant — toujours disponible pour vous aider.',
     shopTitle: '🛍️ *PRODUITS KERRY TOPUP OFFICIAL*', shopWel: '💚 BIENVENUE DANS NOTRE BOUTIQUE !\nVoici tous nos produits disponibles 👇', catOther: 'Autres', backMenu: '🏠 Retour au menu', pickProd: '✍️ Envoyez le numéro du produit choisi.',
     packPick: '🔥 Choisissez le pack à acheter :', back: '↩️ Retour', mainMenu: '🏠 Menu principal', packThanks: '💚 Merci d’avoir choisi Kerry Topup !\nN’hésitez pas à demander si vous avez besoin de quoi que ce soit ☺️',
-    idPicked: '📦 Produit choisi : {v}', price: '💰 Prix : {pr}', idGo: '🎮 Pour continuer l’achat :', idAsk: 'Veuillez envoyer votre ID joueur {p}.', idEg: '📌 Exemple : "13068988754"', idWarn: '⚠️ Vérifiez bien l’ID avant de l’envoyer. N’envoyez jamais le mot de passe de votre compte.', idTag: '💚 Kerry Topup — Rapide • Simple • Fiable',
+    idPicked: '📦 Produit choisi : {v}', price: '💰 Prix : {pr}', idGo: '🎮 Pour continuer l’achat :', idAsk: 'Veuillez envoyer votre ID joueur {p}.', idEg: '📌 Exemple : "13068988754"', idWarn: '⚠️ Vérifiez bien l’ID avant de l’envoyer. N’envoyez jamais le mot de passe de votre compte.', idHow: '👆 Pour trouver votre ID, regardez la photo ci-dessus.', idTag: '💚 Kerry Topup — Rapide • Simple • Fiable',
     cfTitle: '✅ *INFORMATIONS DE VOTRE ACHAT*', lProd: '💎 Produit : {v}', lId: '🎮 ID joueur : {id}', lName: '👤 Nom : *{n}*', lTotal: '💰 Prix : {pr}', cfQ: 'Ces informations sont-elles correctes ?', oConfirm: 'Confirmer l’achat', oChange: 'Modifier l’ID', oChangeAny: 'Modifier les informations', oCancel: 'Annuler l’achat', cfFoot: '💚 Kerry Topup Official',
     pinTitle: '🔐 *VÉRIFICATION SÉCURISÉE*', pinBody: '🔐 *AUTORISATION DE L’ACHAT*\n\nPour passer la commande vous devez confirmer l’action par votre code PIN Kerry Topup (4 chiffres).\n\nUne fois la vérification terminée, votre commande sera automatiquement prise en charge.',
     procTitle: '⏳ *COMMANDE EN COURS DE TRAITEMENT*', procOk: 'Votre paiement a été vérifié.', procBody: 'Veuillez patienter pendant la livraison de vos diamants.', lPaidTotal: '💰 Total : {pr}',
@@ -597,7 +597,7 @@ const W = {
     assist: '🤖 Kerry Assistant — always available to help you.',
     shopTitle: '🛍️ *KERRY TOPUP OFFICIAL PRODUCTS*', shopWel: '💚 WELCOME TO OUR SHOP!\nHere are all our available products 👇', catOther: 'Other', backMenu: '🏠 Back to the menu', pickProd: '✍️ Send the number of the product you choose.',
     packPick: '🔥 Choose the pack you want to buy:', back: '↩️ Back', mainMenu: '🏠 Main menu', packThanks: '💚 Thank you for choosing Kerry Topup!\nFeel free to ask if you need anything ☺️',
-    idPicked: '📦 Selected product: {v}', price: '💰 Price: {pr}', idGo: '🎮 To continue the purchase:', idAsk: 'Please send your {p} player ID.', idEg: '📌 Example: "13068988754"', idWarn: '⚠️ Double-check the ID before sending it. Never send your account password.', idTag: '💚 Kerry Topup — Fast • Easy • Reliable',
+    idPicked: '📦 Selected product: {v}', price: '💰 Price: {pr}', idGo: '🎮 To continue the purchase:', idAsk: 'Please send your {p} player ID.', idEg: '📌 Example: "13068988754"', idWarn: '⚠️ Double-check the ID before sending it. Never send your account password.', idHow: '👆 To find your ID, look at the photo above.', idTag: '💚 Kerry Topup — Fast • Easy • Reliable',
     cfTitle: '✅ *YOUR PURCHASE DETAILS*', lProd: '💎 Product: {v}', lId: '🎮 Player ID: {id}', lName: '👤 Name: *{n}*', lTotal: '💰 Price: {pr}', cfQ: 'Is this information correct?', oConfirm: 'Confirm the purchase', oChange: 'Change the ID', oChangeAny: 'Change the details', oCancel: 'Cancel the purchase', cfFoot: '💚 Kerry Topup Official',
     pinTitle: '🔐 *SECURE VERIFICATION*', pinBody: '🔐 *PURCHASE AUTHORIZATION*\n\nTo place the order, confirm the action with your Kerry Topup PIN code (4 digits).\n\nOnce the verification is done, your order will be processed automatically.',
     procTitle: '⏳ *ORDER BEING PROCESSED*', procOk: 'Your payment has been verified.', procBody: 'Please wait while your diamonds are delivered.', lPaidTotal: '💰 Total: {pr}',
@@ -619,7 +619,7 @@ const W = {
     assist: '🤖 Kerry Assistant — siempre disponible para ayudarte.',
     shopTitle: '🛍️ *PRODUCTOS KERRY TOPUP OFFICIAL*', shopWel: '💚 ¡BIENVENIDO A NUESTRA TIENDA!\nAquí están todos nuestros productos disponibles 👇', catOther: 'Otros', backMenu: '🏠 Volver al menú', pickProd: '✍️ Envía el número del producto que elijas.',
     packPick: '🔥 Elige el paquete que quieres comprar:', back: '↩️ Volver', mainMenu: '🏠 Menú principal', packThanks: '💚 ¡Gracias por elegir Kerry Topup!\nNo dudes en preguntar si necesitas algo ☺️',
-    idPicked: '📦 Producto elegido: {v}', price: '💰 Precio: {pr}', idGo: '🎮 Para continuar la compra:', idAsk: 'Por favor envía tu ID de jugador {p}.', idEg: '📌 Ejemplo: "13068988754"', idWarn: '⚠️ Verifica bien el ID antes de enviarlo. Nunca envíes la contraseña de tu cuenta.', idTag: '💚 Kerry Topup — Rápido • Fácil • Confiable',
+    idPicked: '📦 Producto elegido: {v}', price: '💰 Precio: {pr}', idGo: '🎮 Para continuar la compra:', idAsk: 'Por favor envía tu ID de jugador {p}.', idEg: '📌 Ejemplo: "13068988754"', idWarn: '⚠️ Verifica bien el ID antes de enviarlo. Nunca envíes la contraseña de tu cuenta.', idHow: '👆 Para encontrar tu ID, mira la foto de arriba.', idTag: '💚 Kerry Topup — Rápido • Fácil • Confiable',
     cfTitle: '✅ *DATOS DE TU COMPRA*', lProd: '💎 Producto: {v}', lId: '🎮 ID de jugador: {id}', lName: '👤 Nombre: *{n}*', lTotal: '💰 Precio: {pr}', cfQ: '¿Es correcta esta información?', oConfirm: 'Confirmar la compra', oChange: 'Modificar el ID', oChangeAny: 'Modificar los datos', oCancel: 'Cancelar la compra', cfFoot: '💚 Kerry Topup Official',
     pinTitle: '🔐 *VERIFICACIÓN SEGURA*', pinBody: '🔐 *AUTORIZACIÓN DE LA COMPRA*\n\nPara hacer el pedido, confirma la acción con tu código PIN de Kerry Topup (4 dígitos).\n\nUna vez terminada la verificación, tu pedido se procesará automáticamente.',
     procTitle: '⏳ *PEDIDO EN PROCESO*', procOk: 'Tu pago ha sido verificado.', procBody: 'Por favor espera mientras entregamos tus diamantes.', lPaidTotal: '💰 Total: {pr}',
@@ -948,6 +948,11 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy, waPush, ocr 
       });
     }
     return send(chat.chat_id, text, kb);
+  }
+  const ID_HOW = { ht: '👆 Pou w jwenn ID a, gade foto ki anlè a pou w wè kijan.', fr: '👆 Pour trouver votre ID, regardez la photo ci-dessus.', en: '👆 To find your ID, look at the photo above.', es: '👆 Para encontrar tu ID, mira la foto de arriba.' };
+  async function sendIdGuide(chat, caption) {
+    try { const r = await sendPhotoSmart(chat.chat_id, SITE + '/uid-guide.jpg', caption); if (r && r.ok !== false) return r; } catch (_) {}
+    return send(chat.chat_id, caption);
   }
   async function sendPhotoSmart(chatId, image, caption, kb) {
     if (token !== 'WEB' && isWaCid(chatId)) {
@@ -1332,8 +1337,8 @@ export function makeBot({ token, db, fetchFn, mintUser, groq, ntfy, waPush, ocr 
     if (p.type === 'api_topup' && mode !== 'api_pin') {
       buy.mode = 'api'; buy.step = 'player';
       chat.state = { step: 'buy', buy }; await saveChat(chat);
-      if (wa(chat)) { const X = w(chat); const bn = baseName(p.name); return send(chat.chat_id, ['💎 *KERRY TOPUP — ' + esc(bn.toUpperCase()) + '*', WL, fill(X.idPicked, { v: esc(v.label) }), fill(X.price, { pr: money(v.price) }), '', X.idGo, fill(X.idAsk, { p: esc(bn) }), '', X.idEg, '', X.idWarn, WL, X.idTag].join('\n')); }
-      return send(chat.chat_id, head + '\n\n' + t.askPlayer);
+      if (wa(chat)) { const X = w(chat); const bn = baseName(p.name); const cap = ['💎 *KERRY TOPUP — ' + esc(bn.toUpperCase()) + '*', WL, fill(X.idPicked, { v: esc(v.label) }), fill(X.price, { pr: money(v.price) }), '', X.idGo, fill(X.idAsk, { p: esc(bn) }), '', X.idEg, '', X.idWarn, '', X.idHow, WL, X.idTag].join('\n'); return sendIdGuide(chat, cap); }
+      return sendIdGuide(chat, head + '\n\n' + t.askPlayer + '\n\n' + (ID_HOW[Object.keys(T).find((k) => T[k] === t)] || ID_HOW.ht));
     }
     if (p.type === 'form') {
       const fields = (p.form_fields || []);
