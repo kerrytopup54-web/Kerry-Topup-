@@ -205,6 +205,14 @@ html.dark .xm-hero{background:#fff;}
 .xm-hero .t3{font-size:10px;letter-spacing:2.5px;font-weight:600;text-transform:uppercase;color:#5C6B60;}
 @keyframes xmSw{0%,100%{transform:rotate(-3.5deg)}20%{transform:rotate(3deg)}45%{transform:rotate(-2.5deg)}70%{transform:rotate(3.2deg)}}
 @media (prefers-reduced-motion:reduce){.xm-hero .bl,.xm-hero .big{animation:none}}
+.cat-chips-lbl{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 2px 10px;}
+.cat-chips{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none;}
+.cat-chips::-webkit-scrollbar{display:none;}
+.cat-chip{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:6px 18px 6px 6px;border-radius:40px;border:1px solid var(--line);background:#fff;color:var(--text);font:800 14px/1 inherit;font-family:inherit;cursor:pointer;text-transform:uppercase;letter-spacing:.02em;}
+.cat-chip.on{background:#0d1117;color:#fff;border-color:#0d1117;}
+.cc-img{width:34px;height:34px;border-radius:50%;background:#eef3ef center/cover no-repeat;border:2px solid #fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.cat-heading .cat-star{color:#c9a24b;font-size:18px;line-height:1;}
+.cat-heading .cat-count{font-size:12px;font-weight:800;color:var(--muted);background:#eef1ee;border-radius:20px;padding:3px 10px;}
 .cat-heading{display:flex;align-items:center;gap:10px;margin:22px 0 14px;}
 .cat-heading:first-child{margin-top:0;}
 .cat-heading .bar{width:4px;height:18px;background:var(--green);border-radius:2px;flex-shrink:0;}
@@ -499,6 +507,29 @@ html.dark .bottomnav-inner{background:rgba(22,27,34,0.92);}
 .oc-value.oc-total{color:#0a7c3d;font-size:19px;font-weight:800;}
 .oc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);margin:6px 20px 20px;text-align:center;padding:14px;border:none;border-radius:14px;font-weight:700;font-size:14.5px;color:#fff;cursor:pointer;background:linear-gradient(135deg, #0f9d4f, #0a7c3d);box-shadow:0 8px 20px rgba(10,124,61,0.30);}
 .oc-btn.en_cours{background:linear-gradient(135deg, #E0A526, #C4870F);box-shadow:0 8px 20px rgba(196,135,15,0.30);}
+.oc2{background:var(--panel);border-radius:22px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 14px 38px rgba(20,40,30,0.09),0 2px 8px rgba(0,0,0,0.04);border:1px solid var(--line);padding:20px 20px 18px 24px;cursor:pointer;}
+.oc2::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:#0a7c3d;}
+.oc2.status-en_cours::before{background:#E0A526;}.oc2.status-anile::before,.oc2.status-remboursee::before{background:var(--red);}
+.oc2-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;}
+.oc2-no{font-weight:800;font-size:18px;color:var(--text);letter-spacing:-0.3px;}
+.oc2-tl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:center;font-size:13.5px;margin-bottom:14px;}
+.oc2-tl .k{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text);}
+.oc2-tl .k i{width:10px;height:10px;border-radius:50%;background:#9aa3b2;display:inline-block;}
+.oc2-tl .k i.ok{background:#17a854;box-shadow:0 0 0 4px #17a85426;}.oc2-tl .v{color:var(--muted);font-weight:600;}
+.oc2-prod{font-size:19px;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.25;}
+.oc2-prod small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px;}
+.oc2-box{display:grid;grid-template-columns:1.35fr 1fr;background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:14px 4px;margin-bottom:12px;}
+.oc2-box>div{padding:0 16px;}.oc2-box>div+div{border-left:1px solid var(--line);}
+.oc2-box .l{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:5px;}
+.oc2-box .x{font-size:20px;white-space:nowrap;font-weight:800;color:var(--text);}.oc2-box .x.ok{color:#0a7c3d;}.oc2-box .x.wait{color:#b7791f;}.oc2-box .x.bad{color:var(--red);}
+.oc2-note{font-size:14px;color:var(--muted);margin:0 0 14px;}
+.oc2-btn{display:flex;align-items:center;justify-content:center;width:100%;border:none;border-radius:16px;padding:16px;background:#0b1220;color:#fff;font-weight:800;font-size:16px;cursor:pointer;}
+.oc2-cnt{font-size:11px;font-weight:700;background:#eef3ef;color:#4b5259;border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:middle;}
+.oc2-list{margin:10px 0;border:1px solid #e8ebe9;border-radius:14px;overflow:hidden;}
+.oc2-li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:700;border-top:1px solid #eef1ee;}
+.oc2-li:first-child{border-top:none;}
+.oc2-li small{display:block;font-size:11px;font-weight:600;color:#7b857e;}
+.oc2-li b{font-weight:800;white-space:nowrap;}
 .oc-btn.anile{background:linear-gradient(135deg, var(--red), #C22D47);box-shadow:0 8px 20px rgba(226,59,87,0.30);}
 .order-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
 .order-name{font-weight:700;font-size:13.5px;}
@@ -937,7 +968,7 @@ textarea.admin-ta{
 .kt-orb{position:relative;width:70px;height:70px;animation:ktOrbSpin 1s linear infinite;}
 .kt-orb i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--green,#0fa654);box-shadow:0 4px 12px rgba(15,166,84,.45);}
 .kt-orb i:nth-child(1){background:#0fa654;box-shadow:0 4px 12px rgba(15,166,84,.5);animation:ktOrb1 1s ease-in-out infinite;}
-.kt-orb i:nth-child(2){background:#f5a524;box-shadow:0 4px 12px rgba(245,165,36,.5);animation:ktOrb2 1s ease-in-out infinite;}
+.kt-orb i:nth-child(2){background:#8b5cf6;box-shadow:0 4px 12px rgba(139,92,246,.5);animation:ktOrb2 1s ease-in-out infinite;}
 .kt-orb i:nth-child(3){background:#e5484d;box-shadow:0 4px 12px rgba(229,72,77,.5);animation:ktOrb3 1s ease-in-out infinite;}
 @keyframes ktOrbSpin{to{transform:rotate(360deg);}}
 @keyframes ktOrb1{0%,100%{transform:rotate(0deg) translateY(-26px);}50%{transform:rotate(0deg) translateY(-3px);}}
@@ -1517,7 +1548,7 @@ const TRANSLATIONS = {
     drawer_market:'MACHE KONT FREE FIRE 🎮', drawer_settings:'Paramèt',
     drawer_welcome:'Byenvini', drawer_login:'Konekte / Kreye yon kont',
     drawer_api:'API Revandè', drawer_admin:'Dashboard Admin', drawer_logout:'Dekoneksyon',
-    deposit_via:'Depo atravè', payment_info:'Enfòmasyon peman', natcash_number:'Nimewo NatCash',
+    deposit_via:'Depo atravè', payment_info:'Enfòmasyon peman', natcash_number:'Nimewo NatCash', moncash_number:'Nimewo MonCash', label_receipt_moncash:'Resi MonCash',
     btn_copy:'Kopye', reference:'Referans', reference_note:'Mete l nan kontni transfè a',
     status_en_cours:'An kou', status_terminee:'Livre', status_annulee:'Anile', status_remboursee:'Ranbouse',
     my_orders_title:'Kòmand Mwen Yo', my_orders_sub:'Tout acha ou', filter_all:'Tout',
@@ -1645,7 +1676,7 @@ const TRANSLATIONS = {
     status_already_regen:'Deja rejenere', status_not_regen_yet:'Poko rejenere', badge_active:'Aktif ✓', transfer_page_title:'Transfè balans', my_requests_title:'Demand Rechaj Ou', suspended_title:'Robo Cherif la detekte<br>ou ap eseye triche',
     suspended_terms_notice:'Ou pa respekte kondisyon sit nou an', order_summary_title:'Rezime kòmand lan', withdrawal_earnings_title:'Retire lajan mwen genyen', field_account_info:'Enfo Kont', field_enter_player_id_sub:'Antre ID jwè ou pou kontinye achte a.', label_player_id:'ID Jwè',
     ph_enter_player_id:'Antre ID jwè ou', ph_enter_server_id:'Antre Server ID ou', toast_account_found:'Kont jwenn avèk siksè !', label_player_name:'Non jwè a', badge_account_verified:'✓ Kont valide', toast_player_not_found:'❌ Player ID sa a pa egziste',
-    label_amount_deposited:'Montan depoze (HTG)', label_receipt_natcash:'Resi NatCash', btn_choose_file:'Chwazi yon fichye', label_no_file_chosen:'Okenn fichye chwazi', rc_nb:'<b style="color:#14181c;">N.B :</b> referans lan obligatwa. Mete l nan kontni transfè NatCash la.', ref_valid_for:'Referans valab pou', label_recipient_email:'Imèl destinatè a',
+    rc_sms_info:'Ou pral resevwa SMS ak <b>TransCode</b> ou: <span style="font-family:JetBrains Mono,monospace;font-weight:700;">26042056XXXXXXXX</span><br>Antre TransCode la anba pou rechaje kont ou.', label_transcode:'TransCode', btn_recharge_sms:'Rechaje kont mwen', rc_amount_detected:'Montan detekte', rc_sms_notfound:'TXN ID sa poko antre nan sistèm nan. Tann yon ti moman epi eseye ankò.', rc_sms_used:'TXN ID sa deja itilize.', rc_sms_toomany:'Twòp tantativ. Tann {m} minit epi eseye ankò.', rc_sms_manual:'Montan sa a mande verifikasyon manyèl. Kontakte asistans lan.', rc_sms_daily:'Ou rive nan limit rechaj 24 èdtan an (40 000 HTG). Eseye ankò demen oswa kontakte asistans lan.', rc_sms_error:'Yon erè fèt. Eseye ankò.', label_amount_deposited:'Montan depoze (HTG)', label_receipt_natcash:'Resi NatCash', btn_choose_file:'Chwazi yon fichye', label_no_file_chosen:'Okenn fichye chwazi', rc_nb:'<b style="color:#14181c;">N.B :</b> referans lan obligatwa. Mete l nan kontni transfè NatCash la.', ref_valid_for:'Referans valab pou', label_recipient_email:'Imèl destinatè a',
     label_amount_htg:'Montan (HTG)', btn_send_transfer:'Voye transfè a', toast_recharge_approved:'Demand rechaj ou apwouve ✅', toast_copy_success:'Kopye avèk siksè ✅', toast_copy_fail:'Pa ka kopye — kopye manyèlman', toast_copy_simple:'Kopye ✓',
     toast_code_copied:'Kòd kopye ✓', toast_link_copied:'Lyen kopye ✓', toast_link_copied_share:'🔗 Lyen kopye — kole l kote w vle pataje l', txn_already_used_box:'TXN ID sa a deja itilize.', toast_txn_already_used:'TXN ID deja itilize', receipt_already_used_box:'Resi sa a deja itilize pou yon lòt demand.',
     toast_receipt_already_used:'Resi deja itilize', dup_used_box:'TXN ID, referans, oswa resi sa a deja itilize pou yon lòt demand.', toast_already_used:'Deja itilize', recharge_pending_admin_box:'Rechaj la ap tann validasyon Admin', toast_admin_verifying_order:'Admin ap verifye kòmand ou', toast_fill_all_correctly:'Ranpli tout chan yo kòrèkteman',
@@ -1725,7 +1756,7 @@ const TRANSLATIONS = {
     drawer_market:'ACCOUNT FREE FIRE MARKET 🎮', drawer_settings:'Paramètres',
     drawer_welcome:'Bienvenue', drawer_login:'Se connecter / Créer un compte',
     drawer_api:'API Revandè', drawer_admin:'Dashboard Admin', drawer_logout:'Déconnexion',
-    deposit_via:'Dépôt via', payment_info:'Informations de paiement', natcash_number:'Numéro NatCash',
+    deposit_via:'Dépôt via', payment_info:'Informations de paiement', natcash_number:'Numéro NatCash', moncash_number:'Numéro MonCash', label_receipt_moncash:'Reçu MonCash',
     btn_copy:'Copier', reference:'Référence', reference_note:'À mettre dans le contenu du transfert',
     status_en_cours:'En cours', status_terminee:'Terminée', status_annulee:'Annulée', status_remboursee:'Remboursée',
     my_orders_title:'Mes Commandes', my_orders_sub:'Tout acha ou', filter_all:'Tout',
@@ -1853,7 +1884,7 @@ const TRANSLATIONS = {
     status_already_regen:'Déjà régénéré', status_not_regen_yet:'Non encore régénéré', badge_active:'Actif ✓', transfer_page_title:'Transfert de solde', my_requests_title:'Vos demandes de recharge', suspended_title:'Le Shérif Robot a détecté<br>que tu es en train de tricher',
     suspended_terms_notice:'Vous ne respectez pas les conditions de notre site', order_summary_title:'Résumé de la commande', withdrawal_earnings_title:'Retrait de mes gains', field_account_info:'Infos du compte', field_enter_player_id_sub:'Entrez votre ID joueur pour poursuivre l\'achat.', label_player_id:'ID Joueur',
     ph_enter_player_id:'Entrez votre ID joueur', ph_enter_server_id:'Entrez votre Server ID', toast_account_found:'Compte trouvé avec succès !', label_player_name:'Nom du joueur', badge_account_verified:'✓ Compte validé', toast_player_not_found:'❌ Cet ID joueur n\'existe pas',
-    label_amount_deposited:'Montant déposé (HTG)', label_receipt_natcash:'Reçu NatCash', btn_choose_file:'Choisir un fichier', label_no_file_chosen:'Aucun fichier choisi', rc_nb:'<b style="color:#14181c;">N.B :</b> la référence est obligatoire. Insérez-la dans le contenu du transfert NatCash.', ref_valid_for:'Référence valable pour', label_recipient_email:'Email du destinataire',
+    rc_sms_info:'Vous allez recevoir un SMS avec votre <b>TransCode</b> : <span style="font-family:JetBrains Mono,monospace;font-weight:700;">26042056XXXXXXXX</span><br>Entrez le TransCode ci-dessous pour recharger votre compte.', label_transcode:'TransCode', btn_recharge_sms:'Recharger mon compte', rc_amount_detected:'Montant détecté', rc_sms_notfound:'Ce TXN ID n’est pas encore entré dans le système. Patientez un instant et réessayez.', rc_sms_used:'Ce TXN ID a déjà été utilisé.', rc_sms_toomany:'Trop de tentatives. Attendez {m} minutes et réessayez.', rc_sms_manual:'Ce montant nécessite une vérification manuelle. Contactez le support.', rc_sms_daily:'Vous avez atteint la limite de recharge sur 24 heures (40 000 HTG). Réessayez demain ou contactez le support.', rc_sms_error:'Une erreur est survenue. Réessayez.', label_amount_deposited:'Montant déposé (HTG)', label_receipt_natcash:'Reçu NatCash', btn_choose_file:'Choisir un fichier', label_no_file_chosen:'Aucun fichier choisi', rc_nb:'<b style="color:#14181c;">N.B :</b> la référence est obligatoire. Insérez-la dans le contenu du transfert NatCash.', ref_valid_for:'Référence valable pour', label_recipient_email:'Email du destinataire',
     label_amount_htg:'Montant (HTG)', btn_send_transfer:'Envoyer le transfert', toast_recharge_approved:'Votre demande de recharge est approuvée ✅', toast_copy_success:'Copié avec succès ✅', toast_copy_fail:'Impossible de copier — copiez manuellement', toast_copy_simple:'Copié ✓',
     toast_code_copied:'Code copié ✓', toast_link_copied:'Lien copié ✓', toast_link_copied_share:'🔗 Lien copié — collez-le où vous voulez le partager', txn_already_used_box:'Ce TXN ID a déjà été utilisé.', toast_txn_already_used:'TXN ID déjà utilisé', receipt_already_used_box:'Ce reçu a déjà été utilisé pour une autre demande.',
     toast_receipt_already_used:'Reçu déjà utilisé', dup_used_box:'Ce TXN ID, cette référence ou ce reçu a déjà été utilisé pour une autre demande.', toast_already_used:'Déjà utilisé', recharge_pending_admin_box:'La recharge est en cours de validation par l\'administrateur', toast_admin_verifying_order:'L\'administrateur vérifie votre commande', toast_fill_all_correctly:'Remplissez tous les champs correctement',
@@ -1933,7 +1964,7 @@ const TRANSLATIONS = {
     drawer_market:'FREE FIRE ACCOUNT MARKET 🎮', drawer_settings:'Settings',
     drawer_welcome:'Welcome', drawer_login:'Log in / Create an account',
     drawer_api:'Reseller API', drawer_admin:'Admin Dashboard', drawer_logout:'Log out',
-    deposit_via:'Deposit via', payment_info:'Payment information', natcash_number:'NatCash Number',
+    deposit_via:'Deposit via', payment_info:'Payment information', natcash_number:'NatCash Number', moncash_number:'MonCash Number', label_receipt_moncash:'MonCash receipt',
     btn_copy:'Copy', reference:'Reference', reference_note:'To put in the transfer content',
     status_en_cours:'Processing', status_terminee:'Completed', status_annulee:'Cancelled', status_remboursee:'Refunded',
     my_orders_title:'My Orders', my_orders_sub:'All your purchases', filter_all:'All',
@@ -2061,7 +2092,7 @@ const TRANSLATIONS = {
     status_already_regen:'Already regenerated', status_not_regen_yet:'Not yet regenerated', badge_active:'Active ✓', transfer_page_title:'Balance transfer', my_requests_title:'Your recharge requests', suspended_title:'Sheriff Robot detected<br>that you are cheating',
     suspended_terms_notice:'You are not complying with our site\'s terms', order_summary_title:'Order summary', withdrawal_earnings_title:'Withdraw my earnings', field_account_info:'Account info', field_enter_player_id_sub:'Enter your player ID to continue the purchase.', label_player_id:'Player ID',
     ph_enter_player_id:'Enter your player ID', ph_enter_server_id:'Enter your Server ID', toast_account_found:'Account found successfully!', label_player_name:'Player name', badge_account_verified:'✓ Account verified', toast_player_not_found:'❌ This Player ID doesn\'t exist',
-    label_amount_deposited:'Amount deposited (HTG)', label_receipt_natcash:'NatCash receipt', btn_choose_file:'Choose a file', label_no_file_chosen:'No file chosen', rc_nb:'<b style="color:#14181c;">N.B:</b> the reference is required. Put it in the content of the NatCash transfer.', ref_valid_for:'Reference valid for', label_recipient_email:'Recipient\'s email',
+    rc_sms_info:'You will receive an SMS with your <b>TransCode</b>: <span style="font-family:JetBrains Mono,monospace;font-weight:700;">26042056XXXXXXXX</span><br>Enter the TransCode below to top up your account.', label_transcode:'TransCode', btn_recharge_sms:'Top up my account', rc_amount_detected:'Amount detected', rc_sms_notfound:'This TXN ID has not entered the system yet. Wait a moment and try again.', rc_sms_used:'This TXN ID has already been used.', rc_sms_toomany:'Too many attempts. Wait {m} minutes and try again.', rc_sms_manual:'This amount needs manual verification. Contact support.', rc_sms_daily:'You reached the 24-hour top-up limit (40,000 HTG). Try again tomorrow or contact support.', rc_sms_error:'Something went wrong. Try again.', label_amount_deposited:'Amount deposited (HTG)', label_receipt_natcash:'NatCash receipt', btn_choose_file:'Choose a file', label_no_file_chosen:'No file chosen', rc_nb:'<b style="color:#14181c;">N.B:</b> the reference is required. Put it in the content of the NatCash transfer.', ref_valid_for:'Reference valid for', label_recipient_email:'Recipient\'s email',
     label_amount_htg:'Amount (HTG)', btn_send_transfer:'Send transfer', toast_recharge_approved:'Your recharge request has been approved ✅', toast_copy_success:'Copied successfully ✅', toast_copy_fail:'Unable to copy — copy manually', toast_copy_simple:'Copied ✓',
     toast_code_copied:'Code copied ✓', toast_link_copied:'Link copied ✓', toast_link_copied_share:'🔗 Link copied — paste it wherever you want to share it', txn_already_used_box:'This TXN ID has already been used.', toast_txn_already_used:'TXN ID already used', receipt_already_used_box:'This receipt has already been used for another request.',
     toast_receipt_already_used:'Receipt already used', dup_used_box:'This TXN ID, reference, or receipt has already been used for another request.', toast_already_used:'Already used', recharge_pending_admin_box:'The recharge is being reviewed by the admin', toast_admin_verifying_order:'The admin is reviewing your order', toast_fill_all_correctly:'Fill in all fields correctly',
@@ -2141,7 +2172,7 @@ const TRANSLATIONS = {
     drawer_market:'MERCADO DE CUENTAS FREE FIRE 🎮', drawer_settings:'Ajustes',
     drawer_welcome:'Bienvenido', drawer_login:'Iniciar sesión / Crear una cuenta',
     drawer_api:'API de Revendedor', drawer_admin:'Panel Admin', drawer_logout:'Cerrar sesión',
-    deposit_via:'Depósito vía', payment_info:'Información de pago', natcash_number:'Número NatCash',
+    deposit_via:'Depósito vía', payment_info:'Información de pago', natcash_number:'Número NatCash', moncash_number:'Número MonCash', label_receipt_moncash:'Recibo MonCash',
     btn_copy:'Copiar', reference:'Referencia', reference_note:'Para poner en el contenido de la transferencia',
     status_en_cours:'En proceso', status_terminee:'Completado', status_annulee:'Cancelado', status_remboursee:'Reembolsado',
     my_orders_title:'Mis Pedidos', my_orders_sub:'Todas tus compras', filter_all:'Todos',
@@ -2269,7 +2300,7 @@ const TRANSLATIONS = {
     status_already_regen:'Ya regenerado', status_not_regen_yet:'Aún no regenerado', badge_active:'Activo ✓', transfer_page_title:'Transferencia de saldo', my_requests_title:'Tus solicitudes de recarga', suspended_title:'El Sheriff Robot detectó<br>que estás haciendo trampa',
     suspended_terms_notice:'No estás cumpliendo con los términos de nuestro sitio', order_summary_title:'Resumen del pedido', withdrawal_earnings_title:'Retiro de mis ganancias', field_account_info:'Info de la cuenta', field_enter_player_id_sub:'Ingresa tu ID de jugador para continuar la compra.', label_player_id:'ID de jugador',
     ph_enter_player_id:'Ingresa tu ID de jugador', ph_enter_server_id:'Ingresa tu Server ID', toast_account_found:'¡Cuenta encontrada con éxito!', label_player_name:'Nombre del jugador', badge_account_verified:'✓ Cuenta verificada', toast_player_not_found:'❌ Este ID de jugador no existe',
-    label_amount_deposited:'Monto depositado (HTG)', label_receipt_natcash:'Recibo NatCash', btn_choose_file:'Elegir un archivo', label_no_file_chosen:'Ningún archivo elegido', rc_nb:'<b style="color:#14181c;">N.B:</b> la referencia es obligatoria. Insértela en el contenido de la transferencia NatCash.', ref_valid_for:'Referencia válida por', label_recipient_email:'Correo del destinatario',
+    rc_sms_info:'Recibirás un SMS con tu <b>TransCode</b>: <span style="font-family:JetBrains Mono,monospace;font-weight:700;">26042056XXXXXXXX</span><br>Ingresa el TransCode abajo para recargar tu cuenta.', label_transcode:'TransCode', btn_recharge_sms:'Recargar mi cuenta', rc_amount_detected:'Monto detectado', rc_sms_notfound:'Este TXN ID aún no ha entrado al sistema. Espera un momento e inténtalo de nuevo.', rc_sms_used:'Este TXN ID ya fue utilizado.', rc_sms_toomany:'Demasiados intentos. Espera {m} minutos e inténtalo de nuevo.', rc_sms_manual:'Este monto requiere verificación manual. Contacta soporte.', rc_sms_daily:'Alcanzaste el límite de recarga de 24 horas (40 000 HTG). Inténtalo mañana o contacta soporte.', rc_sms_error:'Ocurrió un error. Inténtalo de nuevo.', label_amount_deposited:'Monto depositado (HTG)', label_receipt_natcash:'Recibo NatCash', btn_choose_file:'Elegir un archivo', label_no_file_chosen:'Ningún archivo elegido', rc_nb:'<b style="color:#14181c;">N.B:</b> la referencia es obligatoria. Insértela en el contenido de la transferencia NatCash.', ref_valid_for:'Referencia válida por', label_recipient_email:'Correo del destinatario',
     label_amount_htg:'Monto (HTG)', btn_send_transfer:'Enviar transferencia', toast_recharge_approved:'Tu solicitud de recarga fue aprobada ✅', toast_copy_success:'Copiado con éxito ✅', toast_copy_fail:'No se pudo copiar — copia manualmente', toast_copy_simple:'Copiado ✓',
     toast_code_copied:'Código copiado ✓', toast_link_copied:'Enlace copiado ✓', toast_link_copied_share:'🔗 Enlace copiado — pégalo donde quieras compartirlo', txn_already_used_box:'Este TXN ID ya fue utilizado.', toast_txn_already_used:'TXN ID ya utilizado', receipt_already_used_box:'Este recibo ya fue utilizado para otra solicitud.',
     toast_receipt_already_used:'Recibo ya utilizado', dup_used_box:'Este TXN ID, referencia o recibo ya fue utilizado para otra solicitud.', toast_already_used:'Ya utilizado', recharge_pending_admin_box:'La recarga está siendo revisada por el administrador', toast_admin_verifying_order:'El administrador está revisando tu pedido', toast_fill_all_correctly:'Completa todos los campos correctamente',
@@ -2323,6 +2354,9 @@ function ktTranslateTxLabel(label){
   }
   if((m = label.match(/^Transfè resevwa nan men (.+)$/))){
     return (lang==='en' ? 'Transfer received from ' : lang==='es' ? 'Transferencia recibida de ' : 'Transfert reçu de ') + m[1];
+  }
+  if(label === 'Rechaj MonCash'){
+    return lang==='en' ? 'MonCash recharge' : lang==='es' ? 'Recarga MonCash' : 'Recharge MonCash';
   }
   if(label === 'Rechaj NatCash'){
     return lang==='en' ? 'NatCash recharge' : lang==='es' ? 'Recarga NatCash' : 'Recharge NatCash';
@@ -2433,7 +2467,7 @@ let state = {
   cart: [],
   tutorielContent: '',
   tutorielVideo: '',
-  paymentSettings: { number: '42614967', name: 'CADET VANSKERRY', whatsapp: '50942614967', ntfyTopic: '', ntfyAgent: '', qr: '', qrThumb: '' },
+  paymentSettings: { number: '42614967', name: 'CADET VANSKERRY', moncashNumber: '', moncashName: '', whatsapp: '50942614967', ntfyTopic: '', ntfyAgent: '', qr: '', qrThumb: '' },
   rewardPrograms: [],
   rewardProgress: {},
   referralData: null,
@@ -3017,8 +3051,11 @@ async function savePaymentSettings(){
   const whatsapp = document.getElementById('paySetWhatsapp').value.trim();
   const ntfyTopic = document.getElementById('paySetNtfy').value.trim();
   const ntfyAgent = (document.getElementById('paySetNtfyAgent')||{value:state.paymentSettings.ntfyAgent||''}).value.trim();
+  const moncashNumber = (document.getElementById('paySetMcNumber')||{value:state.paymentSettings.moncashNumber||''}).value.trim();
+  const moncashName = (document.getElementById('paySetMcName')||{value:state.paymentSettings.moncashName||''}).value.trim();
   if(!number || !name || !whatsapp){ showToast('Ranpli tout chan yo'); return; }
-  state.paymentSettings = { ...state.paymentSettings, number, name, whatsapp, ntfyTopic, ntfyAgent };
+  if(moncashNumber && !moncashName){ showToast('Mete non ki sou kont MonCash la'); return; }
+  state.paymentSettings = { ...state.paymentSettings, number, name, whatsapp, ntfyTopic, ntfyAgent, moncashNumber, moncashName };
   if(typeof window.ktPayQrDraft === 'string'){ state.paymentSettings.qr = window.ktPayQrDraft; state.paymentSettings.qrThumb = window.ktPayQrThumbDraft || ''; window.ktPayQrDraft = undefined; window.ktPayQrThumbDraft = undefined; }
   try{
     const sb = await getSupabase();
@@ -7843,6 +7880,14 @@ function renderWelcomeLong(){
     ` + renderFooter();
   try{ ktTermStart(); }catch(e){ console.warn('term', e); }
 }
+function ktCatGo(id, btn){
+  try{
+    document.querySelectorAll('.cat-chip').forEach(b=>b.classList.remove('on'));
+    if(btn) btn.classList.add('on');
+    const el = document.getElementById(id);
+    if(el){ const y = el.getBoundingClientRect().top + window.pageYOffset - 150; window.scrollTo({top:y,behavior:'smooth'}); }
+  }catch(e){}
+}
 function renderShop(){
   try{ renderWelcomeLong(); }catch(e){}
   if(currentPage !== 'shop') return;
@@ -7874,15 +7919,24 @@ function renderShop(){
     : productCatNames;
 
   let html = '';
+  const _chips = [];
 
-  orderedCatNames.forEach(cat => {
+  orderedCatNames.forEach((cat, ci) => {
     let items = activeProducts.filter(p=>p.category===cat);
     if(q) items = items.filter(p=>p.name.toLowerCase().includes(q));
     if(items.length === 0) return;
     const catMeta = state.categories.find(c=>c.name===cat);
-    html += '<div class="cat-heading"><div class="bar"></div><h3>' + (catMeta?.icon ? catMeta.icon+' ' : '') + escapeHtml(cat) + '</h3><div class="line"></div></div>';
+    _chips.push({id:'ktcat'+ci, name:cat, meta:catMeta});
+    html += '<div class="cat-heading" id="ktcat'+ci+'"><span class="cat-star">✦</span><h3>' + (catMeta?.icon ? catMeta.icon+' ' : '') + escapeHtml(cat) + '</h3><span class="cat-count">' + items.length + '</span></div>';
     html += '<div class="prod-grid">' + items.map(renderProductCard).join('') + '</div>';
   });
+  if(_chips.length > 1){
+    const _pop = ({ht:'Popile',fr:'Populaire',en:'Popular',es:'Popular'})[currentLang] || 'Popile';
+    html = '<div class="cat-chips-lbl">' + _pop + '</div><div class="cat-chips">' + _chips.map((c,i) =>
+      '<button class="cat-chip' + (i===0?' on':'') + '" onclick="ktCatGo(\'' + c.id + '\',this)">' +
+        (c.meta?.image ? '<span class="cc-img" style="background-image:url(\'' + String(c.meta.image).replace(/['"\\]/g,'') + '\')"></span>' : '<span class="cc-img cc-emo">' + (c.meta?.icon || '✦') + '</span>') +
+        '<span>' + escapeHtml(c.name) + '</span></button>').join('') + '</div>' + html;
+  }
 
   if(!html){
     html = `<div class="empty"><div class="em-icon">🔍</div><div class="em-title">${t('no_results_title')}</div>${t('no_results_sub')}</div>`;
@@ -9648,18 +9702,30 @@ function switchWalletTab(t){
   if(bar) bar.innerHTML = walletTabBarHtml();
   renderWalletTab();
 }
+let rcMethod = 'natcash';
+function rcSetMethod(m){ rcMethod = (m === 'moncash') ? 'moncash' : 'natcash'; renderWalletTab(); }
 function renderWalletTab(){
   const box = document.getElementById('walletTabContent');
   if(!box) return;
   if(walletTab === 'recharge'){
+    const mcOn = !!String(state.paymentSettings.moncashNumber || '').trim();
+    if(!mcOn) rcMethod = 'natcash';
+    const isMc = rcMethod === 'moncash';
+    rcSmsOk = false; rcSmsLast = '';
+    const payNum = isMc ? state.paymentSettings.moncashNumber : state.paymentSettings.number;
+    const payName = isMc ? (state.paymentSettings.moncashName || '') : state.paymentSettings.name;
+    const mBtn = (m, label, col) => `<button type="button" onclick="rcSetMethod('${m}')" style="flex:1;border:2px solid ${rcMethod===m?col:'#e3e8e0'};background:${rcMethod===m?col+'14':'#fff'};color:${rcMethod===m?col:'#7b837e'};font-weight:800;font-size:14px;padding:11px 10px;border-radius:14px;cursor:pointer;">${label}</button>`;
+    const methodBar = mcOn ? `<div style="display:flex;gap:10px;margin-top:14px;">${mBtn('natcash','NatCash','#0a7c3d')}${mBtn('moncash','MonCash','#E2231A')}</div>` : '';
     box.innerHTML = `
       <div class="card">
         <div style="margin-bottom:18px;">
           <h3 style="font-size:16px;font-weight:700;color:var(--text);margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
             <span>${t('deposit_via')}</span>
-            <span style="font-weight:800;"><span style="color:#007A43;">Nat</span><span style="color:#FF6600;">Cash</span></span>
-            <span style="display:inline-block;width:26px;height:20px;border-radius:5px;overflow:hidden;flex-shrink:0;box-shadow:0 1px 5px rgba(0,0,0,0.08);"><img src="${window.KT_NATCASH_ICON_SRC}" style="width:100%;height:100%;object-fit:cover;"></span>
+            ${isMc ? `<span style="font-weight:800;color:#E2231A;">MonCash</span>
+            <span style="display:inline-block;width:26px;height:20px;border-radius:5px;overflow:hidden;flex-shrink:0;box-shadow:0 1px 5px rgba(0,0,0,0.08);"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;"></span>` : `<span style="font-weight:800;"><span style="color:#007A43;">Nat</span><span style="color:#FF6600;">Cash</span></span>
+            <span style="display:inline-block;width:26px;height:20px;border-radius:5px;overflow:hidden;flex-shrink:0;box-shadow:0 1px 5px rgba(0,0,0,0.08);"><img src="${window.KT_NATCASH_ICON_SRC}" style="width:100%;height:100%;object-fit:cover;"></span>`}
           </h3>
+          ${methodBar}
         </div>
         <div style="position:relative;border:1px solid #eef1ef;border-radius:20px;padding:22px;margin-bottom:20px;overflow:hidden;">
           <div style="position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle, rgba(63,206,124,0.08), transparent 70%);border-radius:50%;"></div>
@@ -9671,14 +9737,14 @@ function renderWalletTab(){
                 ${t('wallet_secure')}
               </div>
             </div>
-            ${state.paymentSettings.qr ? `<div onclick="ktOpenPayQr()" style="width:80px;flex-shrink:0;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.14);border:1px solid #e3e8e0;background:#fff;cursor:pointer;line-height:0;"><img src="${escapeHtml(state.paymentSettings.qrThumb||state.paymentSettings.qr)}" alt="QR" style="width:100%;display:block;"></div>` : ''}
+            ${(!isMc && state.paymentSettings.qr) ? `<div onclick="ktOpenPayQr()" style="width:80px;flex-shrink:0;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.14);border:1px solid #e3e8e0;background:#fff;cursor:pointer;line-height:0;"><img src="${escapeHtml(state.paymentSettings.qrThumb||state.paymentSettings.qr)}" alt="QR" style="width:100%;display:block;"></div>` : ''}
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;position:relative;z-index:1;">
+          ${isMc ? `          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;position:relative;z-index:1;">
             <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg, #eafaf0, #d8f5e2);display:flex;align-items:center;justify-content:center;color:#0a7c3d;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(10,124,61,0.10);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
             <div style="flex:1;min-width:0;">
-              <div style="font-size:10.5px;letter-spacing:1px;font-weight:700;color:#9aa39d;text-transform:uppercase;margin-bottom:4px;">${t('natcash_number')}</div>
-              <div style="font-size:18px;font-weight:800;color:#b85606;line-height:1.2;word-break:break-word;">${escapeHtml(state.paymentSettings.number)}</div>
-              <div style="font-size:12px;color:#8a9096;margin-top:3px;">${escapeHtml(state.paymentSettings.name)}</div>
+              <div style="font-size:10.5px;letter-spacing:1px;font-weight:700;color:#9aa39d;text-transform:uppercase;margin-bottom:4px;">${isMc ? t('moncash_number') : t('natcash_number')}</div>
+              <div style="font-size:18px;font-weight:800;color:#b85606;line-height:1.2;word-break:break-word;">${escapeHtml(payNum)}</div>
+              <div style="font-size:12px;color:#8a9096;margin-top:3px;">${escapeHtml(payName)}</div>
             </div>
             <button onclick="copyNatCashNumber()" style="display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #f0d9a0;color:#b85606;font-weight:700;padding:9px 16px;border-radius:30px;font-size:12.5px;flex-shrink:0;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -9697,48 +9763,66 @@ function renderWalletTab(){
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
               ${t('btn_copy')}
             </button>
-          </div>
+          </div>` : `<div style="border-top:1px solid #eef1ef;padding-top:16px;position:relative;z-index:1;">
+            <div style="font-size:10.5px;letter-spacing:1px;font-weight:700;color:#9aa39d;text-transform:uppercase;margin-bottom:8px;">${t('natcash_number')}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="font-size:26px;font-weight:800;color:#b85606;letter-spacing:1px;line-height:1.1;word-break:break-word;">${escapeHtml(payNum)}</div>
+              <button onclick="copyNatCashNumber()" style="display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #f0d9a0;color:#b85606;font-weight:700;padding:10px 16px;border-radius:30px;font-size:13px;flex-shrink:0;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                ${t('btn_copy')}
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700;color:#4b5563;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a7c3d" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span style="min-width:0;word-break:break-word;">${escapeHtml(payName)}</span></div>
+          </div>`}
         </div>
-        <div id="rcTimerBox" style="display:none;align-items:center;gap:12px;background:linear-gradient(180deg,#c6e3ad,#a9cf8f);border:2.5px solid #1c2420;border-radius:13px;padding:7px 12px;margin-bottom:12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 0 0 1.5px #2fd35a;">
+        ${isMc ? `        <div id="rcTimerBox" style="display:none;align-items:center;gap:12px;background:linear-gradient(180deg,#c6e3ad,#a9cf8f);border:2.5px solid #1c2420;border-radius:13px;padding:7px 12px;margin-bottom:12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 0 0 1.5px #2fd35a;">
           <div style="flex:1;min-width:0;">
             <div style="font:700 11px sans-serif;color:#2a3d22;margin-bottom:1px;">${t('ref_valid_for')}</div>
             <div style="font-family:'JetBrains Mono',monospace;font-style:italic;font-weight:800;font-size:34px;color:#142210;letter-spacing:2px;line-height:1.1;text-shadow:1.5px 1.5px 0 rgba(20,34,16,.18);"><span id="rcTimerDisplay">15:00</span><span style="font-size:13px;margin-left:3px;letter-spacing:0;">s</span></div>
           </div>
           <div id="rcTimerRing" style="width:46px;height:46px;border-radius:50%;background:conic-gradient(#142210 0 100%,rgba(20,34,16,.18) 100% 100%);display:grid;place-items:center;flex-shrink:0;"><div id="rcTimerPct" style="width:35px;height:35px;border-radius:50%;background:#b6d89b;display:grid;place-items:center;font:800 10px 'JetBrains Mono',monospace;color:#142210;">100%</div></div>
-        </div>
+        </div>` : ''}
         <div style="display:flex;gap:12px;background:linear-gradient(135deg, #eef4ff, #e6f0fe);border:1px solid #d6e6fd;border-radius:16px;padding:16px 17px;font-size:13px;color:#3d4a5c;line-height:1.5;margin-bottom:22px;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-          <div>${t('rc_nb')}</div>
+          <div>${isMc ? t('rc_nb').replace(/NatCash/g,'MonCash') : t('rc_sms_info')}</div>
         </div>
-        <div class="field-uid"><label>${t('label_amount_deposited')}</label><input type="text" id="rcAmount" placeholder="Ex: 1000"></div>
+        ${isMc ? `        <div class="field-uid"><label>${t('label_amount_deposited')}</label><input type="text" id="rcAmount" placeholder="Ex: 1000"></div>` : ''}
         <div class="field-uid">
-          <label>TXN ID</label>
+          <label>${isMc ? 'TXN ID' : t('label_transcode')}</label>
           <div style="position:relative;">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="rcTxn" maxlength="14" placeholder="Ex: 26081796639102" style="font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;padding-right:38px;" oninput="updateTxnProgress()">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" id="rcTxn" maxlength="${isMc ? 20 : 14}" placeholder="${isMc ? 'Ex: 1234567890' : 'Ex: 26081796639102'}" style="font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;padding-right:38px;" oninput="updateTxnProgress()">
             <span id="rcTxnCheck" style="position:absolute;right:11px;top:50%;transform:translateY(-50%) scale(0.4);font-size:16px;opacity:0;transition:all .35s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;">✅</span>
           </div>
-          <div style="height:5px;background:var(--panel-2);border-radius:20px;overflow:hidden;margin:6px 0 5px;">
+          <div id="rcTxnProg" style="display:${isMc ? 'none' : 'block'};"><div style="height:5px;background:var(--panel-2);border-radius:20px;overflow:hidden;margin:6px 0 5px;">
             <div id="rcTxnProgressFill" style="height:100%;width:0%;border-radius:20px;background:#F0A93A;transition:width .18s ease, background .3s ease;"></div>
           </div>
           <div style="display:flex;justify-content:space-between;">
             <span id="rcTxnProgressLabel" style="font-size:10px;font-weight:600;color:var(--muted);font-family:'JetBrains Mono',monospace;">0 / 14 chif</span>
             <span id="rcTxnProgressPct" style="font-size:10px;font-weight:600;color:var(--muted);font-family:'JetBrains Mono',monospace;">0%</span>
-          </div>
+          </div></div>
         </div>
-        <div class="field-uid">
-          <label>${t('label_receipt_natcash')}</label>
+        ${isMc ? '' : `<div id="rcSmsAmountBox" style="display:none;align-items:center;gap:12px;background:linear-gradient(180deg,#c6e3ad,#a9cf8f);border:2.5px solid #1c2420;border-radius:13px;padding:7px 12px;margin-bottom:12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 0 0 1.5px #2fd35a;">
+          <div style="flex:1;min-width:0;">
+            <div style="font:700 11px sans-serif;color:#2a3d22;margin-bottom:1px;">${t('rc_amount_detected')}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-style:italic;font-weight:800;font-size:34px;color:#142210;letter-spacing:2px;line-height:1.1;text-shadow:1.5px 1.5px 0 rgba(20,34,16,.18);"><span id="rcSmsAmountVal">0</span><span style="font-size:13px;margin-left:4px;letter-spacing:0;">HTG</span></div>
+          </div>
+          <div style="width:46px;height:46px;border-radius:50%;background:#142210;display:grid;place-items:center;flex-shrink:0;"><div style="width:35px;height:35px;border-radius:50%;background:#b6d89b;display:grid;place-items:center;font:800 18px sans-serif;color:#142210;">&#10003;</div></div>
+        </div>
+        <div id="rcSmsMsg" style="display:none;font-size:12.5px;font-weight:600;color:#b3261e;background:#fdecea;border-radius:10px;padding:10px 12px;margin-bottom:12px;"></div>`}
+        ${isMc ? `        <div class="field-uid">
+          <label>${isMc ? t('label_receipt_moncash') : t('label_receipt_natcash')}</label>
           <label style="display:flex;align-items:center;gap:12px;border:1.5px dashed #cfd9d3;border-radius:14px;padding:15px 16px;background:#fafcfa;cursor:pointer;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa39d" stroke-width="2" style="flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
             <span style="background:#14181c;color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:700;flex-shrink:0;">${t('btn_choose_file')}</span>
             <span id="rcProofFileName" style="font-size:13px;color:#9aa39d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t('label_no_file_chosen')}</span>
             <input type="file" accept="image/*" id="rcProofImage" style="display:none;" onchange="document.getElementById('rcProofFileName').textContent = this.files[0] ? this.files[0].name : t('label_no_file_chosen');">
           </label>
-        </div>
+        </div>` : ''}
         <div id="rcSubmitArea">
-          <button style="width:100%;border:none;border-radius:15px;padding:17px;background:linear-gradient(135deg, #1b2027, #0a0d11);color:#fff;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin:24px 0 16px;box-shadow:0 12px 26px rgba(10,13,17,0.28);" id="rcSubmitBtn" onclick="submitRecharge()">
+          ${isMc ? `          <button style="width:100%;border:none;border-radius:15px;padding:17px;background:linear-gradient(135deg, #1b2027, #0a0d11);color:#fff;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin:24px 0 16px;box-shadow:0 12px 26px rgba(10,13,17,0.28);" id="rcSubmitBtn" onclick="submitRecharge()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             ${t('btn_send')}
-          </button>
+          </button>` : `<button style="width:100%;border:none;border-radius:15px;padding:17px;background:linear-gradient(135deg, #1b2027, #0a0d11);color:#fff;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin:24px 0 16px;box-shadow:0 12px 26px rgba(10,13,17,0.28);opacity:.5;" id="rcSubmitBtn" onclick="claimSmsDeposit()" disabled>${t('btn_recharge_sms')}</button>`}
         </div>
         <div id="rcOcrResult" style="margin-top:12px;"></div>
         <div style="font-size:12.5px;color:#9aa39d;line-height:1.5;">
@@ -9957,12 +10041,13 @@ let rcExpiredNotified = false;
 let rcTimerExpired = false;
 
 function copyNatCashNumber(){
-  copyTextWithMessage(state.paymentSettings.number);
-  if(!rcTimerEndsAt || rcTimerExpired){ startRechargeTimer(); }
+  copyTextWithMessage(rcMethod === 'moncash' ? state.paymentSettings.moncashNumber : state.paymentSettings.number);
+  if(rcMethod === 'moncash' && (!rcTimerEndsAt || rcTimerExpired)){ startRechargeTimer(); }
 }
 function updateTxnProgress(){
   const input = document.getElementById('rcTxn');
   if(!input) return;
+  if(rcMethod === 'moncash'){ input.value = input.value.replace(/\D/g, '').slice(0, 20); return; }
   const val = input.value.replace(/\D/g, '').slice(0, 14);
   input.value = val;
   const len = val.length;
@@ -9981,6 +10066,7 @@ function updateTxnProgress(){
   pctLabel.style.color = isValid ? '#0FA654' : '';
   check.style.opacity = isValid ? '1' : '0';
   check.style.transform = isValid ? 'translateY(-50%) scale(1)' : 'translateY(-50%) scale(0.4)';
+  if(isValid){ rcPeekSms(val); } else { rcSmsReset(); }
 }
 function copyRechargeRef(){
   copyTextWithMessage(currentRechargeRef);
@@ -10036,6 +10122,7 @@ function tickRechargeTimer(){
 }
 function renderRechargeTimerState(){
   clearInterval(rcTimerInterval);
+  if(rcMethod !== 'moncash') return;
   if(rcTimerEndsAt && !rcTimerExpired && rcTimerEndsAt > Date.now()){
     rcTimerInterval = setInterval(tickRechargeTimer, 1000);
     tickRechargeTimer();
@@ -10080,6 +10167,97 @@ function resetRechargeFlow(){
 }
 let lastRechargeAttempt = null;
 
+/* ===== NatCash: rechaj otomatik ak TransCode (SMS verifye pa sèvè a) ===== */
+let rcSmsOk = false, rcSmsBusy = false, rcSmsLast = '';
+function rcSmsMsg(txt){ const m = document.getElementById('rcSmsMsg'); if(!m) return; if(txt){ m.textContent = txt; m.style.display = 'block'; } else { m.style.display = 'none'; } }
+function rcSmsReset(){
+  rcSmsOk = false; rcSmsLast = '';
+  const box = document.getElementById('rcSmsAmountBox'); if(box) box.style.display = 'none';
+  const btn = document.getElementById('rcSubmitBtn'); if(btn && rcMethod !== 'moncash'){ btn.disabled = true; btn.style.opacity = '.5'; }
+  rcSmsMsg('');
+}
+function rcSmsErr(e){
+  const m = String((e && e.message) || e || '');
+  if(/too_many_attempts/.test(m)) return t('rc_sms_toomany').replace('{m}', '15');
+  return t('rc_sms_error');
+}
+function rcSmsAlert(d, txn){
+  try{
+    const e = d && d.error; if(e !== 'manual_review' && e !== 'daily_limit') return;
+    const u = currentUser();
+    sendNtfyNotification(e === 'daily_limit' ? 'Rechaj bloke (limit 24h)' : 'Rechaj ki mande verifikasyon', 'Client : ' + (u ? (u.name || 'Kliyan') : 'Kliyan') + '\nEmail : ' + (u && u.email ? u.email : '—') + '\nTXN ID : ' + txn + (d.amount ? '\nMontan : HTG ' + d.amount : '') + '\nKliyan an ap tann — kredite l manyèlman si SMS la bon.', 'high', 'warning');
+  }catch(_){}
+}
+function rcSmsDataErr(d){
+  const e = d && d.error;
+  if(e === 'too_many_attempts') return t('rc_sms_toomany').replace('{m}', String(d.minutes || 15));
+  if(e === 'used') return t('rc_sms_used');
+  if(e === 'manual_review') return t('rc_sms_manual');
+  if(e === 'daily_limit') return t('rc_sms_daily');
+  if(e === 'invalid_txn') return t('rc_sms_error');
+  return t('rc_sms_notfound');
+}
+async function rcPeekSms(txn){
+  if(rcMethod === 'moncash' || rcSmsBusy || txn === rcSmsLast) return;
+  rcSmsBusy = true; rcSmsLast = txn; rcSmsMsg('');
+  try{
+    const sb = await getSupabase();
+    await ktEnsureSession(sb, 4);
+    const { data, error } = await sb.rpc('peek_sms_deposit', { p_txn: txn });
+    const cur = document.getElementById('rcTxn');
+    if(!cur || cur.value.replace(/\D/g,'') !== txn) return; // kliyan an chanje chif yo pandan rechèch la
+    if(error){ rcSmsMsg(rcSmsErr(error)); return; }
+    if(data && data.ok){
+      rcSmsOk = true;
+      const v = Number(data.amount) || 0;
+      document.getElementById('rcSmsAmountVal').textContent = v.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+      document.getElementById('rcSmsAmountBox').style.display = 'flex';
+      const btn = document.getElementById('rcSubmitBtn'); if(btn){ btn.disabled = false; btn.style.opacity = '1'; }
+    } else { rcSmsAlert(data, txn); rcSmsMsg(rcSmsDataErr(data)); }
+  }catch(e){ rcSmsMsg(rcSmsErr(e)); }
+  finally{ rcSmsBusy = false; }
+}
+async function claimSmsDeposit(){
+  if(blockIfSuspended()) return;
+  const inp = document.getElementById('rcTxn'); const btn = document.getElementById('rcSubmitBtn');
+  const txn = inp ? inp.value.replace(/\D/g,'') : '';
+  if(txn.length !== 14 || !rcSmsOk){ showToast(t('toast_txn_incomplete') + ' ' + Math.max(0, 14 - txn.length) + ' ' + t('digits_suffix')); return; }
+  if(btn){ btn.disabled = true; btn.style.opacity = '.55'; }
+  rcSmsMsg('');
+  try{
+    const sb = await getSupabase();
+    if(!(await ktEnsureSession(sb, 9))){ showToast('⚠️ Sesyon ou ekspire — rekonekte epi eseye ankò.', 5000); if(btn){ btn.disabled = false; btn.style.opacity = '1'; } return; }
+    const { data, error } = await sb.rpc('claim_sms_deposit', { p_txn: txn });
+    if(error){ rcSmsMsg(rcSmsErr(error)); if(btn){ btn.disabled = false; btn.style.opacity = '1'; } return; }
+    if(!data || !data.ok){
+      rcSmsOk = false; rcSmsLast = '';
+      rcSmsAlert(data, txn);
+      rcSmsMsg(rcSmsDataErr(data));
+      const box = document.getElementById('rcSmsAmountBox'); if(box) box.style.display = 'none';
+      return;
+    }
+    const amount = Number(data.amount) || 0;
+    try{ await fetchWalletFromServer(state.currentUserId); }catch(e){}
+    state.usedTxnIds.push(txn);
+    try{ checkReferralRechargeBonus(state.currentUserId, amount); }catch(e){}
+    try{ sendPushToUser(state.currentUserId, '💰 Recharge confirmée !', 'HTG ' + amount.toLocaleString('fr-FR') + ' ajouté à votre wallet.', '/'); }catch(e){}
+    const balDisplay = document.getElementById('walletBalanceDisplay');
+    if(balDisplay) balDisplay.textContent = money(walletBalance()).replace(' HTG','').trim();
+    showToast(t('toast_wallet_credited'));
+    try{ sendWalletCreditedEmail(currentUser(), amount, txn); }catch(e){}
+    const u2 = currentUser();
+    try{ sendNtfyNotification('Nouveau recharge', 'Client : ' + (u2 ? (u2.name || 'Kliyan') : 'Kliyan') + '\nEmail : ' + (u2 && u2.email ? u2.email : '—') + '\nMontant : HTG ' + amount.toLocaleString('fr-FR') + '\nStatut : Vérifié par SMS ✅ (pa bezwen aksyon)', 'default', 'moneybag'); }catch(e){}
+    if(inp) inp.value = '';
+    rcSmsReset(); updateTxnProgress();
+    try{ fetchMyRechargeRequests(); }catch(e){}
+    renderTopIcons();
+    if(returnToCheckoutAfterRecharge){ returnToCheckoutAfterRecharge = false; setTimeout(() => goPage('checkout'), 1200); }
+  }catch(e){
+    rcSmsMsg(rcSmsErr(e));
+    if(btn){ btn.disabled = false; btn.style.opacity = '1'; }
+  }
+}
+
 async function submitRecharge(){
   if(blockIfSuspended()) return;
   const amount = parseFloat(document.getElementById('rcAmount').value);
@@ -10090,7 +10268,9 @@ async function submitRecharge(){
   const btn = document.getElementById('rcSubmitBtn');
   if(!amount || amount<=0){ showToast(t('toast_enter_valid_amount')); return; }
   if(!txn){ showToast(t('toast_enter_txn_id')); return; }
-  if(txn.length < 14){ showToast(t('toast_txn_incomplete') + ' ' + (14 - txn.length) + ' ' + t('digits_suffix')); return; }
+  const isMc = rcMethod === 'moncash';
+  if(isMc){ if(txn.length < 6){ showToast(t('toast_enter_txn_id')); return; } }
+  else if(txn.length < 14){ showToast(t('toast_txn_incomplete') + ' ' + (14 - txn.length) + ' ' + t('digits_suffix')); return; }
   if(!file){ showToast(t('toast_add_receipt_photo')); return; }
   if(rcTimerExpired){ showToast(t('delay_expired_toast')); return; }
 
@@ -10131,7 +10311,8 @@ async function submitRecharge(){
     submitBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="animation:spin 0.8s linear infinite;"><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> Vérification en cours...';
   }
   try{
-    checks = await Promise.race([
+    // MonCash: pa gen verifikasyon otomatik (fòma resi a diferan) — Admin verifye manyèlman
+    checks = isMc ? { method: 'moncash' } : await Promise.race([
       runProofOcr(file, amount, txn, ref),
       new Promise((resolve) => setTimeout(() => resolve(null), 45000))
     ]);
@@ -10141,7 +10322,10 @@ async function submitRecharge(){
     sendNtfyNotification('🐛 DEBUG — OCR echwe', '⚠️ ' + (e?.message||e) + '\n👤 Kliyan: ' + (currentUser()?.name||''), 'high', 'bug', undefined, 'errors');
   }
 
-  const allGood = !!checks && checks.qualityOk && checks.numberOk && checks.nameOk &&
+  // Verifye sesyon kliyan an ankò APRE OCR la (45 segonn ka pase). Si l pèdi, pa kreye demann 'approved' (kliyan an pa ta ka re-eseye) — mete l 'a_verifier' pou Admin apwouve l ak yon klik.
+  let sessOk = true;
+  try{ const _sbS = await getSupabase(); sessOk = await ktEnsureSession(_sbS, 6); }catch(e){ sessOk = false; }
+  const allGood = sessOk && !isMc && !!checks && checks.qualityOk && checks.numberOk && checks.nameOk &&
     checks.amountOk && checks.txnOk &&
     (checks.receiptType === 'sms' ? true : checks.timeOk === true) &&
     (checks.refApplicable ? checks.refOk === true : true) &&
@@ -10198,8 +10382,10 @@ async function submitRecharge(){
   let autoApproved = req.status === 'approved' && !wasDuplicate;
   let walletApplied = false;
   if(autoApproved){
-    walletApplied = await applyWalletChange(state.currentUserId, amount, 'Rechaj NatCash', 'in', false, txn, proofPath, ref, true);
+    walletApplied = await applyWalletChange(state.currentUserId, amount, isMc ? 'Rechaj MonCash' : 'Rechaj NatCash', 'in', false, txn, proofPath, ref, true);
     if(!walletApplied){
+      // Sèvè a refize: remete demann lan 'a_verifier' nan baz done a tou (sinon li rete 'approved' epi kliyan an pa ka re-eseye, Admin pa wè bouton Apwouve)
+      try{ const _sbD = await getSupabase(); await _sbD.from('recharge_requests').update({ status: 'a_verifier' }).eq('user_id', state.currentUserId).eq('txn_id', txn).eq('status', 'approved'); }catch(e){ console.warn('downgrade failed', e?.message||e); }
       // Verifikasyon otomatik te pase, men sèvè a refize kredite wallet la (ex: sesyon ekspire).
       // Nou PA dwe di kliyan an li kredite — retounen demand lan nan men Admin pou l trete l manyèlman.
       req.status = 'a_verifier';
@@ -10257,7 +10443,9 @@ async function submitRecharge(){
     ntfyDetail += '\n💰 Montan : HTG ' + amount.toLocaleString('fr-FR');
     ntfyDetail += '\n🆔 TXN ID : ' + txn;
     if(ref) ntfyDetail += '\n🔖 Referans : ' + ref;
-    if(checks){
+    if(isMc){
+      ntfyDetail += '\n💳 Metòd : MonCash — verifye resi a MANYÈLMAN (pa gen verifikasyon otomatik)';
+    } else if(checks){
       ntfyDetail += '\n📋 Tip resi : ' + (checks.receiptType==='sms'?'SMS':(checks.receiptType==='app'?'App NatCash':'Pa idantifye'));
       ntfyDetail += '\n' + (checks.txnOk?'✅':'❌') + ' TXN ID trouve';
       ntfyDetail += '\n' + (checks.amountOk?'✅':'❌') + ' Montan match';
@@ -10267,7 +10455,7 @@ async function submitRecharge(){
     if(autoApproved === false && walletApplied === false && insertOk === true){
       ntfyDetail += '\n🛑 VERIFIKASYON OTOMATIK TE PASE, men sèvè a REFIZE kredite wallet la (sesyon kliyan ekspire pandan operasyon an). Kliyan an PA kredite — tcheke resi a epi kredite l MANYÈLMAN nan Admin si tout bon.';
     } else if(insertOk === true){
-      ntfyDetail += '\n⚠️ Verifikasyon otomatik echwe — al gade nan Admin.';
+      ntfyDetail += isMc ? '\n👉 Al nan Admin → Rechaj pou apwouve oswa rejte.' : '\n⚠️ Verifikasyon otomatik echwe — al gade nan Admin.';
     } else {
       ntfyDetail += '\n🛑 PA SOVE NAN ADMIN — baz done a refize l. Jere demand sa a MANYÈLMAN (kredite wallet kliyan an dirèkteman nan Admin → Kliyan si tout enfòmasyon yo bon).';
       if(insertErrDetail) ntfyDetail += '\n🔎 Rezon (pou Kerry): ' + insertErrDetail;
@@ -10837,7 +11025,7 @@ async function fetchMyOrders(){
     if(data){
       state.orders[state.currentUserId] = data.map(o => ({
         id:o.id, orderNo:o.order_no, type:o.type, status:o.status, product:o.product, variant:o.variant,
-        price:Number(o.price), pin:o.pin_code, fields:o.fields, montantUSD:o.montant_usd, fraisUSD:o.frais_usd, date:o.created_at,
+        price:Number(o.price), pin:o.pin_code, fields:o.fields, montantUSD:o.montant_usd, fraisUSD:o.frais_usd, date:o.created_at, doneAt:(o.status==='terminee' ? (o.completed_at||o.delivered_at||o.updated_at||null) : null),
         adminResponse:o.admin_response, playerId:o.player_id, serverId:o.server_id, playerName:o.player_name,
         marketEmail:o.market_email, marketPassword:o.market_password
       }));
@@ -11561,39 +11749,58 @@ function pageCommandes(){
   const orders = state.orders[state.currentUserId] || [];
   const filters = ['tout','en_cours','terminee','annulee','remboursee'];
   const filtered = commandeFilter==='tout' ? orders : orders.filter(o=>o.status===commandeFilter);
-  const visible = filtered.slice(0, commandeVisibleCount);
+  const _grp = [];
+  filtered.forEach(o=>{
+    const g = _grp[_grp.length-1];
+    const tO = new Date(o.date).getTime();
+    if(g && g.status===o.status && Math.abs(new Date(g.items[g.items.length-1].date).getTime() - tO) <= 90000){ g.items.push(o); }
+    else _grp.push({status:o.status, items:[o]});
+  });
+  const visible = _grp.slice(0, commandeVisibleCount);
   return `
     <div class="page-header"><h2>${t('my_orders_title')}</h2><p>${t('my_orders_sub')}</p></div>
     <div class="chip-row" style="margin-bottom:14px;">
       ${filters.map(f => `<div class="chip ${commandeFilter===f?'active':''}" onclick="setCommandeFilter('${f}')">${f==='tout'?t('filter_all'):statusLabel(f)}</div>`).join('')}
     </div>
     ${filtered.length===0 ? `<div class="empty"><div class="em-icon">📦</div><div class="em-title">${t('no_orders_title')}</div>${t('no_orders_sub')}</div>` :
-      visible.map(o => {
+      visible.map(_G => {
+        const o = Object.assign({}, _G.items[0], {price:_G.items.reduce((a,x)=>a+(Number(x.price)||0),0)});
+        const _multi = _G.items.length>1;
         const statusClass = o.status==='terminee' ? 'terminee' : (o.status==='en_cours' ? 'en_cours' : 'anile');
         const badgeClass = o.status==='terminee' ? 'terminee' : (o.status==='en_cours' ? 'en_cours' : 'anile');
+        const _L = (currentLang||'ht'); const _T = {
+          created:{ht:'Kreye',fr:'Créée',en:'Created',es:'Creada'}, done:{ht:'Fini',fr:'Terminée',en:'Done',es:'Finalizada'},
+          total:{ht:'Montan total',fr:'Montant total',en:'Total amount',es:'Monto total'}, state:{ht:'Estati',fr:'Statut',en:'Status',es:'Estado'},
+          nDone:{ht:'Komand sa a deja finalize.',fr:'Cette commande est déjà finalisée.',en:'This order is already completed.',es:'Este pedido ya está finalizado.'},
+          nWait:{ht:'Komand lan ap trete. W ap resevwa yon notifikasyon lè li fini.',fr:'Commande en cours de traitement. Vous serez notifié quand elle sera terminée.',en:'Your order is being processed. You will be notified when it is done.',es:'Tu pedido se está procesando. Te avisaremos cuando termine.'},
+          nCancel:{ht:'Komand sa a te anile.',fr:'Cette commande a été annulée.',en:'This order was cancelled.',es:'Este pedido fue cancelado.'},
+          nRefund:{ht:'Komand sa a te ranbouse.',fr:'Cette commande a été remboursée.',en:'This order was refunded.',es:'Este pedido fue reembolsado.'},
+          view:{ht:'Gade detay yo',fr:'Voir les détails',en:'View details',es:'Ver detalles'} };
+        const _g = (k) => (_T[k][_L] || _T[k].ht);
+        const _dt = (d) => { try{ const x = new Date(d); return x.toLocaleDateString('fr-FR') + ' · ' + x.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit',hour12:true}); }catch(e){ return ''; } };
+        const _sc = o.status==='terminee' ? 'ok' : (o.status==='en_cours' ? 'wait' : 'bad');
+        const _note = o.status==='terminee' ? _g('nDone') : o.status==='en_cours' ? _g('nWait') : o.status==='remboursee' ? _g('nRefund') : _g('nCancel');
         return `
-        <div class="order-card-v2 status-${statusClass}" onclick="openOrderDetail('${o.id}')" style="cursor:pointer;">
-          <div class="oc-top">
-            <div class="oc-no">${t('order_hash')}${escapeHtml(o.orderNo||'')}</div>
+        <div class="oc2 status-${o.status}" onclick="openOrderDetail('${o.id}')">
+          <div class="oc2-top">
+            <div class="oc2-no">${t('order_hash')}${escapeHtml(o.orderNo||'')}${_multi?` <span class="oc2-cnt">${_G.items.length} ${({ht:'pwodwi',fr:'produits',en:'items',es:'productos'})[_L]||'pwodwi'}</span>`:''}</div>
             <span class="oc-badge ${badgeClass}">${statusLabel(o.status)||o.status}</span>
           </div>
-          <div class="oc-date">${new Date(o.date).toLocaleString('fr-FR', {day:'2-digit',month:'numeric',year:'numeric'})}</div>
-          <div class="oc-box">
-            <div class="oc-label">${t('field_products')}</div>
-            <div class="oc-value">${escapeHtml(o.product)} — ${escapeHtml(o.variant)}</div>
+          <div class="oc2-tl">
+            <div class="k"><i></i>${_g('created')}</div><div class="v">${_dt(o.date)}</div>
+            ${(o.status==='terminee' && o.doneAt) ? `<div class="k"><i class="ok"></i>${_g('done')}</div><div class="v">${_dt(o.doneAt)}</div>` : ''}
           </div>
-          <div class="oc-box oc-total-box">
-            <div class="oc-label">${t('field_total')}</div>
-            <div class="oc-value oc-total">${money(o.price)}</div>
+          ${_multi ? `<div class="oc2-list">${_G.items.map(x=>`<div class="oc2-li" onclick="event.stopPropagation();openOrderDetail('${x.id}')"><div><small>${escapeHtml(x.product)}</small>${escapeHtml(x.variant||'')}</div><b>${money(x.price)}</b></div>`).join('')}</div>` : `<div class="oc2-prod"><small>${escapeHtml(o.product)}</small>${escapeHtml(o.variant||'')}</div>`}
+          <div class="oc2-box">
+            <div><div class="l">${_g('total')}</div><div class="x">${money(o.price)}</div></div>
+            <div><div class="l">${_g('state')}</div><div class="x ${_sc}">${statusLabel(o.status)||o.status}</div></div>
           </div>
-          <button class="oc-btn ${badgeClass}" onclick="event.stopPropagation();openOrderDetail('${o.id}')">
-            ${t('btn_view')}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+          <p class="oc2-note">${_note}</p>
+          <button class="oc2-btn" onclick="event.stopPropagation();openOrderDetail('${o.id}')">${_g('view')}</button>
         </div>
       `;}).join('')
     }
-    ${filtered.length > visible.length ? `<button class="mini-btn" style="width:100%;margin-top:6px;" onclick="loadMoreCommandes()">${t('load_more')} (${filtered.length - visible.length} ${t('remaining')})</button>` : ''}
+    ${_grp.length > visible.length ? `<button class="mini-btn" style="width:100%;margin-top:6px;" onclick="loadMoreCommandes()">${t('load_more')} (${_grp.length - visible.length} ${t('remaining')})</button>` : ''}
   `;
 }
 function loadMoreCommandes(){ commandeVisibleCount += 5; render(); }
@@ -12044,11 +12251,17 @@ async function gcVerifyPin(){
   btn.disabled = true; const _bt = gcEl('gcPinBtnT'); if(_bt) _bt.innerHTML = '<span class="gc-spin"></span>' + escapeHtml(gcT('verifying'));
   try{
     const sb = await getSupabase();
-    const { data, error } = await sb.functions.invoke('gift-redeem', { body: { action:'verify_pin', code } });
+    let { data, error } = await sb.functions.invoke('gift-redeem', { body: { action:'verify_pin', code } });
     if(error && !data){
-      const msg = String(await extractFunctionError(error) || '');
-      gcShowErr('gcPinErr', /too_many/i.test(msg) ? gcT('tooMany') : gcT('netErr'));
-      return;
+      let body = null;
+      try{ if(error.context && typeof error.context.json === 'function') body = await error.context.json(); }catch(_){}
+      if(body && typeof body.valid === 'boolean'){ data = body; error = null; }
+      else {
+        const msg = String((body && (body.error || body.message)) || await extractFunctionError(error) || '');
+        console.warn('gift-redeem verify_pin', msg, body);
+        gcShowErr('gcPinErr', /too_many/i.test(msg) ? gcT('tooMany') : gcT('netErr') + (msg && msg.length < 60 ? ' (' + msg + ')' : ''));
+        return;
+      }
     }
     if(!data || !data.valid){
       gcShowErr('gcPinErr', data && data.reason === 'used' ? gcT('pinUsed') : gcT('pinInvalid'));
@@ -13552,23 +13765,20 @@ function pageParametres(){
   setTimeout(ktLoadMyPublicId, 50);
   setTimeout(()=>{ ktPrimeFetch(true); }, 80);
   return `
-    <div style="position:relative;overflow:hidden;background:radial-gradient(110% 130% at 90% -10%,#1fae62 0%,#0c5a33 38%,#071a10 80%);border-radius:26px;padding:22px 20px;color:#fff;margin-bottom:14px;box-shadow:0 12px 26px rgba(10,60,32,.22);">
-      <div style="position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);"></div>
-      <div style="position:relative;font-size:24px;font-weight:800;">${t('drawer_settings')}</div>
-      <div style="position:relative;font-size:13px;color:#b5d9c4;margin-top:3px;">${t('settings_sub')}</div>
-      <div style="position:relative;display:flex;align-items:center;gap:14px;margin-top:18px;">
-        <div style="flex-shrink:0;border-radius:50%;border:3px solid #3fe08c;line-height:0;">${ktAccAvatar(u.name, 56, u.googlePhoto)}</div>
-        <div style="min-width:0;"><div style="font-size:17px;font-weight:800;">${escapeHtml(u.name)}</div><div style="font-size:12.5px;color:#b5d9c4;margin-top:3px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(maskEmail(u.email))}</div></div>
-      </div>
-    </div>
+    <div class="page-header"><h2>${t('drawer_settings')}</h2><p>${t('settings_sub')}</p></div>
     ${ktAccountsCardHtml()}
+    ${typeof ktFavCardHtml === 'function' ? ktFavCardHtml() : ''}
     <div class="card ${ktPrimeFxCls()}">${ktPrimeFxSparks()}
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        ${ktAccAvatar(u.name, 50, u.googlePhoto)}
+        <div><div style="font-weight:700;font-size:15px;">${escapeHtml(u.name)}</div></div>
+      </div>
       ${ktPrimeCardHtml()}
       <div style="border-top:1px solid var(--line);padding-top:14px;">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">🪪 ${({ht:'ID kliyan mwen',fr:'Mon ID client',en:'My customer ID',es:'Mi ID de cliente'})[currentLang]||'ID'}</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f1f7f3;color:#14181c;border-radius:16px;padding:14px 16px;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b1f1d;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:6px;">
           <span id="ktMyIdVal" style="font-size:21px;font-weight:800;letter-spacing:.16em;">${u.publicId||'········'}</span>
-          <button onclick="ktCopyMyId(this)" style="border:none;background:#d9f3e5;color:#0a8a3f;border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer;">${({ht:'Kopye',fr:'Copier',en:'Copy',es:'Copiar'})[currentLang]||'Copier'}</button>
+          <button onclick="ktCopyMyId(this)" style="border:none;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12px;cursor:pointer;">${({ht:'Kopye',fr:'Copier',en:'Copy',es:'Copiar'})[currentLang]||'Copier'}</button>
         </div>
         <div style="font-size:11.5px;color:var(--muted);margin-bottom:14px;">${({ht:'Bay ID sa a bay zanmi w pou yo voye kòb ba ou.',fr:'Donnez cet ID à vos amis pour recevoir de l\'argent.',en:'Give this ID to friends so they can send you money.',es:'Da este ID a tus amigos para recibir dinero.'})[currentLang]||''}</div>
       </div>
@@ -13596,7 +13806,6 @@ function pageParametres(){
         ${typeof ktPinSettingsHtml === 'function' ? ktPinSettingsHtml() : ''}
       </div>
     </div>
-    ${typeof ktFavCardHtml === 'function' ? ktFavCardHtml() : ''}
     ${state.isAdmin ? `<div class="card"><button class="btn btn-ghost" style="width:100%;" onclick="goPage('admin')">${t('drawer_admin')}</button></div>` : ''}
     <button class="btn btn-red-ghost" onclick="doLogout()">${t('drawer_logout')}</button>
     ${ktDelDangerHtml()}
@@ -14442,7 +14651,8 @@ function renderAdminTab(){
           </div>
           <div style="font-size:13px;margin-bottom:4px;">Montan: <b>${money(r.amount)}</b></div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">TXN ID: <span class="mono">${escapeHtml(r.txnId)}</span>${r.ref ? ' · Referans: <span class="mono">'+escapeHtml(r.ref)+'</span>' : ''} · ${new Date(r.date).toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true})}</div>
-          ${r.ocrChecks ? `<div style="background:var(--panel-2);border-radius:9px;padding:9px 11px;margin-bottom:10px;font-size:11px;">
+          ${(r.ocrChecks && r.ocrChecks.method === 'moncash') ? `<div style="background:#fff3f2;border:1px solid #f5c2be;color:#b42318;border-radius:9px;padding:9px 11px;margin-bottom:10px;font-size:12px;font-weight:700;">💳 MonCash — verifye resi a ak TXN ID a manyèlman (pa gen verifikasyon otomatik)</div>` : ''}
+          ${(r.ocrChecks && r.ocrChecks.method !== 'moncash') ? `<div style="background:var(--panel-2);border-radius:9px;padding:9px 11px;margin-bottom:10px;font-size:11px;">
             <div style="color:var(--muted);margin-bottom:4px;">Tip resi: ${r.ocrChecks.receiptType==='sms'?'SMS':(r.ocrChecks.receiptType==='app'?'App NatCash':'Pa idantifye')} ${!r.ocrChecks.qualityOk?' · ⚠️ Foto pa klè':''}</div>
             <div>${r.ocrChecks.txnOk?'✅':'❌'} TXN ID</div>
             <div>${r.ocrChecks.amountOk?'✅':'❌'} Montan</div>
@@ -14664,6 +14874,8 @@ function renderAdminTab(){
         <div style="font-weight:700;font-size:13px;margin-bottom:10px;">Paramèt Peman (NatCash)</div>
         <div class="field-uid"><label>Nimewo NatCash (kote kliyan voye lajan)</label><input type="text" id="paySetNumber" value="${escapeHtml(state.paymentSettings.number)}"></div>
         <div class="field-uid"><label>Non ki afiche sou kont lan</label><input type="text" id="paySetName" value="${escapeHtml(state.paymentSettings.name)}"></div>
+        <div class="field-uid"><label>Nimewo MonCash (opsyonèl — vid = pa montre MonCash)</label><input type="text" inputmode="numeric" id="paySetMcNumber" placeholder="Ex: 37000000" value="${escapeHtml(state.paymentSettings.moncashNumber||'')}"></div>
+        <div class="field-uid"><label>Non ki afiche sou MonCash</label><input type="text" id="paySetMcName" value="${escapeHtml(state.paymentSettings.moncashName||'')}"></div>
         <div class="field-uid"><label>Nimewo WhatsApp (kliyan ap voye la — ou ka mete plizyè, separe ak vigil, premye a se sa k resevwa)</label><input type="text" id="paySetWhatsapp" placeholder="Ex: 50942614967, 50931112222" value="${escapeHtml(state.paymentSettings.whatsapp)}"></div>
         <div class="field-uid"><label>QR NatCash (foto) — kliyan wè l nan paj rechaj la</label>
           <input type="file" accept="image/*" onchange="ktPayQrPick(this)">
@@ -17607,7 +17819,7 @@ async function approveRecharge(id){
       return;
     }
   }catch(e){ /* offline — proceed with local-only approval */ }
-  const walletOk = await applyWalletChange(r.userId, r.amount, 'Rechaj NatCash', 'in', false, r.txnId, r.proofUrl, r.ref, true);
+  const walletOk = await applyWalletChange(r.userId, r.amount, (r.ocrChecks && r.ocrChecks.method === 'moncash') ? 'Rechaj MonCash' : 'Rechaj NatCash', 'in', false, r.txnId, r.proofUrl, r.ref, true);
   if(!walletOk){
     // Sèvè a refize kredite wallet la (ex: sesyon admin ekspire) — pa make demand lan apwouve,
     // pa make TXN/referans kòm itilize, pou Admin ka eseye ankò san pwoblèm.
