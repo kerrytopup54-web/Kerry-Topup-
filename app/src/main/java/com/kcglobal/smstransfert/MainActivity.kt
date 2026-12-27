@@ -29,7 +29,6 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowInsetsController
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Locale
 
 class MainActivity : Activity() {
@@ -176,19 +175,20 @@ class MainActivity : Activity() {
         status.put(text(if (online) "Gen koneksyon" else "Pa gen koneksyon", 13f, if (online) green else red, true), top = 12)
         body.put(status)
 
-        val midnight = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
+        val success = db.count("OK")
+        val failed = db.count("FAILED")
+        val waiting = db.count("PENDING")
         val stats = row()
         listOf(
-            Triple(db.count("OK", midnight), "Voye jodi a", green),
-            Triple(db.count("PENDING"), "An atant", amber),
-            Triple(db.count("FAILED"), "Echwe", red)
+            Triple(success + failed + waiting, "TOUT", ink),
+            Triple(success, "SIKSÈ", green),
+            Triple(failed, "ECHÈK", red),
+            Triple(waiting, "AN ATANT", amber)
         ).forEachIndexed { i, (n, label, color) ->
-            val c = card().apply { gravity = Gravity.CENTER_HORIZONTAL }
-            c.put(text(n.toString(), 24f, color, true), -2)
-            c.put(text(label, 12f, muted), -2)
-            stats.put(c, 0, -2, 1f, start = if (i == 0) 0 else 8)
+            val c = card().apply { gravity = Gravity.CENTER_HORIZONTAL; setPadding(dp(4), dp(12), dp(4), dp(12)) }
+            c.put(text(n.toString(), 22f, color, true), -2)
+            c.put(text(label, 11f, color, true).apply { maxLines = 1 }, -2)
+            stats.put(c, 0, -2, 1f, start = if (i == 0) 0 else 6)
         }
         body.put(stats, top = 12)
         body.put(text("Aktivite resan", 16f, ink, true), top = 20)
