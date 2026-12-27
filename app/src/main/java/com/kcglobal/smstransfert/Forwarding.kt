@@ -7,9 +7,6 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.provider.Telephony
-import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import kotlin.concurrent.thread
 
@@ -35,13 +32,10 @@ class SmsReceiver : BroadcastReceiver() {
 
         val at = parts[0].timestampMillis
         val db = Db.get(c)
-        db.rules().filter {
-            it.enabled && Senders.same(it.sender, sender) && (it.keyword.isEmpty() || body.contains(it.keyword, true))
-        }.forEach { r ->
+        db.rules().filter { r -> r.enabled && r.senders.any { Senders.same(it, sender) } }.forEach { r ->
             val uid = MessageDigest.getInstance("SHA-256").digest("$sender|$at|$body".toByteArray())
                 .joinToString("") { "%02x".format(it) }
-            val json = JSONObject().put("id", uid).put("sender", sender).put("message", body).put("received_at", at)
-            db.enqueue("$uid-${r.id}", sender, r, json.toString())
+            db.enqueue("$uid-${r.id}", sender, r, Webhook.render(r.body, sender, body, at))
         }
         SendJob.schedule(c)
     }
@@ -70,7 +64,7 @@ class SendJob : JobService() {
                 val batch = db.pending().filter { seen.add(it.id) }
                 if (batch.isEmpty()) break
                 for (item in batch) {
-                    val (ok, info) = post(item)
+                    val (ok, info) = Webhook.post(item.url, item.headers, item.payload, item.uid)
                     val tries = item.tries + 1
                     val status = if (ok) "OK" else if (tries >= 10) "FAILED" else "PENDING"
                     db.mark(item.id, status, tries, info)
@@ -85,24 +79,6 @@ class SendJob : JobService() {
     }
 
     override fun onStopJob(params: JobParameters) = true
-
-    private fun post(item: Item): Pair<Boolean, String> = try {
-        val h = URL(item.url).openConnection() as HttpURLConnection
-        try {
-            h.requestMethod = "POST"
-            h.connectTimeout = 15_000
-            h.readTimeout = 15_000
-            h.instanceFollowRedirects = false
-            h.doOutput = true
-            h.setRequestProperty("Content-Type", "application/json")
-            if (item.secret.isNotEmpty()) h.setRequestProperty("X-KC-Secret", item.secret)
-            h.outputStream.use { it.write(item.payload.toByteArray()) }
-            val code = h.responseCode
-            (code in 200..299) to "HTTP $code"
-        } finally { h.disconnect() }
-    } catch (e: Exception) {
-        false to (e.javaClass.simpleName)
-    }
 }
 
 class ActiveService : Service() {

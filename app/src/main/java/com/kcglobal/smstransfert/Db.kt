@@ -5,11 +5,12 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-data class Rule(val id: Long, val sender: String, val keyword: String, val url: String, val secret: String, val enabled: Boolean = true)
+data class Rule(val id: Long, val name: String, val senders: List<String>, val url: String,
+                val headers: String, val body: String, val enabled: Boolean)
 data class Entry(val sender: String, val status: String, val info: String, val at: Long)
-data class Item(val id: Long, val url: String, val secret: String, val payload: String, val tries: Int)
+data class Item(val id: Long, val uid: String, val url: String, val headers: String, val payload: String, val tries: Int)
 
-class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms.db", null, 2) {
+class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null, 1) {
     companion object {
         @Volatile private var instance: Db? = null
         fun get(c: Context) = instance ?: synchronized(this) {
@@ -18,58 +19,68 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms.db", null,
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        db.execSQL("CREATE TABLE rules(id INTEGER PRIMARY KEY, sender TEXT, keyword TEXT, url TEXT, secret TEXT, enabled INTEGER DEFAULT 1)")
-        db.execSQL("CREATE TABLE queue(id INTEGER PRIMARY KEY, uid TEXT UNIQUE, sender TEXT, url TEXT, secret TEXT, " +
-            "payload TEXT, status TEXT, tries INTEGER DEFAULT 0, info TEXT DEFAULT '', at INTEGER)")
+        db.execSQL("CREATE TABLE rules(id INTEGER PRIMARY KEY, name TEXT, senders TEXT, url TEXT, headers TEXT, " +
+            "body TEXT, enabled INTEGER DEFAULT 1)")
+        db.execSQL("CREATE TABLE queue(id INTEGER PRIMARY KEY, uid TEXT UNIQUE, rule INTEGER, sender TEXT, url TEXT, " +
+            "headers TEXT, payload TEXT, status TEXT, tries INTEGER DEFAULT 0, info TEXT DEFAULT '', at INTEGER)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, o: Int, n: Int) {
-        if (o < 2) db.execSQL("ALTER TABLE rules ADD COLUMN enabled INTEGER DEFAULT 1")
+    override fun onUpgrade(db: SQLiteDatabase, o: Int, n: Int) {}
+
+    fun rules(): List<Rule> = readableDatabase.rawQuery("SELECT id,name,senders,url,headers,body,enabled FROM rules", null).use {
+        buildList {
+            while (it.moveToNext()) add(Rule(it.getLong(0), it.getString(1), it.getString(2).split("\n"),
+                it.getString(3), it.getString(4), it.getString(5), it.getInt(6) == 1))
+        }
     }
 
-    fun rules(): List<Rule> = readableDatabase.rawQuery("SELECT id,sender,keyword,url,secret,enabled FROM rules", null).use {
-        buildList { while (it.moveToNext()) add(Rule(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getString(4), it.getInt(5) == 1)) }
-    }
-
-    fun addRule(sender: String, keyword: String, url: String, secret: String) {
+    fun addRule(name: String, senders: Collection<String>, url: String, headers: String, body: String) {
         writableDatabase.insert("rules", null, ContentValues().apply {
-            put("sender", sender); put("keyword", keyword); put("url", url); put("secret", secret)
+            put("name", name); put("senders", senders.joinToString("\n")); put("url", url)
+            put("headers", headers); put("body", body)
         })
     }
 
-    /** Removing a rule also cancels what it had not yet sent. */
+    /** Removing or turning off a rule also cancels what it had not yet sent. */
+    private fun cancel(rule: Long) {
+        writableDatabase.delete("queue", "status!='OK' AND rule=?", arrayOf(rule.toString()))
+    }
+
     fun deleteRule(r: Rule) {
         writableDatabase.delete("rules", "id=?", arrayOf(r.id.toString()))
-        writableDatabase.delete("queue", "status='PENDING' AND url=?", arrayOf(r.url))
+        cancel(r.id)
+    }
+
+    fun setEnabled(r: Rule, on: Boolean) {
+        writableDatabase.update("rules", ContentValues().apply { put("enabled", if (on) 1 else 0) }, "id=?", arrayOf(r.id.toString()))
+        if (!on) cancel(r.id)
     }
 
     fun enqueue(uid: String, sender: String, r: Rule, payload: String) {
         writableDatabase.insertWithOnConflict("queue", null, ContentValues().apply {
-            put("uid", uid); put("sender", sender); put("url", r.url); put("secret", r.secret)
+            put("uid", uid); put("rule", r.id); put("sender", sender); put("url", r.url); put("headers", r.headers)
             put("payload", payload); put("status", "PENDING"); put("at", System.currentTimeMillis())
         }, SQLiteDatabase.CONFLICT_IGNORE)
     }
 
     fun pending(): List<Item> = readableDatabase.rawQuery(
-        "SELECT id,url,secret,payload,tries FROM queue WHERE status='PENDING' ORDER BY id", null
-    ).use { buildList { while (it.moveToNext()) add(Item(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getInt(4))) } }
+        "SELECT id,uid,url,headers,payload,tries FROM queue WHERE status='PENDING' ORDER BY id", null
+    ).use {
+        buildList {
+            while (it.moveToNext()) add(Item(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getString(4), it.getInt(5)))
+        }
+    }
 
     fun mark(id: Long, status: String, tries: Int, info: String) {
         val v = ContentValues().apply {
             put("status", status); put("tries", tries); put("info", info)
-            if (status == "OK") put("payload", "")   // do not keep the SMS once delivered
+            if (status == "OK") { put("payload", ""); put("headers", "") }   // do not keep them once delivered
         }
         writableDatabase.update("queue", v, "id=?", arrayOf(id.toString()))
     }
 
     fun retryFailed() {
         writableDatabase.execSQL("UPDATE queue SET status='PENDING', tries=0 WHERE status='FAILED'")
-    }
-
-    /** Turning a rule off also cancels what it had not yet sent. */
-    fun setEnabled(r: Rule, on: Boolean) {
-        writableDatabase.update("rules", ContentValues().apply { put("enabled", if (on) 1 else 0) }, "id=?", arrayOf(r.id.toString()))
-        if (!on) writableDatabase.delete("queue", "status='PENDING' AND url=?", arrayOf(r.url))
     }
 
     fun history(limit: Int): List<Entry> = readableDatabase.rawQuery(

@@ -13,6 +13,9 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.widget.*
+import android.text.InputType
+import android.view.WindowInsets
+import kotlin.concurrent.thread
 import android.content.res.ColorStateList
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -167,10 +170,10 @@ class MainActivity : Activity() {
         rules.forEach { r ->
             val c = card()
             val top = row()
-            top.put(avatar(r.sender), dp(42), dp(42))
+            top.put(avatar(r.name), dp(42), dp(42))
             val names = column()
-            names.put(text(r.sender, 16f, ink, true))
-            names.put(text(if (r.keyword.isEmpty()) "Tout mesaj" else "Mo kle: ${r.keyword}", 12f, muted))
+            names.put(text(r.name, 16f, ink, true))
+            names.put(text(r.senders.joinToString(", "), 12f, muted))
             top.put(names, 0, -2, 1f, start = 12)
             top.put(toggle(r.enabled) { db.setEnabled(r, it); render() }, -2)
             c.put(top)
@@ -178,14 +181,14 @@ class MainActivity : Activity() {
             c.put(text("Efase", 13f, red, true).apply {
                 setPadding(0, dp(12), dp(24), 0)
                 setOnClickListener {
-                    AlertDialog.Builder(this@MainActivity).setMessage("Efase règ ${r.sender} a?")
+                    AlertDialog.Builder(this@MainActivity).setMessage("Efase règ ${r.name} a?")
                         .setPositiveButton("Efase") { _, _ -> db.deleteRule(r); render() }
                         .setNegativeButton("Anile", null).show()
                 }
             }, -2)
             body.addView(c, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
         }
-        body.put(pill("+  Nouvo règ", true) { addRule() }, top = 8)
+        body.put(pill("+  Nouvo règ", true) { draft = Draft(); render() }, top = 8)
     }
 
     private fun historyTab(body: LinearLayout) {
@@ -215,7 +218,7 @@ class MainActivity : Activity() {
         body.put(pill("Louvri paramèt app la", false) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }, top = 8)
-        body.put(text("Vèsyon 1.1 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
+        body.put(text("Vèsyon 1.2 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
     }
 
     private fun render() {
@@ -224,6 +227,7 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 30) {
             window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS)
         }
+        draft?.let { wizard(it); return }
         val root = column().apply { setBackgroundColor(page) }
 
         val header = row().apply { setBackgroundColor(green); setPadding(dp(20), dp(18), dp(20), dp(18)) }
@@ -251,16 +255,7 @@ class MainActivity : Activity() {
         }
         root.put(nav)
 
-        // Keep the header and bottom bar clear of the system bars (Android 15 draws edge to edge).
-        root.setOnApplyWindowInsetsListener { _, insets ->
-            @Suppress("DEPRECATION")
-            val top = insets.systemWindowInsetTop
-            @Suppress("DEPRECATION")
-            val bottom = insets.systemWindowInsetBottom
-            header.setPadding(dp(20), dp(18) + top, dp(20), dp(18))
-            nav.setPadding(0, dp(8), 0, dp(8) + bottom)
-            insets
-        }
+        fit(root, header, nav, 8)
         setContentView(root)
     }
 
@@ -285,67 +280,246 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(code: Int, p: Array<out String>, r: IntArray) {
         if (r.any { it != PackageManager.PERMISSION_GRANTED }) toast("Gen otorizasyon ki refize. Louvri paramèt app la.")
-        if (unlocked && code == 1) render()
+        if (unlocked) render()
     }
 
-    private fun addRule() {
-        val form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(40, 0, 40, 0) }
-        fun field(h: String) = EditText(this).apply { hint = h; setSingleLine(); form.addView(this) }
-        form.addView(pill("Chwazi ekspeditè a", false) { chooseSource() })
-        val sender = field("Ekspeditè (chwazi oswa tape)")
-        senderField = sender
-        val keyword = field("Mo kle (si w vle)")
-        val url = field("Webhook (https://...)")
-        val secret = field("Kle sekrè (si w vle)")
-        val d = AlertDialog.Builder(this).setTitle("Nouvo règ").setView(ScrollView(this).apply { addView(form) })
-            .setPositiveButton("Sove", null).setNegativeButton("Anile", null).show()
-        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            val s = sender.text.toString().trim()
-            val u = url.text.toString().trim()
-            val k = secret.text.toString().trim()
-            if (s.isEmpty() || !u.startsWith("https://") || k.any { it.code !in 32..126 }) toast("Mete ekspeditè a, yon URL https, ak yon kle san aksan")
-            else { db.addRule(s, keyword.text.toString().trim(), u, k); d.dismiss(); render() }
-        }
+    private class Draft {
+        var step = 1
+        var picking = false
+        var name = ""
+        var url = ""
+        var headers = Webhook.DEFAULT_HEADERS
+        var body = Webhook.DEFAULT_BODY
+        val senders = LinkedHashSet<String>()
     }
 
-    private var senderField: EditText? = null
+    private var draft: Draft? = null
 
     private fun granted(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
 
-    private fun chooseSource() {
-        AlertDialog.Builder(this).setTitle("Chwazi nan")
-            .setItems(arrayOf("Moun ki voye m SMS", "Kontak mwen yo")) { _, i ->
-                val permission = if (i == 0) Manifest.permission.READ_SMS else Manifest.permission.READ_CONTACTS
-                if (!granted(permission)) {
-                    requestPermissions(arrayOf(permission), 2)
-                    toast("Bay otorizasyon an, epi peze bouton an ankò")
-                } else pick(if (i == 0) Senders.fromInbox(this) else Senders.fromContacts(this))
-            }.show()
+    private fun input(value: String, hint: String, code: Boolean = false, multi: Boolean = false, save: (String) -> Unit) =
+        EditText(this).apply {
+            setText(value); this.hint = hint; textSize = if (code) 12f else 16f
+            setTextColor(ink); setHintTextColor(muted)
+            background = shape(Color.WHITE, 10).apply { setStroke(dp(1), Color.parseColor("#D5E0DA")) }
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            if (code) typeface = Typeface.MONOSPACE
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
+                (if (multi) InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0)
+            if (multi) { minLines = 4; gravity = Gravity.TOP }
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: Editable?) { save(s.toString()) }
+            })
+        }
+
+    private fun back() {
+        val d = draft ?: return
+        if (d.picking) d.picking = false else if (d.step > 1) d.step-- else draft = null
+        render()
     }
 
-    private fun pick(all: List<Choice>) {
-        if (all.isEmpty()) { toast("Pa gen anyen pou chwazi"); return }
-        var shown = all
-        val box = column().apply { setPadding(dp(20), 0, dp(20), 0) }
-        val search = EditText(this).apply { hint = "Chèche"; setSingleLine() }
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, ArrayList(all.map { it.label }))
-        val list = ListView(this).apply { this.adapter = adapter }
-        box.put(search)
-        box.put(list, -1, dp(360))
-        val dialog = AlertDialog.Builder(this).setTitle("Ekspeditè").setView(box).setNegativeButton("Anile", null).show()
-        search.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                shown = all.filter { it.label.contains(s.toString(), true) }
-                adapter.clear()
-                adapter.addAll(shown.map { it.label })
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        @Suppress("DEPRECATION")
+        if (draft != null) back() else super.onBackPressed()
+    }
+
+    private fun next(d: Draft) {
+        val error = when (d.step) {
+            1 -> if (d.name.isBlank()) "Bay règ la yon non" else null
+            2 -> when {
+                !d.url.trim().startsWith("https://") -> "URL la dwe kòmanse ak https://"
+                !Webhook.validHeaders(d.headers) -> "Headers yo pa yon JSON ki bon"
+                !Webhook.validBody(d.body) -> "Body a pa yon JSON ki bon"
+                else -> null
             }
-        })
-        list.setOnItemClickListener { _, _, position, _ ->
-            senderField?.setText(shown[position].value)
-            dialog.dismiss()
+            else -> if (d.senders.isEmpty()) "Chwazi omwen yon ekspeditè" else null
         }
+        if (error != null) { toast(error); return }
+        if (d.step < 3) d.step++ else {
+            db.addRule(d.name.trim(), d.senders, d.url.trim(), d.headers, d.body)
+            draft = null
+            tab = 1
+            toast("Règ la anrejistre")
+        }
+        render()
+    }
+
+    private fun test(d: Draft) {
+        if (!d.url.trim().startsWith("https://") || !Webhook.validHeaders(d.headers) || !Webhook.validBody(d.body)) {
+            toast("Verifye URL, Headers ak Body yo anvan"); return
+        }
+        val url = d.url.trim()
+        val headers = d.headers
+        val payload = Webhook.render(d.body, "TEST", "Mesaj tès KC SMS TRANSFERT", System.currentTimeMillis())
+        toast("Tès la ap pati…")
+        thread {
+            val (ok, info) = Webhook.post(url, headers, payload, "test-${System.currentTimeMillis()}")
+            runOnUiThread { toast(if (ok) "Webhook la mache ($info)" else "Tès la echwe ($info)") }
+        }
+    }
+
+    private fun steps(current: Int): View {
+        val r = row().apply { gravity = Gravity.TOP }
+        listOf("Non", "Endpoint", "Filtè").forEachIndexed { i, label ->
+            val reached = current >= i + 1
+            val c = column().apply { gravity = Gravity.CENTER_HORIZONTAL }
+            c.put(text(if (current > i + 1) "✓" else "${i + 1}", 15f, if (reached) Color.WHITE else muted, true).apply {
+                gravity = Gravity.CENTER; background = shape(if (reached) green else Color.parseColor("#E3EAE6"), 18)
+            }, dp(36), dp(36))
+            c.put(text(label, 12f, if (reached) green else muted, current == i + 1), -2, top = 4)
+            r.put(c, 0, -2, 1f)
+        }
+        return r
+    }
+
+    private fun stepName(body: LinearLayout, d: Draft) {
+        val c = card()
+        c.put(text("Non règ la", 18f, ink, true))
+        c.put(text("Pou w ka rekonèt li pita.", 13f, muted), top = 4)
+        c.put(input(d.name, "Egzanp: Natcash") { d.name = it }, top = 12)
+        body.put(c, top = 16)
+    }
+
+    private fun stepEndpoint(body: LinearLayout, d: Draft) {
+        val c = card()
+        c.put(text("Destinasyon", 17f, ink, true))
+        c.put(text("Kole URL webhook ou a", 12f, muted), top = 4)
+        c.put(input(d.url, "https://…", code = true) { d.url = it }, top = 8)
+        c.put(text("Headers (JSON)", 15f, ink, true), top = 18)
+        c.put(text("Egzanp: \"x-webhook-secret\": \"KLE-OU-A\"", 12f, muted), top = 4)
+        c.put(input(d.headers, "{}", code = true, multi = true) { d.headers = it }, top = 8)
+        c.put(text("Body (JSON)", 15f, ink, true), top = 18)
+        c.put(text("{{sender}}  {{message}}  {{timestamp}}", 12f, green), top = 4)
+        c.put(input(d.body, "{}", code = true, multi = true) { d.body = it }, top = 8)
+        c.put(pill("Teste webhook la", false) { test(d) }, top = 14)
+        body.put(c, top = 16)
+    }
+
+    private fun stepSenders(body: LinearLayout, d: Draft) {
+        val c = card()
+        c.put(text("Ekspeditè yo", 18f, ink, true))
+        c.put(text("Chwazi omwen youn.", 13f, muted), top = 4)
+        c.put(pill("+  Louvri lis la", true) { openList(d) }, top = 12)
+        d.senders.toList().forEach { sender ->
+            val r = row().apply { background = shape(page, 12); setPadding(dp(14), dp(12), dp(14), dp(12)) }
+            r.put(text(sender, 15f), 0, -2, 1f)
+            r.put(text("Retire", 13f, red, true).apply {
+                setPadding(dp(12), dp(4), 0, dp(4))
+                setOnClickListener { d.senders.remove(sender); render() }
+            }, -2)
+            c.put(r, top = 8)
+        }
+        body.put(c, top = 16)
+    }
+
+    private fun openList(d: Draft) {
+        val missing = listOf(Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS).filterNot { granted(it) }
+        d.picking = true
+        render()
+        if (missing.isNotEmpty()) requestPermissions(missing.toTypedArray(), 2)
+    }
+
+    private fun senderList(body: LinearLayout, d: Draft) {
+        val choices = ArrayList<Choice>()
+        if (granted(Manifest.permission.READ_SMS)) choices.addAll(Senders.fromInbox(this))
+        if (granted(Manifest.permission.READ_CONTACTS)) choices.addAll(Senders.fromContacts(this))
+        val all = choices.distinctBy { it.value }
+
+        body.put(text("Chwazi ekspeditè yo", 19f, ink, true))
+        val results = column()
+        fun show(query: String) {
+            results.removeAllViews()
+            val found = all.filter { it.label.contains(query, true) }
+            found.take(100).forEach { choice ->
+                val r = row().apply { setPadding(0, dp(8), 0, dp(8)) }
+                val label = choice.label.substringBefore("\n")
+                r.put(avatar(label), dp(42), dp(42))
+                r.put(text(choice.label, 15f, ink, true), 0, -2, 1f, start = 12)
+                val box = CheckBox(this).apply {
+                    isChecked = choice.value in d.senders
+                    isClickable = false
+                    buttonTintList = ColorStateList.valueOf(green)
+                }
+                r.put(box, -2)
+                r.setOnClickListener {
+                    box.isChecked = !box.isChecked
+                    if (box.isChecked) d.senders.add(choice.value) else d.senders.remove(choice.value)
+                }
+                results.put(r)
+            }
+            if (found.isEmpty()) results.put(text("Pa gen rezilta.", color = muted), top = 8)
+            if (found.size > 100) results.put(text("Chèche pou w wè rès la.", color = muted), top = 8)
+        }
+        body.put(input("", "Chèche non oswa nimewo") { show(it) }, top = 12)
+        body.put(results, top = 8)
+        show("")
+
+        var typed = ""
+        body.put(input("", "Oswa tape yon non / nimewo") { typed = it }, top = 16)
+        body.put(pill("Ajoute li", false) {
+            if (typed.isNotBlank()) { d.senders.add(typed.trim()); d.picking = false; render() }
+        }, top = 8)
+    }
+
+    private fun wizard(d: Draft) {
+        val root = column().apply { setBackgroundColor(page) }
+        val header = row().apply { setBackgroundColor(green); setPadding(dp(20), dp(18), dp(20), dp(18)) }
+        val titles = column()
+        titles.put(text("KC SMS TRANSFERT", 18f, Color.WHITE, true))
+        titles.put(text("Nouvo règ", 13f, Color.parseColor("#CDE9DA")))
+        header.put(titles, 0, -2, 1f)
+        header.put(text("Anile", 14f, Color.WHITE, true).apply {
+            setPadding(dp(12), dp(8), 0, dp(8))
+            setOnClickListener { draft = null; render() }
+        }, -2)
+        root.put(header)
+
+        val body = column().apply { setPadding(dp(16), dp(16), dp(16), dp(16)) }
+        if (d.picking) senderList(body, d) else {
+            body.put(steps(d.step))
+            when (d.step) { 1 -> stepName(body, d); 2 -> stepEndpoint(body, d); else -> stepSenders(body, d) }
+        }
+        root.put(ScrollView(this).apply { addView(body) }, -1, 0, 1f)
+
+        val bottom = column().apply { setPadding(dp(16), dp(8), dp(16), dp(8)) }
+        val buttons = row()
+        if (d.picking) {
+            buttons.put(pill("Konfime", true) { d.picking = false; render() }, 0, -2, 1f)
+        } else {
+            if (d.step > 1) buttons.put(pill("Retounen", false) { back() }, 0, -2, 1f)
+            buttons.put(pill(if (d.step < 3) "Kontinye" else "Anrejistre", true) { next(d) }, 0, -2, 1.5f,
+                start = if (d.step > 1) 10 else 0)
+        }
+        bottom.put(buttons)
+        bottom.put(text("Tout dwa rezève · Powered by KC Global Studio", 11f, muted).apply { gravity = Gravity.CENTER }, top = 8)
+        root.put(bottom)
+
+        fit(root, header, bottom, 8)
+        setContentView(root)
+    }
+
+    /** Keeps the header and bottom bar clear of the system bars and the keyboard. */
+    private fun fit(root: View, header: View, footerBar: View, base: Int) {
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val top: Int
+            val bottom: Int
+            if (Build.VERSION.SDK_INT >= 30) {
+                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.ime())
+                top = i.top; bottom = i.bottom
+            } else {
+                @Suppress("DEPRECATION")
+                top = insets.systemWindowInsetTop
+                @Suppress("DEPRECATION")
+                bottom = insets.systemWindowInsetBottom
+            }
+            header.setPadding(dp(20), dp(18) + top, dp(20), dp(18))
+            footerBar.setPadding(footerBar.paddingLeft, dp(8), footerBar.paddingRight, dp(base) + bottom)
+            insets
+        }
+        root.requestApplyInsets()
     }
 
     private fun askAll() {
