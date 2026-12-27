@@ -16,6 +16,9 @@ import android.widget.*
 import android.content.res.ColorStateList
 import android.net.ConnectivityManager
 import android.net.Uri
+import android.os.PowerManager
+import android.text.Editable
+import android.text.TextWatcher
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
@@ -62,7 +65,7 @@ class MainActivity : Activity() {
     private val pale = Color.parseColor("#E6F4EC")
     private val amber = Color.parseColor("#9A6200")
     private val red = Color.parseColor("#C0392B")
-    private var tab = 0
+    private var tab = -1
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
@@ -192,20 +195,31 @@ class MainActivity : Activity() {
     }
 
     private fun settingsTab(body: LinearLayout) {
-        val sms = checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
-        val notif = getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+        val power = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        val items = mutableListOf(
+            "Resevwa SMS" to granted(Manifest.permission.RECEIVE_SMS),
+            "Li SMS (lis ekspeditè)" to granted(Manifest.permission.READ_SMS),
+            "Kontak (chwazi ekspeditè)" to granted(Manifest.permission.READ_CONTACTS),
+            "Notifikasyon" to getSystemService(NotificationManager::class.java).areNotificationsEnabled(),
+            "Travay an background" to power
+        )
         val c = card()
-        c.put(text("Pèmisyon SMS: ${if (sms) "Wi" else "Non"}", 15f))
-        c.put(text("Notifikasyon: ${if (notif) "Wi" else "Non"}", 15f), top = 8)
-        c.put(text("Kòd OTP yo: bloke (filtè a pa pafè)", 15f), top = 8)
-        c.put(text("Vèsyon 1.0", 13f, muted), top = 8)
+        c.put(text("Otorizasyon", 16f, ink, true))
+        items.forEach { (name, ok) -> c.put(text((if (ok) "✓  " else "✗  ") + name, 15f, if (ok) green else red), top = 8) }
+        c.put(text("Kontak ak SMS ou yo rete sou telefòn nan. Sèlman mesaj ki koresponn ak règ ou yo pati.", 13f, muted), top = 12)
         body.put(c)
+        body.put(pill("Bay tout otorizasyon", true) { askAll() }, top = 12)
+        if (!power) body.put(pill("Pèmèt travay an background", false) {
+            startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+        }, top = 8)
         body.put(pill("Louvri paramèt app la", false) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-        }, top = 12)
+        }, top = 8)
+        body.put(text("Vèsyon 1.1 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
     }
 
     private fun render() {
+        if (tab < 0) tab = if (needed().isEmpty()) 0 else 3
         window.statusBarColor = green
         if (Build.VERSION.SDK_INT >= 30) {
             window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS)
@@ -270,13 +284,16 @@ class MainActivity : Activity() {
     }
 
     override fun onRequestPermissionsResult(code: Int, p: Array<out String>, r: IntArray) {
-        if (needed().isNotEmpty()) toast("Pèmisyon yo refize. Gade Paramèt > Aplikasyon > KC SMS TRANSFERT.")
+        if (r.any { it != PackageManager.PERMISSION_GRANTED }) toast("Gen otorizasyon ki refize. Louvri paramèt app la.")
+        if (unlocked && code == 1) render()
     }
 
     private fun addRule() {
         val form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(40, 0, 40, 0) }
         fun field(h: String) = EditText(this).apply { hint = h; setSingleLine(); form.addView(this) }
-        val sender = field("Ekspeditè (egzakteman jan l parèt)")
+        form.addView(pill("Chwazi ekspeditè a", false) { chooseSource() })
+        val sender = field("Ekspeditè (chwazi oswa tape)")
+        senderField = sender
         val keyword = field("Mo kle (si w vle)")
         val url = field("Webhook (https://...)")
         val secret = field("Kle sekrè (si w vle)")
@@ -289,6 +306,54 @@ class MainActivity : Activity() {
             if (s.isEmpty() || !u.startsWith("https://") || k.any { it.code !in 32..126 }) toast("Mete ekspeditè a, yon URL https, ak yon kle san aksan")
             else { db.addRule(s, keyword.text.toString().trim(), u, k); d.dismiss(); render() }
         }
+    }
+
+    private var senderField: EditText? = null
+
+    private fun granted(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+
+    private fun chooseSource() {
+        AlertDialog.Builder(this).setTitle("Chwazi nan")
+            .setItems(arrayOf("Moun ki voye m SMS", "Kontak mwen yo")) { _, i ->
+                val permission = if (i == 0) Manifest.permission.READ_SMS else Manifest.permission.READ_CONTACTS
+                if (!granted(permission)) {
+                    requestPermissions(arrayOf(permission), 2)
+                    toast("Bay otorizasyon an, epi peze bouton an ankò")
+                } else pick(if (i == 0) Senders.fromInbox(this) else Senders.fromContacts(this))
+            }.show()
+    }
+
+    private fun pick(all: List<Choice>) {
+        if (all.isEmpty()) { toast("Pa gen anyen pou chwazi"); return }
+        var shown = all
+        val box = column().apply { setPadding(dp(20), 0, dp(20), 0) }
+        val search = EditText(this).apply { hint = "Chèche"; setSingleLine() }
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, ArrayList(all.map { it.label }))
+        val list = ListView(this).apply { this.adapter = adapter }
+        box.put(search)
+        box.put(list, -1, dp(360))
+        val dialog = AlertDialog.Builder(this).setTitle("Ekspeditè").setView(box).setNegativeButton("Anile", null).show()
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                shown = all.filter { it.label.contains(s.toString(), true) }
+                adapter.clear()
+                adapter.addAll(shown.map { it.label })
+            }
+        })
+        list.setOnItemClickListener { _, _, position, _ ->
+            senderField?.setText(shown[position].value)
+            dialog.dismiss()
+        }
+    }
+
+    private fun askAll() {
+        val wanted = mutableListOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS)
+        if (Build.VERSION.SDK_INT >= 33) wanted.add(Manifest.permission.POST_NOTIFICATIONS)
+        val missing = wanted.filterNot { granted(it) }
+        if (missing.isEmpty()) toast("Tout otorizasyon yo deja bay")
+        else requestPermissions(missing.toTypedArray(), 1)
     }
 
     private fun toast(t: String) = Toast.makeText(this, t, Toast.LENGTH_LONG).show()

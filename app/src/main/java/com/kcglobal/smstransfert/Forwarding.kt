@@ -36,7 +36,7 @@ class SmsReceiver : BroadcastReceiver() {
         val at = parts[0].timestampMillis
         val db = Db.get(c)
         db.rules().filter {
-            it.enabled && it.sender.equals(sender, true) && (it.keyword.isEmpty() || body.contains(it.keyword, true))
+            it.enabled && Senders.same(it.sender, sender) && (it.keyword.isEmpty() || body.contains(it.keyword, true))
         }.forEach { r ->
             val uid = MessageDigest.getInstance("SHA-256").digest("$sender|$at|$body".toByteArray())
                 .joinToString("") { "%02x".format(it) }
