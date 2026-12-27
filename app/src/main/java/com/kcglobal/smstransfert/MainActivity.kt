@@ -13,6 +13,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.widget.*
+import android.text.TextUtils
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
@@ -195,31 +196,46 @@ class MainActivity : Activity() {
         body.put(entries(db.history(5)), top = 8)
     }
 
+    private fun edit(r: Rule) {
+        draft = Draft().apply {
+            id = r.id; name = r.name; url = r.url; headers = r.headers; body = r.body; senders.addAll(r.senders)
+        }
+        render()
+    }
+
+    private fun icon(symbol: String, color: Int, description: String, f: () -> Unit) = text(symbol, 20f, color).apply {
+        gravity = Gravity.CENTER; contentDescription = description
+        setOnClickListener { f() }
+    }
+
     private fun rulesTab(body: LinearLayout) {
         val rules = db.rules()
-        if (rules.isEmpty()) body.put(text("Ou poko gen règ. Ajoute premye a.", color = muted))
+        body.put(text("Transfè SMS", 24f, ink, true))
+        body.put(text("${rules.size} konfigirasyon", 13f, muted), top = 2)
+        if (rules.isEmpty()) body.put(text("Peze + pou ajoute premye règ la.", color = muted), top = 20)
         rules.forEach { r ->
             val c = card()
-            val top = row()
-            top.put(avatar(r.name), dp(42), dp(42))
+            val line = row()
+            line.put(toggle(r.enabled) { db.setEnabled(r, it); if (it) Prefs.setSince(this, System.currentTimeMillis()); render() }, -2)
             val names = column()
-            names.put(text(r.name, 16f, ink, true))
-            names.put(text(r.senders.joinToString(", "), 12f, muted))
-            top.put(names, 0, -2, 1f, start = 12)
-            top.put(toggle(r.enabled) { db.setEnabled(r, it); if (it) Prefs.setSince(this, System.currentTimeMillis()); render() }, -2)
-            c.put(top)
-            c.put(text("Webhook: ${r.url}", 12f, ink).apply { background = shape(page, 10); setPadding(dp(12), dp(10), dp(12), dp(10)) }, top = 10)
-            c.put(text("Efase", 13f, red, true).apply {
-                setPadding(0, dp(12), dp(24), 0)
-                setOnClickListener {
-                    AlertDialog.Builder(this@MainActivity).setMessage("Efase règ ${r.name} a?")
-                        .setPositiveButton("Efase") { _, _ -> db.deleteRule(r); render() }
-                        .setNegativeButton("Anile", null).show()
-                }
-            }, -2)
-            body.addView(c, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+            val title = row()
+            title.put(text(r.name, 16f, ink, true).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(110) }, -2)
+            val badge = if (r.senders.size == 1) "1 EKSPEDITÈ" else "${r.senders.size} EKSPEDITÈ"
+            title.put(text(badge, 9f, green, true).apply { background = shape(pale, 6); setPadding(dp(6), dp(3), dp(6), dp(3)) }, -2, start = 6)
+            names.put(title)
+            names.put(text(r.url, 12f, muted).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }, top = 4)
+            line.put(names, 0, -2, 1f, start = 8)
+            line.put(icon("✎", muted, "Modifye") { edit(r) }, dp(40), dp(44))
+            line.put(icon("🗑", red, "Efase") {
+                AlertDialog.Builder(this).setMessage("Efase règ ${r.name} a?")
+                    .setPositiveButton("Efase") { _, _ -> db.deleteRule(r); render() }
+                    .setNegativeButton("Anile", null).show()
+            }, dp(40), dp(44))
+            c.put(line)
+            body.put(c, top = 14)
         }
-        body.put(pill("+  Nouvo règ", true) { draft = Draft(); render() }, top = 8)
+        // Room so the round button never hides the last rule.
+        body.put(View(this), h = dp(72))
     }
 
     private fun historyTab(body: LinearLayout) {
@@ -273,7 +289,17 @@ class MainActivity : Activity() {
         val body = column().apply { setPadding(dp(16), dp(16), dp(16), dp(16)) }
         when (tab) { 0 -> home(body); 1 -> rulesTab(body); 2 -> historyTab(body); else -> settingsTab(body) }
         body.put(footer())
-        root.put(ScrollView(this).apply { addView(body) }, -1, 0, 1f)
+        val content = FrameLayout(this)
+        content.addView(ScrollView(this).apply { addView(body) })
+        if (tab == 1) {
+            val add = text("+", 30f, Color.WHITE).apply {
+                gravity = Gravity.CENTER; background = shape(green, 30); elevation = dp(6).toFloat()
+                contentDescription = "Nouvo règ"
+                setOnClickListener { draft = Draft(); render() }
+            }
+            content.addView(add, FrameLayout.LayoutParams(dp(60), dp(60), Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, dp(18), dp(18)) })
+        }
+        root.put(content, -1, 0, 1f)
 
         val nav = row().apply { setBackgroundColor(Color.WHITE); setPadding(0, dp(8), 0, dp(8)) }
         listOf("⌂" to "Akèy", "☰" to "Règ", "◷" to "Istorik", "⚙" to "Paramèt").forEachIndexed { i, (icon, label) ->
@@ -318,6 +344,7 @@ class MainActivity : Activity() {
     }
 
     private class Draft {
+        var id = 0L
         var step = 1
         var picking = false
         var name = ""
@@ -373,8 +400,13 @@ class MainActivity : Activity() {
         }
         if (error != null) { toast(error); return }
         if (d.step < 3) d.step++ else {
-            db.addRule(d.name.trim(), d.senders, d.url.trim(), d.headers, d.body)
-            Prefs.setSince(this, System.currentTimeMillis())
+            if (d.id == 0L) {
+                db.addRule(d.name.trim(), d.senders, d.url.trim(), d.headers, d.body)
+                Prefs.setSince(this, System.currentTimeMillis())
+            } else {
+                db.updateRule(d.id, d.name.trim(), d.senders, d.url.trim(), d.headers, d.body)
+                SendJob.schedule(this)
+            }
             draft = null
             tab = 1
             toast("Règ la anrejistre")
@@ -504,7 +536,7 @@ class MainActivity : Activity() {
         val header = row().apply { setBackgroundColor(green); setPadding(dp(20), dp(18), dp(20), dp(18)) }
         val titles = column()
         titles.put(text("KC SMS TRANSFERT", 18f, Color.WHITE, true))
-        titles.put(text("Nouvo règ", 13f, Color.parseColor("#CDE9DA")))
+        titles.put(text(if (d.id == 0L) "Nouvo règ" else "Modifye règ", 13f, Color.parseColor("#CDE9DA")))
         header.put(titles, 0, -2, 1f)
         header.put(text("Anile", 14f, Color.WHITE, true).apply {
             setPadding(dp(12), dp(8), 0, dp(8))

@@ -41,6 +41,16 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
         })
     }
 
+    fun updateRule(id: Long, name: String, senders: Collection<String>, url: String, headers: String, body: String) {
+        writableDatabase.update("rules", ContentValues().apply {
+            put("name", name); put("senders", senders.joinToString("\n")); put("url", url)
+            put("headers", headers); put("body", body)
+        }, "id=?", arrayOf(id.toString()))
+        // Messages still waiting go to the corrected address.
+        writableDatabase.update("queue", ContentValues().apply { put("url", url); put("headers", headers) },
+            "status!='OK' AND rule=?", arrayOf(id.toString()))
+    }
+
     /** Removing or turning off a rule also cancels what it had not yet sent. */
     private fun cancel(rule: Long) {
         writableDatabase.delete("queue", "status!='OK' AND rule=?", arrayOf(rule.toString()))
