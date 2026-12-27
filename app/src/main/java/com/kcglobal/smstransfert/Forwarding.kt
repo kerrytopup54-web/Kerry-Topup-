@@ -52,7 +52,7 @@ object Inbox {
         val key = hash("$sender|$body")
         db.rules().filter { r -> r.enabled && r.senders.any { Senders.same(it, sender) } }.forEach { r ->
             if (catchingUp && db.seen(key, r.id, receivedAt)) return@forEach
-            db.enqueue("$key-$sentAt-${r.id}", sender, r, Webhook.render(r.body, sender, body, sentAt), receivedAt)
+            db.enqueue("$key-$sentAt-${r.id}", sender, r, body, Webhook.render(r.body, sender, body, sentAt), receivedAt)
         }
     }
 

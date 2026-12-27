@@ -7,10 +7,10 @@ import android.database.sqlite.SQLiteOpenHelper
 
 data class Rule(val id: Long, val name: String, val senders: List<String>, val url: String,
                 val headers: String, val body: String, val enabled: Boolean)
-data class Entry(val sender: String, val status: String, val info: String, val at: Long)
+data class Entry(val id: Long, val sender: String, val status: String, val info: String, val at: Long, val message: String)
 data class Item(val id: Long, val uid: String, val url: String, val headers: String, val payload: String, val tries: Int)
 
-class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null, 1) {
+class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null, 2) {
     companion object {
         @Volatile private var instance: Db? = null
         fun get(c: Context) = instance ?: synchronized(this) {
@@ -22,10 +22,12 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
         db.execSQL("CREATE TABLE rules(id INTEGER PRIMARY KEY, name TEXT, senders TEXT, url TEXT, headers TEXT, " +
             "body TEXT, enabled INTEGER DEFAULT 1)")
         db.execSQL("CREATE TABLE queue(id INTEGER PRIMARY KEY, uid TEXT UNIQUE, rule INTEGER, sender TEXT, url TEXT, " +
-            "headers TEXT, payload TEXT, status TEXT, tries INTEGER DEFAULT 0, info TEXT DEFAULT '', at INTEGER)")
+            "headers TEXT, payload TEXT, status TEXT, tries INTEGER DEFAULT 0, info TEXT DEFAULT '', at INTEGER, message TEXT DEFAULT '')")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, o: Int, n: Int) {}
+    override fun onUpgrade(db: SQLiteDatabase, o: Int, n: Int) {
+        if (o < 2) db.execSQL("ALTER TABLE queue ADD COLUMN message TEXT DEFAULT ''")
+    }
 
     fun rules(): List<Rule> = readableDatabase.rawQuery("SELECT id,name,senders,url,headers,body,enabled FROM rules", null).use {
         buildList {
@@ -70,10 +72,10 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
         "SELECT 1 FROM queue WHERE rule=$rule AND uid LIKE ? AND ABS(at-$at)<600000 LIMIT 1", arrayOf("$key-%")
     ).use { it.moveToFirst() }
 
-    fun enqueue(uid: String, sender: String, r: Rule, payload: String, at: Long) {
+    fun enqueue(uid: String, sender: String, r: Rule, message: String, payload: String, at: Long) {
         writableDatabase.insertWithOnConflict("queue", null, ContentValues().apply {
             put("uid", uid); put("rule", r.id); put("sender", sender); put("url", r.url); put("headers", r.headers)
-            put("payload", payload); put("status", "PENDING"); put("at", at)
+            put("message", message); put("payload", payload); put("status", "PENDING"); put("at", at)
         }, SQLiteDatabase.CONFLICT_IGNORE)
     }
 
@@ -98,8 +100,12 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
     }
 
     fun history(limit: Int): List<Entry> = readableDatabase.rawQuery(
-        "SELECT sender,status,info,at FROM queue ORDER BY id DESC LIMIT $limit", null
-    ).use { buildList { while (it.moveToNext()) add(Entry(it.getString(0), it.getString(1), it.getString(2), it.getLong(3))) } }
+        "SELECT id,sender,status,info,at,message FROM queue ORDER BY id DESC LIMIT $limit", null
+    ).use {
+        buildList {
+            while (it.moveToNext()) add(Entry(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getLong(4), it.getString(5) ?: ""))
+        }
+    }
 
     fun count(status: String, since: Long = 0): Int = readableDatabase.rawQuery(
         "SELECT COUNT(*) FROM queue WHERE status=? AND at>=$since", arrayOf(status)

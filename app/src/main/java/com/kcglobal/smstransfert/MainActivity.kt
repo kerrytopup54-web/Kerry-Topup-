@@ -125,30 +125,54 @@ class MainActivity : Activity() {
             c.put(text("SMS ki transfere yo ap parèt la an tan reyèl.", 13f, muted).apply { gravity = Gravity.CENTER }, top = 6)
         }
         val format = SimpleDateFormat("dd/MM · HH:mm", Locale.US)
+        val full = SimpleDateFormat("dd/MM HH:mm:ss", Locale.US)
         list.forEach { e ->
             val r = row().apply { setPadding(0, dp(8), 0, dp(8)) }
             r.put(avatar(e.sender), dp(42), dp(42))
             val names = column()
             names.put(text(e.sender, 15f, ink, true))
-            names.put(text(format.format(e.at) + if (e.status == "OK") "" else "  " + e.info, 12f, muted))
+            names.put(text(format.format(e.at), 12f, muted))
             r.put(names, 0, -2, 1f, start = 12)
             val (label, color, back) = when (e.status) {
-                "OK" -> Triple("Voye", green, pale)
-                "PENDING" -> Triple("An atant", amber, Color.parseColor("#FFF1D6"))
-                else -> Triple("Echwe", red, Color.parseColor("#FBE5E2"))
+                "OK" -> Triple("SIKSÈ", green, pale)
+                "PENDING" -> Triple("AN ATANT", amber, Color.parseColor("#FFF1D6"))
+                else -> Triple("ECHÈK", red, Color.parseColor("#FBE5E2"))
             }
-            r.put(text(label, 12f, color, true).apply { background = shape(back, 14); setPadding(dp(12), dp(6), dp(12), dp(6)) }, -2)
+            r.put(text(label, 11f, color, true).apply { background = shape(back, 8); setPadding(dp(10), dp(6), dp(10), dp(6)) }, -2)
             c.put(r)
+
+            val detail = column().apply { visibility = if (e.id in opened) View.VISIBLE else View.GONE }
+            detail.put(text(e.message.ifEmpty { "Tèks mesaj la pa disponib." }, 14f, ink).apply {
+                background = shape(page, 10); setPadding(dp(14), dp(12), dp(14), dp(12)); setTextIsSelectable(true)
+            })
+            val foot = row()
+            foot.put(text(full.format(e.at), 12f, muted), 0, -2, 1f)
+            foot.put(text(e.info, 12f, muted), -2)
+            detail.put(foot, top = 6)
+            c.put(detail)
+            r.setOnClickListener {
+                if (opened.remove(e.id)) detail.visibility = View.GONE
+                else { opened.add(e.id); detail.visibility = View.VISIBLE }
+            }
         }
         return c
     }
+
+    private fun footer() = text("© 2026 · Tout dwa rezève\nPowered by KC Global Studio", 12f, muted).apply {
+        gravity = Gravity.CENTER; setPadding(0, dp(24), 0, dp(8))
+    }
+
+    private val opened = HashSet<Long>()
+    private var pageSize = 10
+    private var scroller: ScrollView? = null
+    private var scrollerTab = -1
 
     // Redraws the dashboard or history only when something in it has changed.
     private val handler = Handler(Looper.getMainLooper())
     private var shownHistory = ""
     private val watch = object : Runnable {
         override fun run() {
-            if (unlocked && draft == null && (tab == 0 || tab == 2) && db.history(50).toString() != shownHistory) render()
+            if (unlocked && draft == null && (tab == 0 || tab == 2) && db.history(pageSize).toString() != shownHistory) render()
             handler.postDelayed(this, 2000)
         }
     }
@@ -239,7 +263,10 @@ class MainActivity : Activity() {
     }
 
     private fun historyTab(body: LinearLayout) {
-        body.put(entries(db.history(50)))
+        // One extra row tells whether there is more to show.
+        val list = db.history(pageSize + 1)
+        body.put(entries(list.take(pageSize)))
+        if (list.size > pageSize) body.put(pill("Wè plis", true) { pageSize += 10; render() }, top = 12)
         body.put(pill("Reeseye sa ki echwe yo", false) { db.retryFailed(); SendJob.schedule(this); render() }, top = 12)
         body.put(pill("Rafrechi", false) { render() }, top = 8)
     }
@@ -265,7 +292,7 @@ class MainActivity : Activity() {
         body.put(pill("Louvri paramèt app la", false) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }, top = 8)
-        body.put(text("Vèsyon 1.3 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
+        body.put(text("Vèsyon 1.4 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
     }
 
     private fun render() {
@@ -275,7 +302,7 @@ class MainActivity : Activity() {
             window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS)
         }
         draft?.let { wizard(it); return }
-        shownHistory = db.history(50).toString()
+        shownHistory = db.history(pageSize).toString()
         val root = column().apply { setBackgroundColor(page) }
 
         val header = row().apply { setBackgroundColor(green); setPadding(dp(20), dp(18), dp(20), dp(18)) }
@@ -290,7 +317,12 @@ class MainActivity : Activity() {
         when (tab) { 0 -> home(body); 1 -> rulesTab(body); 2 -> historyTab(body); else -> settingsTab(body) }
         body.put(footer())
         val content = FrameLayout(this)
-        content.addView(ScrollView(this).apply { addView(body) })
+        val y = if (scrollerTab == tab) scroller?.scrollY ?: 0 else 0
+        val scroll = ScrollView(this).apply { addView(body) }
+        scroller = scroll
+        scrollerTab = tab
+        scroll.post { scroll.scrollTo(0, y) }
+        content.addView(scroll)
         if (tab == 1) {
             val add = text("+", 30f, Color.WHITE).apply {
                 gravity = Gravity.CENTER; background = shape(green, 30); elevation = dp(6).toFloat()
