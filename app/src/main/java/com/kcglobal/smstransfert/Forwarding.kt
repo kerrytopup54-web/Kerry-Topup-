@@ -157,8 +157,11 @@ class ActiveService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, "active")
             .setSmallIcon(R.drawable.ic_app)
-            .setContentTitle("KC SMS TRANSFERT aktif")
-            .setContentText("Kèk SMS ap transfere soti sou telefòn sa a. Peze pou wè.")
+            .setContentTitle("KC SMS TRANSFERT")
+            .setContentText("Sèvis transfè SMS aktif")
+            .setStyle(Notification.BigTextStyle().bigText("Sèvis transfè SMS aktif\n\n" +
+                "Sistèm nan ap fonksyone nòmalman. SMS ki koresponn ak règ ou yo ap transfere otomatikman.\n" +
+                "Peze pou ouvri aplikasyon an."))
             .setContentIntent(open)
             .setOngoing(true)
             .build()
