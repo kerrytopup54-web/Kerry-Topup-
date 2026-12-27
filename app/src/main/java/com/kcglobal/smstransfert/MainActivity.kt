@@ -7,6 +7,9 @@ import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.widget.*
@@ -42,15 +45,35 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
     }.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
 
+    private val green = Color.parseColor("#0A8F4F")
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    private fun shape(fill: Int, line: Int = fill) = GradientDrawable().apply {
+        setColor(fill); setStroke(dp(1), line); cornerRadius = dp(12).toFloat()
+    }
+
     private fun render() {
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(40, 80, 40, 80) }
-        fun label(t: String, size: Float = 15f) = box.addView(TextView(this).apply { text = t; textSize = size; setPadding(0, 16, 0, 8) })
-        fun button(t: String, f: () -> Unit) = box.addView(Button(this).apply { text = t; setOnClickListener { f() } })
+        window.statusBarColor = green
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(16), dp(16), dp(32)) }
+        fun label(t: String, size: Float = 15f) = box.addView(TextView(this).apply {
+            text = t; textSize = size; setPadding(0, dp(10), 0, dp(6))
+            setTextColor(if (size >= 18f) green else Color.parseColor("#1F2A24"))
+        })
+        fun button(t: String, filled: Boolean = false, f: () -> Unit) = box.addView(Button(this).apply {
+            text = t; isAllCaps = false; stateListAnimator = null
+            background = shape(if (filled) green else Color.WHITE, green)
+            setTextColor(if (filled) Color.WHITE else green)
+            setOnClickListener { f() }
+        }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(6); bottomMargin = dp(6) })
 
         val active = Prefs.active(this)
-        label("KC SMS TRANSFERT", 24f)
+        box.addView(TextView(this).apply {
+            text = "KC SMS TRANSFERT"; textSize = 22f; setTypeface(typeface, Typeface.BOLD)
+            setTextColor(Color.WHITE); background = shape(green); setPadding(dp(18), dp(22), dp(18), dp(22))
+        })
         label(if (active) "Transfè a AKTIF" else "Transfè a FÈMEN", 18f)
-        button(if (active) "Fèmen transfè a" else "Aktive transfè a") { if (active) stop() else start() }
+        button(if (active) "Fèmen transfè a" else "Aktive transfè a", true) { if (active) stop() else start() }
 
         label("Règ yo", 20f)
         db.rules().forEach { r ->
@@ -65,7 +88,7 @@ class MainActivity : Activity() {
         button("Reeseye sa ki echwe yo") { db.retryFailed(); SendJob.schedule(this); render() }
         button("Rafrechi") { render() }
 
-        setContentView(ScrollView(this).apply { addView(box) })
+        setContentView(ScrollView(this).apply { setBackgroundColor(Color.WHITE); addView(box) })
     }
 
     private fun start() {
