@@ -158,10 +158,6 @@ class MainActivity : Activity() {
         return c
     }
 
-    private fun footer() = text("© 2026 · Tout dwa rezève\nPowered by KC Global Studio", 12f, muted).apply {
-        gravity = Gravity.CENTER; setPadding(0, dp(24), 0, dp(8))
-    }
-
     private val opened = HashSet<Long>()
     private var pageSize = 10
     private var scroller: ScrollView? = null
