@@ -13,6 +13,8 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.widget.*
+import android.os.Handler
+import android.os.Looper
 import android.text.InputType
 import android.view.WindowInsets
 import kotlin.concurrent.thread
@@ -36,6 +38,8 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        handler.removeCallbacks(watch)
+        handler.postDelayed(watch, 2000)
         if (unlocked) { render(); return }
         val km = getSystemService(KeyguardManager::class.java)
         if (!km.isDeviceSecure) {
@@ -107,7 +111,13 @@ class MainActivity : Activity() {
 
     private fun entries(list: List<Entry>): View {
         val c = card()
-        if (list.isEmpty()) c.put(text("Poko gen aktivite.", color = muted))
+        if (list.isEmpty()) {
+            c.gravity = Gravity.CENTER_HORIZONTAL
+            c.setPadding(dp(16), dp(36), dp(16), dp(36))
+            c.put(text("📭", 48f), -2)
+            c.put(text("Poko gen transfè", 17f, ink, true), -2, top = 12)
+            c.put(text("SMS ki transfere yo ap parèt la an tan reyèl.", 13f, muted).apply { gravity = Gravity.CENTER }, top = 6)
+        }
         val format = SimpleDateFormat("dd/MM · HH:mm", Locale.US)
         list.forEach { e ->
             val r = row().apply { setPadding(0, dp(8), 0, dp(8)) }
@@ -125,6 +135,21 @@ class MainActivity : Activity() {
             c.put(r)
         }
         return c
+    }
+
+    // Redraws the dashboard or history only when something in it has changed.
+    private val handler = Handler(Looper.getMainLooper())
+    private var shownHistory = ""
+    private val watch = object : Runnable {
+        override fun run() {
+            if (unlocked && draft == null && (tab == 0 || tab == 2) && db.history(50).toString() != shownHistory) render()
+            handler.postDelayed(this, 2000)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(watch)
     }
 
     private fun footer() = text("© 2026 · Tout dwa rezève\nPowered by KC Global Studio", 12f, muted).apply {
@@ -228,6 +253,7 @@ class MainActivity : Activity() {
             window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS)
         }
         draft?.let { wizard(it); return }
+        shownHistory = db.history(50).toString()
         val root = column().apply { setBackgroundColor(page) }
 
         val header = row().apply { setBackgroundColor(green); setPadding(dp(20), dp(18), dp(20), dp(18)) }
