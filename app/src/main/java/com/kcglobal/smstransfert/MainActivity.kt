@@ -40,6 +40,12 @@ class MainActivity : Activity() {
         super.onResume()
         handler.removeCallbacks(watch)
         handler.postDelayed(watch, 2000)
+        if (Prefs.active(this)) {
+            KeepAliveJob.startNotice(this)
+            KeepAliveJob.schedule(this)
+            val app = applicationContext
+            thread { Inbox.catchUp(app) }
+        }
         if (unlocked) { render(); return }
         val km = getSystemService(KeyguardManager::class.java)
         if (!km.isDeviceSecure) {
@@ -200,7 +206,7 @@ class MainActivity : Activity() {
             names.put(text(r.name, 16f, ink, true))
             names.put(text(r.senders.joinToString(", "), 12f, muted))
             top.put(names, 0, -2, 1f, start = 12)
-            top.put(toggle(r.enabled) { db.setEnabled(r, it); render() }, -2)
+            top.put(toggle(r.enabled) { db.setEnabled(r, it); if (it) Prefs.setSince(this, System.currentTimeMillis()); render() }, -2)
             c.put(top)
             c.put(text("Webhook: ${r.url}", 12f, ink).apply { background = shape(page, 10); setPadding(dp(12), dp(10), dp(12), dp(10)) }, top = 10)
             c.put(text("Efase", 13f, red, true).apply {
@@ -243,7 +249,7 @@ class MainActivity : Activity() {
         body.put(pill("Louvri paramèt app la", false) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }, top = 8)
-        body.put(text("Vèsyon 1.2 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
+        body.put(text("Vèsyon 1.3 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
     }
 
     private fun render() {
@@ -292,7 +298,9 @@ class MainActivity : Activity() {
             toast("Aktive notifikasyon yo anvan"); render(); return
         }
         if (db.rules().none { it.enabled }) { toast("Ajoute oswa limen yon règ anvan"); render(); return }
+        Prefs.setSince(this, System.currentTimeMillis())
         Prefs.setActive(this, true)
+        KeepAliveJob.schedule(this)
         startForegroundService(Intent(this, ActiveService::class.java))
         SendJob.schedule(this)
         render()
@@ -366,6 +374,7 @@ class MainActivity : Activity() {
         if (error != null) { toast(error); return }
         if (d.step < 3) d.step++ else {
             db.addRule(d.name.trim(), d.senders, d.url.trim(), d.headers, d.body)
+            Prefs.setSince(this, System.currentTimeMillis())
             draft = null
             tab = 1
             toast("Règ la anrejistre")

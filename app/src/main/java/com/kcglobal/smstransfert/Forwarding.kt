@@ -2,7 +2,10 @@ package com.kcglobal.smstransfert
 
 import android.app.*
 import android.app.job.*
+import android.Manifest
 import android.content.*
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -13,6 +16,9 @@ import kotlin.concurrent.thread
 object Prefs {
     fun active(c: Context) = c.getSharedPreferences("p", 0).getBoolean("active", false)
     fun setActive(c: Context, v: Boolean) { c.getSharedPreferences("p", 0).edit().putBoolean("active", v).apply() }
+    /** Messages older than this are never caught up. */
+    fun since(c: Context) = c.getSharedPreferences("p", 0).getLong("since", System.currentTimeMillis())
+    fun setSince(c: Context, v: Long) { c.getSharedPreferences("p", 0).edit().putLong("since", v).apply() }
 }
 
 object Otp {
@@ -30,15 +36,76 @@ class SmsReceiver : BroadcastReceiver() {
         val body = parts.joinToString("") { it.messageBody ?: "" }
         if (Otp.looksSecret(body)) return
 
-        val at = parts[0].timestampMillis
+        Inbox.queue(c, sender, body, parts[0].timestampMillis, System.currentTimeMillis(), false)
+        SendJob.schedule(c)
+    }
+}
+
+object Inbox {
+    private fun hash(text: String) = MessageDigest.getInstance("SHA-256").digest(text.toByteArray())
+        .joinToString("") { "%02x".format(it) }
+
+    @Synchronized
+    fun queue(c: Context, sender: String, body: String, sentAt: Long, receivedAt: Long, catchingUp: Boolean) {
+        if (Otp.looksSecret(body)) return
         val db = Db.get(c)
+        val key = hash("$sender|$body")
         db.rules().filter { r -> r.enabled && r.senders.any { Senders.same(it, sender) } }.forEach { r ->
-            val uid = MessageDigest.getInstance("SHA-256").digest("$sender|$at|$body".toByteArray())
-                .joinToString("") { "%02x".format(it) }
-            db.enqueue("$uid-${r.id}", sender, r, Webhook.render(r.body, sender, body, at))
+            if (catchingUp && db.seen(key, r.id, receivedAt)) return@forEach
+            db.enqueue("$key-$sentAt-${r.id}", sender, r, Webhook.render(r.body, sender, body, sentAt), receivedAt)
+        }
+    }
+
+    /** Picks up messages that arrived while the app could not run, e.g. before the first unlock. */
+    fun catchUp(c: Context) {
+        if (!Prefs.active(c) || c.checkSelfPermission(Manifest.permission.READ_SMS) != PackageManager.PERMISSION_GRANTED) return
+        try {
+            c.contentResolver.query(Uri.parse("content://sms/inbox"), arrayOf("address", "body", "date", "date_sent"),
+                "date > ?", arrayOf(Prefs.since(c).toString()), "date")?.use {
+                while (it.moveToNext()) {
+                    val sender = it.getString(0) ?: continue
+                    val body = it.getString(1) ?: continue
+                    val received = it.getLong(2)
+                    val sent = it.getLong(3).let { t -> if (t > 0) t else received }
+                    queue(c, sender, body, sent, received, true)
+                }
+            }
+        } catch (e: Exception) {
+            // Some phones restrict the inbox; live reception still works.
         }
         SendJob.schedule(c)
     }
+}
+
+/** Every 15 minutes: restarts the notice if the system stopped it, then catches up. */
+class KeepAliveJob : JobService() {
+    companion object {
+        fun schedule(c: Context) {
+            val js = c.getSystemService(JobScheduler::class.java)
+            if (js.getPendingJob(2) != null) return
+            js.schedule(JobInfo.Builder(2, ComponentName(c, KeepAliveJob::class.java))
+                .setPeriodic(15 * 60_000L)
+                .setPersisted(true)
+                .build())
+        }
+
+        fun startNotice(c: Context) {
+            try {
+                c.startForegroundService(Intent(c, ActiveService::class.java))
+            } catch (e: Exception) {
+                // Android refuses this from the background unless battery restrictions are lifted.
+            }
+        }
+    }
+
+    override fun onStartJob(params: JobParameters): Boolean {
+        if (!Prefs.active(this)) return false
+        startNotice(this)
+        thread { Inbox.catchUp(this); jobFinished(params, false) }
+        return true
+    }
+
+    override fun onStopJob(params: JobParameters) = false
 }
 
 class SendJob : JobService() {
@@ -104,7 +171,9 @@ class ActiveService : Service() {
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         if (!Prefs.active(c)) return
-        c.startForegroundService(Intent(c, ActiveService::class.java))
-        SendJob.schedule(c)
+        KeepAliveJob.startNotice(c)
+        KeepAliveJob.schedule(c)
+        val pending = goAsync()
+        thread { Inbox.catchUp(c); pending.finish() }
     }
 }

@@ -56,10 +56,14 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
         if (!on) cancel(r.id)
     }
 
-    fun enqueue(uid: String, sender: String, r: Rule, payload: String) {
+    fun seen(key: String, rule: Long, at: Long): Boolean = readableDatabase.rawQuery(
+        "SELECT 1 FROM queue WHERE rule=$rule AND uid LIKE ? AND ABS(at-$at)<600000 LIMIT 1", arrayOf("$key-%")
+    ).use { it.moveToFirst() }
+
+    fun enqueue(uid: String, sender: String, r: Rule, payload: String, at: Long) {
         writableDatabase.insertWithOnConflict("queue", null, ContentValues().apply {
             put("uid", uid); put("rule", r.id); put("sender", sender); put("url", r.url); put("headers", r.headers)
-            put("payload", payload); put("status", "PENDING"); put("at", System.currentTimeMillis())
+            put("payload", payload); put("status", "PENDING"); put("at", at)
         }, SQLiteDatabase.CONFLICT_IGNORE)
     }
 
