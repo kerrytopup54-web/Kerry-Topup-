@@ -9,6 +9,10 @@ import android.net.Uri
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import android.provider.Telephony
 import java.security.MessageDigest
 import kotlin.concurrent.thread
@@ -188,15 +192,43 @@ class ActiveService : Service() {
             .setSmallIcon(R.drawable.ic_app)
             .setContentTitle("KC SMS TRANSFERT")
             .setContentText("Sèvis transfè SMS aktif")
+            .setSubText("Verifye " + SimpleDateFormat("HH:mm", Locale.US).format(Date()))
             .setStyle(Notification.BigTextStyle().bigText("Sèvis transfè SMS aktif\n\n" +
                 "Sistèm nan ap fonksyone nòmalman. SMS ki koresponn ak règ ou yo ap transfere otomatikman.\n" +
                 "Peze pou ouvri aplikasyon an."))
             .setContentIntent(open)
             .setOngoing(true)
+            .setOnlyAlertOnce(true)
             .build()
+        TickReceiver.schedule(this)
         if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(1, n)
         return START_STICKY
+    }
+}
+
+/** Checks about every 5 minutes. Android may space these out while the phone is in deep sleep. */
+class TickReceiver : BroadcastReceiver() {
+    companion object {
+        fun schedule(c: Context) {
+            val tick = PendingIntent.getBroadcast(c, 2, Intent(c, TickReceiver::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            c.getSystemService(AlarmManager::class.java).setAndAllowWhileIdle(
+                AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + 5 * 60_000L, tick)
+        }
+    }
+
+    override fun onReceive(c: Context, i: Intent) {
+        if (!Prefs.active(c)) return
+        // Schedule the next one first, so the chain never depends on what follows.
+        schedule(c)
+        KeepAliveJob.startNotice(c)
+        val app = c.applicationContext
+        val pending = goAsync()
+        thread {
+            thread { Inbox.catchUp(app); Sender.flush(app) }.join(8_000)
+            pending.finish()
+        }
     }
 }
 
