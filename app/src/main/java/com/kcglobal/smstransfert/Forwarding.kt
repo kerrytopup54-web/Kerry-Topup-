@@ -132,9 +132,26 @@ object Sender {
                 val status = if (ok) "OK" else if (tries >= 10) "FAILED" else "PENDING"
                 db.mark(item.id, status, tries, info)
                 if (status == "PENDING") retry = true
+                else Alerts.show(c, item.id, item.sender, ok, info)
             }
         }
         return retry
+    }
+}
+
+/** A pop-up for each finished transfer. The message text is never put in it. */
+object Alerts {
+    fun show(c: Context, id: Long, sender: String, ok: Boolean, info: String) {
+        val nm = c.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel("transfers", "Alèt transfè", NotificationManager.IMPORTANCE_HIGH))
+        val open = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        nm.notify(1000 + id.toInt(), Notification.Builder(c, "transfers")
+            .setSmallIcon(R.drawable.ic_app)
+            .setContentTitle(if (ok) "SMS $sender transfere" else "SMS $sender pa pase")
+            .setContentText(if (ok) "Siksè ($info)" else "Echèk ($info). Peze pou wè.")
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build())
     }
 }
 

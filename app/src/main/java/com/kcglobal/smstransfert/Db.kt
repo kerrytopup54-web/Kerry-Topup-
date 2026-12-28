@@ -8,7 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper
 data class Rule(val id: Long, val name: String, val senders: List<String>, val url: String,
                 val headers: String, val body: String, val enabled: Boolean)
 data class Entry(val id: Long, val sender: String, val status: String, val info: String, val at: Long, val message: String)
-data class Item(val id: Long, val uid: String, val url: String, val headers: String, val payload: String, val tries: Int)
+data class Item(val id: Long, val uid: String, val url: String, val headers: String, val payload: String, val tries: Int, val sender: String)
 
 class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null, 2) {
     companion object {
@@ -80,10 +80,10 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
     }
 
     fun pending(): List<Item> = readableDatabase.rawQuery(
-        "SELECT id,uid,url,headers,payload,tries FROM queue WHERE status='PENDING' ORDER BY id", null
+        "SELECT id,uid,url,headers,payload,tries,sender FROM queue WHERE status='PENDING' ORDER BY id", null
     ).use {
         buildList {
-            while (it.moveToNext()) add(Item(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getString(4), it.getInt(5)))
+            while (it.moveToNext()) add(Item(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getString(4), it.getInt(5), it.getString(6)))
         }
     }
 
