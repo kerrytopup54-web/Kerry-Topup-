@@ -38,6 +38,13 @@ class SmsReceiver : BroadcastReceiver() {
 
         Inbox.queue(c, sender, body, parts[0].timestampMillis, System.currentTimeMillis(), false)
         SendJob.schedule(c)
+        // Send now instead of waiting for the system to run the job.
+        val pending = goAsync()
+        val app = c.applicationContext
+        thread {
+            thread { Sender.flush(app) }.join(8_000)
+            pending.finish()
+        }
     }
 }
 
@@ -101,13 +108,37 @@ class KeepAliveJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         if (!Prefs.active(this)) return false
         startNotice(this)
-        thread { Inbox.catchUp(this); jobFinished(params, false) }
+        thread { Inbox.catchUp(this); Sender.flush(this); jobFinished(params, false) }
         return true
     }
 
     override fun onStopJob(params: JobParameters) = false
 }
 
+object Sender {
+    /** Sends what is waiting. Synchronized so a message is never sent twice at once. Returns true if some remain. */
+    @Synchronized
+    fun flush(c: Context): Boolean {
+        val db = Db.get(c)
+        var retry = false
+        // Loop so that messages arriving during a send are picked up too.
+        val seen = HashSet<Long>()
+        while (Prefs.active(c)) {
+            val batch = db.pending().filter { seen.add(it.id) }
+            if (batch.isEmpty()) break
+            for (item in batch) {
+                val (ok, info) = Webhook.post(item.url, item.headers, item.payload, item.uid)
+                val tries = item.tries + 1
+                val status = if (ok) "OK" else if (tries >= 10) "FAILED" else "PENDING"
+                db.mark(item.id, status, tries, info)
+                if (status == "PENDING") retry = true
+            }
+        }
+        return retry
+    }
+}
+
+/** Fallback for when the direct send could not finish, e.g. without network. */
 class SendJob : JobService() {
     companion object {
         fun schedule(c: Context) {
@@ -122,26 +153,7 @@ class SendJob : JobService() {
     }
 
     override fun onStartJob(params: JobParameters): Boolean {
-        thread {
-            var retry = false
-            val db = Db.get(this)
-            // Loop so that messages arriving during a send are picked up too.
-            val seen = HashSet<Long>()
-            while (Prefs.active(this)) {
-                val batch = db.pending().filter { seen.add(it.id) }
-                if (batch.isEmpty()) break
-                for (item in batch) {
-                    val (ok, info) = Webhook.post(item.url, item.headers, item.payload, item.uid)
-                    val tries = item.tries + 1
-                    val status = if (ok) "OK" else if (tries >= 10) "FAILED" else "PENDING"
-                    db.mark(item.id, status, tries, info)
-                    if (status == "PENDING") retry = true
-                }
-            }
-            jobFinished(params, retry)
-            // A message may have arrived just as this job was ending.
-            if (!retry && Prefs.active(this) && db.pending().any { it.id !in seen }) schedule(this)
-        }
+        thread { jobFinished(params, Sender.flush(this)) }
         return true
     }
 
@@ -177,6 +189,10 @@ class BootReceiver : BroadcastReceiver() {
         KeepAliveJob.startNotice(c)
         KeepAliveJob.schedule(c)
         val pending = goAsync()
-        thread { Inbox.catchUp(c); pending.finish() }
+        thread {
+            Inbox.catchUp(c)
+            thread { Sender.flush(c.applicationContext) }.join(8_000)
+            pending.finish()
+        }
     }
 }
