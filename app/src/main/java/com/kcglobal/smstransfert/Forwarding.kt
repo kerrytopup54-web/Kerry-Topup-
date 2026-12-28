@@ -6,6 +6,7 @@ import android.Manifest
 import android.content.*
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.media.AudioAttributes
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -145,11 +146,33 @@ object Sender {
 
 /** A pop-up for each finished transfer. The message text is never put in it. */
 object Alerts {
+    private fun channel(c: Context, id: String, name: String, importance: Int, sound: Int) =
+        NotificationChannel(id, name, importance).apply {
+            setSound(Uri.parse("android.resource://${c.packageName}/$sound"),
+                AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
+        }
+
+    /** The spoken notice for the 5-minute check. It removes itself so these do not pile up. */
+    fun check(c: Context) {
+        val nm = c.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(channel(c, "check", "Verifikasyon chak 5 minit", NotificationManager.IMPORTANCE_DEFAULT, R.raw.check))
+        nm.notify(3, Notification.Builder(c, "check")
+            .setSmallIcon(R.drawable.ic_app)
+            .setContentTitle("KC SMS TRANSFERT")
+            .setContentText("App la aktif")
+            .setTimeoutAfter(8_000)
+            .setAutoCancel(true)
+            .build())
+    }
+
     fun show(c: Context, id: Long, sender: String, ok: Boolean, info: String) {
         val nm = c.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel("transfers", "Alèt transfè", NotificationManager.IMPORTANCE_HIGH))
+        // A channel keeps its sound for good, so success has a channel of its own.
+        val channel = if (ok) "success" else "transfers"
+        if (ok) nm.createNotificationChannel(channel(c, channel, "Transfè siksè", NotificationManager.IMPORTANCE_HIGH, R.raw.success))
+        else nm.createNotificationChannel(NotificationChannel(channel, "Alèt transfè", NotificationManager.IMPORTANCE_HIGH))
         val open = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        nm.notify(1000 + id.toInt(), Notification.Builder(c, "transfers")
+        nm.notify(1000 + id.toInt(), Notification.Builder(c, channel)
             .setSmallIcon(R.drawable.ic_app)
             .setContentTitle(if (ok) "SMS $sender transfere" else "SMS $sender pa pase")
             .setContentText(if (ok) "Siksè ($info)" else "Echèk ($info). Peze pou wè.")
@@ -223,6 +246,7 @@ class TickReceiver : BroadcastReceiver() {
         // Schedule the next one first, so the chain never depends on what follows.
         schedule(c)
         KeepAliveJob.startNotice(c)
+        Alerts.check(c)
         val app = c.applicationContext
         val pending = goAsync()
         thread {
