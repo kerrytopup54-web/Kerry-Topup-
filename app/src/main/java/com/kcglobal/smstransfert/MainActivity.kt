@@ -13,6 +13,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.widget.*
+import android.media.MediaPlayer
 import android.text.TextUtils
 import android.os.Handler
 import android.os.Looper
@@ -288,7 +289,7 @@ class MainActivity : Activity() {
         body.put(pill("Louvri paramèt app la", false) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }, top = 8)
-        body.put(text("Vèsyon 1.8 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
+        body.put(text("Vèsyon 1.9 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
     }
 
     private fun render() {
@@ -452,7 +453,13 @@ class MainActivity : Activity() {
         toast("Tès la ap pati…")
         thread {
             val (ok, info) = Webhook.post(url, headers, payload, "test-${System.currentTimeMillis()}")
-            runOnUiThread { toast(if (ok) "Webhook la mache ($info)" else "Tès la echwe ($info)") }
+            runOnUiThread {
+                toast(if (ok) "Webhook la fonksyone nòmalman ($info)" else "Tès la echwe ($info)")
+                if (ok) MediaPlayer.create(applicationContext, R.raw.webhook_ok)?.apply {
+                    setOnCompletionListener { it.release() }
+                    start()
+                }
+            }
         }
     }
 
