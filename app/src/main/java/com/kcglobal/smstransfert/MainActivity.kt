@@ -5,7 +5,14 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.app.KeyguardManager
 import android.app.NotificationManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.BackgroundColorSpan
+import android.text.style.ClickableSpan
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
@@ -116,7 +123,7 @@ class MainActivity : Activity() {
         setOnCheckedChangeListener { _, v -> f(v) }
     }
 
-    private fun entries(list: List<Entry>): View {
+    private fun entries(list: List<Entry>, mark: String = ""): View {
         val c = card()
         if (list.isEmpty()) {
             c.gravity = Gravity.CENTER_HORIZONTAL
@@ -142,8 +149,9 @@ class MainActivity : Activity() {
             r.put(text(label, 11f, color, true).apply { background = shape(back, 8); setPadding(dp(10), dp(6), dp(10), dp(6)) }, -2)
             c.put(r)
 
-            val detail = column().apply { visibility = if (e.id in opened) View.VISIBLE else View.GONE }
+            val detail = column().apply { visibility = if (mark.isNotEmpty() || e.id in opened) View.VISIBLE else View.GONE }
             detail.put(text(e.message.ifEmpty { "Tèks mesaj la pa disponib." }, 14f, ink).apply {
+                if (mark.isNotEmpty() && e.message.isNotEmpty()) text = highlight(e.message, mark)
                 background = shape(page, 10); setPadding(dp(14), dp(12), dp(14), dp(12)); setTextIsSelectable(true)
             })
             val foot = row()
@@ -152,7 +160,7 @@ class MainActivity : Activity() {
             detail.put(foot, top = 6)
             c.put(detail)
             r.setOnClickListener {
-                if (opened.remove(e.id)) detail.visibility = View.GONE
+                if (detail.visibility == View.VISIBLE) { opened.remove(e.id); detail.visibility = View.GONE }
                 else { opened.add(e.id); detail.visibility = View.VISIBLE }
             }
         }
@@ -179,8 +187,41 @@ class MainActivity : Activity() {
         handler.removeCallbacks(watch)
     }
 
-    private fun footer() = text("© 2026 · Tout dwa rezève\nPowered by KC Global Studio", 12f, muted).apply {
+    private fun footer() = text("", 12f, muted).apply {
+        studioLink(this, "© 2026 · Tout dwa rezève\nPowered by ")
         gravity = Gravity.CENTER; setPadding(0, dp(24), 0, dp(8))
+    }
+
+    private fun highlight(message: String, mark: String) = SpannableString(message).apply {
+        var i = message.indexOf(mark, ignoreCase = true)
+        while (i >= 0) {
+            setSpan(BackgroundColorSpan(Color.parseColor("#FFE58A")), i, i + mark.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            i = message.indexOf(mark, i + mark.length, ignoreCase = true)
+        }
+    }
+
+    // "KC Global Studio" in dark green; tapping it opens the WhatsApp channel.
+    private fun studioLink(view: TextView, before: String) {
+        val name = "KC Global Studio"
+        val line = SpannableString(before + name)
+        val link = object : ClickableSpan() {
+            override fun onClick(widget: View) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://whatsapp.com/channel/0029VbEMMbD0Vyc7MdKgqD3B")))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this@MainActivity, "Pa gen app ki ka louvri lyen an", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun updateDrawState(paint: TextPaint) {
+                paint.color = Color.parseColor("#064D2E")
+                paint.isUnderlineText = true
+                paint.isFakeBoldText = true
+            }
+        }
+        line.setSpan(link, before.length, line.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        view.text = line
+        view.movementMethod = LinkMovementMethod.getInstance()
     }
 
     private fun home(body: LinearLayout) {
@@ -269,7 +310,10 @@ class MainActivity : Activity() {
             if (wanted.isNotEmpty()) {
                 val found = db.search(wanted)
                 if (found.isEmpty()) results.put(text("Pa gen mesaj ak \"$wanted\".", color = muted))
-                else results.put(entries(found))
+                else {
+                    results.put(text("${found.size} rezilta", 13f, muted))
+                    results.put(entries(found, wanted), top = 8)
+                }
             } else {
                 // One extra row tells whether there is more to show.
                 val list = db.history(pageSize + 1)
@@ -277,7 +321,16 @@ class MainActivity : Activity() {
                 if (list.size > pageSize) results.put(pill("Wè plis", true) { pageSize += 10; render() }, top = 12)
             }
         }
-        body.put(input(query, "🔍  Chèche ak TXN ID") { query = it; show() })
+        val bar = row()
+        val clear = icon("✕", muted, "Efase rechèch la") {}
+        val box = input(query, "🔍  Chèche ak TXN ID") {
+            query = it; clear.visibility = if (it.isEmpty()) View.GONE else View.VISIBLE; show()
+        }
+        clear.setOnClickListener { box.setText("") }
+        clear.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
+        bar.put(box, 0, -2, 1f)
+        bar.put(clear, dp(44), dp(44), start = 4)
+        body.put(bar)
         body.put(results, top = 12)
         show()
         body.put(pill("Reeseye sa ki echwe yo", false) { db.retryFailed(); SendJob.schedule(this); render() }, top = 12)
@@ -612,7 +665,7 @@ class MainActivity : Activity() {
                 start = if (d.step > 1) 10 else 0)
         }
         bottom.put(buttons)
-        bottom.put(text("Tout dwa rezève · Powered by KC Global Studio", 11f, muted).apply { gravity = Gravity.CENTER }, top = 8)
+        bottom.put(text("", 11f, muted).apply { studioLink(this, "Tout dwa rezève · Powered by "); gravity = Gravity.CENTER }, top = 8)
         root.put(bottom)
 
         fit(root, header, bottom, 8)
