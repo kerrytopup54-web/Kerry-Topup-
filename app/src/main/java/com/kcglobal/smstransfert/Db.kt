@@ -99,8 +99,13 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "kcsms3.db", null
         writableDatabase.execSQL("UPDATE queue SET status='PENDING', tries=0 WHERE status='FAILED'")
     }
 
-    fun history(limit: Int): List<Entry> = readableDatabase.rawQuery(
-        "SELECT id,sender,status,info,at,message FROM queue ORDER BY id DESC LIMIT $limit", null
+    fun history(limit: Int): List<Entry> = entries("", emptyArray(), limit)
+
+    /** Looks for a transaction ID, or any other part of a message or sender. */
+    fun search(text: String): List<Entry> = entries("WHERE message LIKE ? OR sender LIKE ?", arrayOf("%$text%", "%$text%"), 50)
+
+    private fun entries(where: String, args: Array<String>, limit: Int): List<Entry> = readableDatabase.rawQuery(
+        "SELECT id,sender,status,info,at,message FROM queue $where ORDER BY id DESC LIMIT $limit", args
     ).use {
         buildList {
             while (it.moveToNext()) add(Entry(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getLong(4), it.getString(5) ?: ""))

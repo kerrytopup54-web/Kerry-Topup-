@@ -169,7 +169,7 @@ class MainActivity : Activity() {
     private var shownHistory = ""
     private val watch = object : Runnable {
         override fun run() {
-            if (unlocked && draft == null && (tab == 0 || tab == 2) && db.history(pageSize).toString() != shownHistory) render()
+            if (unlocked && draft == null && (tab == 0 || (tab == 2 && query.isEmpty() && currentFocus !is EditText)) && db.history(pageSize).toString() != shownHistory) render()
             handler.postDelayed(this, 2000)
         }
     }
@@ -259,11 +259,27 @@ class MainActivity : Activity() {
         body.put(View(this), h = dp(72))
     }
 
+    private var query = ""
+
     private fun historyTab(body: LinearLayout) {
-        // One extra row tells whether there is more to show.
-        val list = db.history(pageSize + 1)
-        body.put(entries(list.take(pageSize)))
-        if (list.size > pageSize) body.put(pill("Wè plis", true) { pageSize += 10; render() }, top = 12)
+        val results = column()
+        fun show() {
+            results.removeAllViews()
+            val wanted = query.trim()
+            if (wanted.isNotEmpty()) {
+                val found = db.search(wanted)
+                if (found.isEmpty()) results.put(text("Pa gen mesaj ak \"$wanted\".", color = muted))
+                else results.put(entries(found))
+            } else {
+                // One extra row tells whether there is more to show.
+                val list = db.history(pageSize + 1)
+                results.put(entries(list.take(pageSize)))
+                if (list.size > pageSize) results.put(pill("Wè plis", true) { pageSize += 10; render() }, top = 12)
+            }
+        }
+        body.put(input(query, "🔍  Chèche ak TXN ID") { query = it; show() })
+        body.put(results, top = 12)
+        show()
         body.put(pill("Reeseye sa ki echwe yo", false) { db.retryFailed(); SendJob.schedule(this); render() }, top = 12)
         body.put(pill("Rafrechi", false) { render() }, top = 8)
     }
@@ -289,7 +305,7 @@ class MainActivity : Activity() {
         body.put(pill("Louvri paramèt app la", false) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }, top = 8)
-        body.put(text("Vèsyon 1.9 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
+        body.put(text("Vèsyon 2.0 · Kòd OTP yo bloke (filtè a pa pafè)", 12f, muted), top = 12)
     }
 
     private fun render() {
